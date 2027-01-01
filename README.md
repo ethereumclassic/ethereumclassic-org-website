@@ -313,3 +313,4 @@ The ethereumclassic Netlify team is on Netlify's [open source plan](https://www.
 [LICENSE](LICENSE) was carried over from the old site and holds two texts, the MIT License and CC0 1.0 Universal.
 
 The logo is rebuilt from the [Ethereum Classic Media Kit](https://github.com/ethereumclassic/Media_Kit), and the statue is cut from SR_STUDIO's Lady Justice with Scales and Sword. Both sources are under CC BY 4.0. The fonts are under the SIL Open Font License 1.1. The site's legal page ([source](src/pages/%5B...locale%5D/legal.astro)) has the full credits.
+
