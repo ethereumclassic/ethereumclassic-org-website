@@ -1,0 +1,11 @@
+---
+title: Un bug de Geth scinde la chaîne ETC
+summary: Le 2021-09-03, le bug de consensus de go-ethereum qui avait scindé Ethereum une semaine plus tôt a scindé Ethereum Classic, laissant les nœuds Core-Geth v1.12.0 non corrigés et environ 20 % du hashrate sur la mauvaise chaîne.
+aliases: [CVE-2021-39137]
+caption: L’exploit de Geth laisse les nœuds Core-Geth non corrigés sur une chaîne minoritaire.
+translation: machine
+---
+
+Un bug de corruption de mémoire dans l’EVM de Geth, le CVE-2021-39137, amenait les nœuds vulnérables à calculer une racine d’état différente pour une transaction spécialement conçue. Il a été exploité sur Ethereum au bloc 13107518, provoquant la séparation d’une chaîne minoritaire ([avis GitHub](https://github.com/advisories/GHSA-9856-9gg9-qcmq)) le 2021-08-27 ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)). [[core-geth]] a livré le correctif le jour même avec la v1.12.1, qui « corrige une vulnérabilité de sécurité critique pour tous les réseaux pris en charge » ([Core-Geth](https://github.com/etclabscore/core-geth/releases/tag/v1.12.1)). Sa pull request indiquait que la modification « corrige le problème de l’EVM qui a causé la scission du mainnet » ([Core-Geth](https://github.com/etclabscore/core-geth/pull/407)).
+
+Le 2021-09-03, l’exploit a atteint Ethereum Classic. [[stevan-lohja]] a écrit qu’« environ 20 % du hashrate du mainnet ETC avait décroché », ce qu’il attribuait aux mineurs et aux pools restés sur la version Core-Geth v1.12.0 non corrigée. Les opérateurs de Core-Geth devaient passer à la v1.12.1 ou à une version ultérieure. Ce n’était pas le cas des opérateurs de Hyperledger Besu, puisque « la vulnérabilité est propre aux distributions de Go-Ethereum ». [[blockscout]], Ethercluster et [[expedition-explorer]] sont restés sur la bonne chaîne, et une mise à jour de l’article indiquait que le réseau « s’est rétabli en 48 h après le déploiement de l’exploit de Geth » ([Stevan Lohja](https://medium.com/@stevanlohja/ethereum-classic-chain-split-announcement-sept-03-2021-e5168e752305)). L’émission quotidienne est tombée à 20.3k ETC, son plus bas niveau en deux mois ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)).

@@ -1,0 +1,4 @@
+- { person: istora-mandiri, role: author, origin: git, hash: 225c51 }
+- { person: istora-mandiri, role: editor, from: 2022-10-07, to: 2022-10-07, edits: 14, origin: git, hash: d2a9c4 }
+- { person: r0n1n, role: editor, from: 2022-10-07, to: 2022-10-07, edits: 1, origin: git, hash: d20df6 }
+- { person: bob-summerwill, role: editor, origin: git, hash: bfdc24 }

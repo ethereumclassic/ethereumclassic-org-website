@@ -1,0 +1,12 @@
+---
+title: Старт проекта Ethereum Classic
+summary: 2016-07-15, за несколько дней до форка DAO, Arvicco опубликовал призыв сохранить работу исходной сети Ethereum и попросил пользователей и майнеров не обновляться.
+caption: Призыв сохранить исходную сеть.
+translation: machine
+---
+
+В 06:57 UTC 2016-07-15 пользователь Reddit bit_novosti опубликовал в r/ethereum пост «Ethereum Classic: keep original censorship-resistant Ethereum going» со ссылкой на README в организации ethereumclassic на GitHub ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/)). Организация была создана в 02:11 UTC того же дня ([GitHub](https://api.github.com/orgs/ethereumclassic)). В тексте говорится, что «особые интересы, контролирующие Foundation, проталкивают хардфорк для спасения DAO вопреки принципиальному несогласию значительного экономического меньшинства», и приводится подсчёт голосов ([[carbonvote]]), согласно которому «19% держателей ETH выступают против этого хардфорка» ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)).
+
+Автор просил пользователей не обновляться «до хардфорк-версии клиента, навязываемой Ethereum Foundation», и обещал «версии всех основных клиентов Ethereum без форка». Майнерам советовали продолжать майнить на текущем софте, поскольку сложность «вскоре подстроится под фактический хешрейт (всего 2048 блоков, несколько часов)». В посте Bitsquare называлась единственной биржей, согласившейся поддерживать ETC, а добровольцев направляли в [[r-ethereumclassic]] и на GitHub ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). План поддерживать патчи поверх основной ветки «по аналогии с отношениями между Redhat и CentOS» повторяет слова из README проекта freeworldcomputer-project, подписанного Seed и в последний раз обновлённого 2016-06-26, на который ссылается пост ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project)). Версия на Medium вышла 2016-07-16 ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255)).
+
+Позже [[arvicco]], которому принадлежит BitNovosti, назвал это «призывом к действию ради сохранения исходной цепи Ethereum», последовавшим за манифестом ([[crypto-decentralist-manifesto]]) ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/)).

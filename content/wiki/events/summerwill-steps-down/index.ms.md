@@ -1,0 +1,10 @@
+---
+title: Summerwill Berundur dan Cooperative Keluar daripada Grants DAO
+summary: Pada 2024-12-05, Bob Summerwill mengumumkan dia akan meninggalkan ETC Cooperative pada akhir 2024, selepas rizabnya merosot daripada $4.2M kepada $2.25M, dan Cooperative keluar daripada ETC Grants DAO.
+caption: Summerwill pergi dan Cooperative meninggalkan Grants DAO.
+translation: machine
+---
+
+[[bob-summerwill]] mengumumkan pada 2024-12-05 bahawa dia akan meninggalkan jawatan pengarah eksekutif [[etc-cooperative]], yang disandangnya sejak Januari 2019, pada akhir tahun itu. Antara Mac dan Ogos 2024, rizab Cooperative dalam USD dan ETC merosot daripada $4.2M kepada $2.25M. Perbelanjaan bulanan turun daripada $147K kepada $99K, kemudian kepada $72K menjelang 2025, dan dengan kenaikan harga ETC pada Q4 dia menganggarkan dana mencukupi hingga September 2027. Kakitangan dikurangkan selepas [[pow-summit-2024]], dan pada pertengahan November pasukan pembangunan teras berkurang daripada tiga pembangun kepada dua. [[ziogaschr]] dan [[diego-ll]] kekal sebagai pembangun teras ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+Hantaran yang sama menyatakan bahawa Cooperative bukan lagi sebahagian daripada [[etc-grants-dao]]. Daripada $10M yang dijanjikan oleh [[antpool]] dan [[bitmain]] lebih dua tahun sebelumnya, "hanya kira-kira $500K daripada dana itu yang pernah sampai kepada pasukan projek", dan program geran terbuka itu "sebahagian besarnya tidak berkesan, dengan sesetengah projek rupa-rupanya merupakan rug pull secara terang-terangan". Dana yang tidak dibelanjakan kekal di bawah kawalan tunggal Bitmain dan berjumlah lebih $11M. Lembaga berkata ia sedang "menilai langkah seterusnya untuk Ethereum Classic Cooperative, termasuk rancangan penggantian" ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). Tinjauan 2024 Cooperative, yang diterbitkan pada 2025-03-14, memberikan angka yang sama dan menyatakan tarikh keluar daripada Grants DAO sebagai "Setakat 5 Disember" ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

@@ -1,0 +1,288 @@
+---
+
+import { fontFamilies, oflUrl, thirdPartyCredits } from "../../brand/third-party";
+import { fill, formatCount } from "../../i18n/format";
+import { intlLocale } from "../../i18n/locales";
+import { localizePath } from "../../i18n/paths";
+import { capitalise, pageTitle, ui, valueLabel } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import { uiWiki } from "../../i18n/ui-wiki";
+import Page from "../../layouts/Page.astro";
+import {
+  authors,
+  creditedPeople,
+  type PersonEntry,
+  peopleCounts,
+  peopleData,
+  peopleHref,
+} from "../../layouts/people-data";
+import { entityPages, groupRoles, roleRows } from "../../layouts/roles-data";
+import { type PeopleView, peopleViews } from "../../links/people";
+import { repoUrl } from "../../links/repo";
+import { isCurrent } from "../../schemas/roles";
+import DataTable from "../ui/DataTable.astro";
+import EmptyState from "../ui/EmptyState.astro";
+import FilterTabs from "../ui/FilterTabs.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import { Heading, Notice } from "../ui/primitives";
+import type { Cell } from "../ui/table";
+import { roleDates } from "./infobox/RoleRows";
+import { siteName } from "./infobox/shared";
+
+interface Props {
+  locale: string;
+  view: PeopleView;
+}
+
+const { locale, view } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+const p = uiPages(locale).contributors;
+const s = w.people;
+const r = w.roles;
+const data = await peopleData(locale);
+const counts = peopleCounts(data);
+const n = (count: number) => formatCount(count, locale);
+
+const labels: Record<PeopleView, string> = {
+  all: s.everyone,
+  roles: r.title,
+  contributors: p.title,
+  authors: s.authors,
+  organizations: t.types.org[1],
+};
+const tabs = peopleViews
+  .filter((v) => v === view || v === "all" || counts[v] > 0)
+  .map((v) => ({
+    label: labels[v],
+    href: peopleHref(v, locale),
+    count: counts[v],
+    current: v === view,
+  }));
+
+const roles = view === "roles" ? await roleRows(locale) : [];
+const heads: Record<PeopleView, { title: string; dek: string; description: string }> = {
+  all: {
+    title: t.types.person[1],
+    dek: fill(s.dek, { n: n(counts.all) }),
+    description: s.description,
+  },
+  roles: {
+    title: r.title,
+    dek: fill(r.dek, {
+      n: n(roles.length),
+      people: n(new Set(roles.map((row) => row.holder.id)).size),
+      current: n(roles.filter(isCurrent).length),
+    }),
+    description: r.description,
+  },
+  contributors: {
+    title: p.title,
+    dek: fill(p.dek, { n: n(counts.contributors) }),
+    description: p.description,
+  },
+  authors: {
+    title: s.authors,
+    dek: fill(s.authorsDek, { n: n(counts.authors) }),
+    description: fill(s.authorsDek, { n: n(counts.authors) }),
+  },
+  organizations: {
+    title: t.types.org[1],
+    dek: fill(s.organizationsDek, { n: n(counts.organizations) }),
+    description: fill(s.organizationsDek, { n: n(counts.organizations) }),
+  },
+};
+const head = heads[view];
+
+const person = (e: PersonEntry): Cell => ({
+  text: e.name,
+  href: e.href,
+  external: e.external,
+  avatar: { image: e.avatar, monogram: e.monogram },
+});
+const byKey = new Map(data.people.map((e) => [e.key, e]));
+
+const roleLine = (e: PersonEntry): string => {
+  const current = new Set(e.roles.filter(isCurrent).map((role) => role.kind));
+  const past = new Set(e.roles.map((role) => role.kind).filter((kind) => !current.has(kind)));
+  const name = (kind: string) => valueLabel(t, "roleKind", kind);
+  const line = [
+    ...[...current].map(name),
+    ...[...past].map((kind) => fill(s.former, { role: name(kind) })),
+  ].join(", ");
+  return line ? capitalise(line) : "";
+};
+const pagesOf = (e: PersonEntry) => (e.credit ? e.credit.authored + e.credit.credited : undefined);
+
+const name = { key: "name", label: p.name };
+const edits = { key: "edits", label: p.edits, numeric: true };
+const pages = { key: "pages", label: p.pages, numeric: true };
+const years = [
+  { key: "first", label: p.first, numeric: true },
+  { key: "last", label: p.last, numeric: true },
+];
+const creditRow = (e: PersonEntry) => ({
+  name: person(e),
+  edits: e.credit?.edits,
+  pages: pagesOf(e),
+  first: e.credit?.first,
+  last: e.credit?.last,
+});
+const tables: Record<
+  Exclude<PeopleView, "roles">,
+  () => {
+    columns: { key: string; label: string; numeric?: boolean }[];
+    rows: Record<string, Cell>[];
+  }
+> = {
+  all: () => ({
+    columns: [name, { key: "roles", label: t.infobox.roles }, pages, edits],
+    rows: data.people.map((e) => ({
+      name: person(e),
+      roles: roleLine(e),
+      pages: pagesOf(e),
+      edits: e.credit?.edits,
+    })),
+  }),
+  contributors: () => ({
+    columns: [name, edits, pages, ...years],
+    rows: creditedPeople(data, locale).map(creditRow),
+  }),
+  authors: () => ({
+    columns: [name, { key: "authored", label: s.authored, numeric: true }, pages, edits],
+    rows: authors(data, locale).map((e) => ({
+      name: person(e),
+      authored: e.credit?.authored,
+      pages: pagesOf(e),
+      edits: e.credit?.edits,
+    })),
+  }),
+  organizations: () => ({
+    columns: [name, { key: "authored", label: s.authored, numeric: true }, edits, pages, ...years],
+    rows: data.organizations.map((e) => ({ ...creditRow(e), authored: e.credit?.authored })),
+  }),
+};
+const table = view === "roles" ? undefined : tables[view]();
+
+const groups =
+  view === "roles" ? groupRoles(roles, { locale, page: await entityPages(locale) }) : [];
+const roleColumns = [
+  { key: "holder", label: r.holder, class: "md:w-[34%]" },
+  { key: "dates", label: r.dates, nowrap: true, class: "md:w-[26%]" },
+  { key: "source", label: r.source, class: "md:w-[24%]" },
+  { key: "checked", label: r.checked, numeric: true },
+];
+
+const split = (text: string, key: string) => {
+  const [before = "", after = ""] = text.split(`{${key}}`);
+  return { before, after };
+};
+const github = split(p.help, "github");
+const policy = split(github.after, "policy");
+const legal = split(p.thirdPartyDek, "legal");
+const families = split(p.fonts, "families");
+const licence = split(families.after, "licence");
+const credits = thirdPartyCredits(locale);
+const familyList = new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(
+  fontFamilies,
+);
+---
+
+<Page shape="wide" title={pageTitle(head.title, t, view === "all" ? undefined : t.types.person[1])} description={head.description} locale={locale} childRow={false} hooks={{ "data-people": view }}>
+  <PageHeader slot="header" title={head.title} dek={head.dek} locale={locale} />
+  <FilterTabs tabs={tabs} locale={locale} class="mt-0 mb-v-6" />
+  {
+    table &&
+      (table.rows.length > 0 ? (
+        <div data-people-list data-contributors={view === "contributors" ? "" : undefined}>
+          <DataTable
+            columns={table.columns}
+            rows={table.rows}
+            stickyFirst
+            locale={locale}
+            hooks={{ "data-people-table": view, "data-contributor-table": view === "contributors" ? "" : undefined }}
+          />
+        </div>
+      ) : (
+        <EmptyState text={s.empty} />
+      ))
+  }
+  {
+    view === "roles" && (
+      <div data-roles>
+        {groups.length === 0 && <EmptyState text={s.empty} />}
+        {groups.map((group) => (
+          <section data-role-kind={group.kind} aria-labelledby={`role-${group.kind}`} class="mb-section">
+            <Heading level={2} id={`role-${group.kind}`} className="mt-0 mb-v-4">
+              {capitalise(valueLabel(t, "roleKind", group.kind))}
+              {group.scopes.length === 1 && group.scopes[0]?.url && (
+                <small class="font-sans text-meta font-normal text-dim">
+                  {" "}
+                  <a href={group.scopes[0].url} rel="noopener" class="font-mono">{group.scopes[0].scope}</a>
+                </small>
+              )}
+            </Heading>
+            {group.scopes.map((scope) => (
+              <div data-role-scope={scope.scope}>
+                {group.scopes.length > 1 && <Heading level={3} className="mt-0 mb-v-2">
+                  {scope.page ? (
+                    <a href={scope.page.href}>{scope.page.title}</a>
+                  ) : scope.url ? (
+                    <a href={scope.url} rel="noopener">{scope.scope}</a>
+                  ) : (
+                    scope.scope
+                  )}
+                  {scope.page && scope.url && (
+                    <small class="font-normal text-dim">
+                      {" "}
+                      (<a href={scope.url} rel="noopener" class="font-mono text-[0.875em]">{scope.scope}</a>)
+                    </small>
+                  )}
+                </Heading>}
+                <DataTable
+                  columns={roleColumns}
+                  stickyFirst
+                  locale={locale}
+                  hooks={{ "data-people-table": view }}
+                  rows={scope.rows.map((row) => {
+                    const holder = byKey.get(row.holder.id);
+                    return {
+                      holder: holder
+                        ? person(holder)
+                        : { text: row.holder.title, href: row.holder.href },
+                      dates: roleDates(row, w) ?? (isCurrent(row) ? r.current : undefined),
+                      source: { text: siteName(row.source), href: row.source, external: true },
+                      checked: row.checked,
+                    };
+                  })}
+                />
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+    )
+  }
+  {
+    view === "contributors" && (
+      <section data-third-party aria-labelledby="third-party" class="mt-section max-w-measure">
+        <Heading level={2} id="third-party" className="mt-0 mb-v-3">{p.thirdParty}</Heading>
+        <p class="mt-0 mb-v-4 text-copy text-dim">{legal.before}<a href={`${localizePath("/legal/", locale)}#licences`}>{p.legal}</a>{legal.after}</p>
+        <ul class="m-0 list-disc ps-5 text-copy *:mt-v-2 *:first:mt-0">
+          <li data-statue-credit><a href={credits.statue.href} rel="noopener">{credits.statue.text}</a>.</li>
+          <li data-logo-credit><a href={localizePath("/brand/", locale) + credits.lalLogo.hash}>{credits.lalLogo.name}</a>. {credits.lalLogo.text}</li>
+          <li data-font-credit>{families.before}{familyList}{licence.before}<a href={oflUrl} rel="license noopener">{p.ofl}</a>{licence.after}</li>
+        </ul>
+      </section>
+    )
+  }
+  {
+    view === "contributors" && (
+      <Fragment slot="foot">
+        <Notice variant="note" lead={t.chrome.lead.helpWanted} data-help-wanted="" className="mt-section max-w-measure">
+          {github.before}<a href={repoUrl} rel="noopener">GitHub</a>{policy.before}<a href={`${localizePath("/legal/", locale)}#policy`}>{p.policy}</a>{policy.after}
+        </Notice>
+      </Fragment>
+    )
+  }
+</Page>

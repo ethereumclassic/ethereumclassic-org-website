@@ -1,0 +1,37 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { uiWiki } from "../../i18n/ui-wiki";
+import DataTable from "../ui/DataTable.astro";
+import { sectionHeading } from "./EntityParts";
+
+interface Props {
+  endpoints: readonly { url: string; kind: string; archive?: boolean }[];
+  locale: string;
+}
+
+const { endpoints, locale } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+---
+
+{
+  endpoints.length > 0 && (
+    <section data-section="endpoints">
+      <h2 id="endpoints" class={sectionHeading}>{t.infobox.endpoints}</h2>
+      <DataTable
+        columns={[
+          { key: "url", label: w.columns.url },
+          { key: "kind", label: w.columns.kind },
+          { key: "archive", label: w.columns.archive },
+        ]}
+        rows={endpoints.map((e) => ({
+          url: { text: e.url, href: e.url, mono: true, external: true },
+          kind: e.kind.toUpperCase(),
+          archive: e.archive === undefined ? "" : e.archive ? t.infobox.yes : t.infobox.no,
+        }))}
+        locale={locale}
+      />
+    </section>
+  )
+}

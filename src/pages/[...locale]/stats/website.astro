@@ -1,0 +1,185 @@
+---
+
+import { getCollection } from "astro:content";
+import { statGlyphs } from "../../../components/data/stat-glyphs";
+import { TrafficMap } from "../../../components/data/TrafficMap";
+import { TrafficTrend } from "../../../components/data/TrafficTrend";
+import { Attribution } from "../../../components/ui/Attribution";
+import DataTable from "../../../components/ui/DataTable.astro";
+import EmptyState from "../../../components/ui/EmptyState.astro";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { RuledGrid, Stat } from "../../../components/ui/primitives";
+import Toc from "../../../components/ui/Toc.astro";
+import { tableTotalRows } from "../../../components/ui/table";
+import { PortalHead } from "../../../components/wiki/Portal";
+import { getGraph } from "../../../graph/index";
+import { listed } from "../../../graph/select";
+import { fill, formatCount, formatDay } from "../../../i18n/format";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiPages } from "../../../i18n/ui-pages";
+import Page from "../../../layouts/Page.astro";
+import { entityTypes, recordKinds } from "../../../schemas/entity-types";
+import type { TrafficDay } from "../../../traffic/day";
+import { trafficView } from "../../../traffic/view";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const p = uiPages(locale).stats;
+const graph = await getGraph();
+const nodes = [...graph.nodes.values()].filter(listed);
+const countOf = (kind: string) => {
+  const of = nodes.filter((n) => n.kind === kind);
+  return { pages: of.length, stubs: of.filter((n) => n.stub).length };
+};
+const contentRows = [
+  ...entityTypes.map((type) => ({ type: t.types[type][1], ...countOf(type) })),
+  ...recordKinds.map((kind) => ({ type: t.records[kind], ...countOf(kind) })),
+]
+  .filter((r) => r.pages > 0)
+  .sort((a, b) => b.pages - a.pages);
+const total = {
+  type: p.total,
+  pages: contentRows.reduce((sum, r) => sum + r.pages, 0),
+  stubs: contentRows.reduce((sum, r) => sum + r.stubs, 0),
+};
+
+const trafficFiles = (await getCollection("traffic")).map((entry) => entry.data as TrafficDay);
+const tv = p.trafficView;
+const traffic = trafficView(trafficFiles);
+const whole = (n: number) => formatCount(Math.round(n), locale);
+const day = (date: string) => formatDay(date, locale);
+const visitorsFrom = traffic?.trend.find((d) => d.visitors !== undefined)?.date;
+const trafficTiles = traffic
+  ? [
+      { key: "views", label: tv.viewsWindow, value: whole(traffic.pageViews) },
+      traffic.visitorDaysKnown > 0 && {
+        key: "visitors",
+        label: tv.visitorsDay,
+        value: whole(traffic.visitorDays / traffic.visitorDaysKnown),
+      },
+      traffic.countries.length > 0 && {
+        key: "countries",
+        label: tv.countriesCount,
+        value: whole(traffic.countries.length),
+      },
+    ].filter((f) => f !== false)
+  : [];
+const { heading, stale } = p.attribution;
+const words = { heading, stale };
+const barred = (n: number, largest: number) => ({
+  text: whole(n),
+  bar: largest > 0 ? n / largest : 0,
+});
+const most = (counts: readonly number[]) => Math.max(...counts, 0);
+const mostPages = most(contentRows.map((r) => r.pages));
+const tocHeadings = [
+  { depth: 2, slug: "content", text: p.content },
+  { depth: 2, slug: "traffic", text: p.traffic },
+  ...(traffic
+    ? [
+        { depth: 3, slug: "trend", text: tv.trendHeading },
+        ...(traffic.countries.length > 0
+          ? [{ depth: 3, slug: "countries", text: tv.countriesHeading }]
+          : []),
+      ]
+    : []),
+];
+---
+
+<Page shape="doc" title={pageTitle(p.websiteTitle, t)} description={p.websiteDescription} locale={locale}>
+  <PageHeader slot="header" title={p.websiteTitle} dek={p.websiteDescription} locale={locale} />
+  <Fragment slot="rail">
+    <Toc headings={tocHeadings} locale={locale} />
+  </Fragment>
+  <div data-stats>
+    <section data-section="content" class:list={[tableTotalRows]}>
+      <PortalHead id="content" title={p.content} icon={statGlyphs.content} />
+      <DataTable
+        columns={[
+          { key: "type", label: p.type },
+          { key: "pages", label: p.pages, numeric: true, bars: true },
+          { key: "stubs", label: p.stubs, numeric: true },
+        ]}
+        rows={[...contentRows.map((r) => ({ ...r, pages: barred(r.pages, mostPages) })), total]}
+        locale={locale}
+        framed
+        hooks={{ "data-content-table": "" }}
+      />
+    </section>
+    <section data-section="traffic" class="mt-section">
+      <PortalHead id="traffic" title={p.traffic} icon={statGlyphs.traffic}>
+        {
+          traffic && (
+            <Attribution
+              icon
+              words={words}
+              note={`${tv.note} ${fill(tv.range, { days: traffic.window.days, from: day(traffic.window.from), to: day(traffic.window.to) })}`}
+            />
+          )
+        }
+      </PortalHead>
+      {
+        traffic ? (
+          <>
+            {trafficTiles.length > 0 && (
+              <RuledGrid as="dl" rules="cells" cols={{ base: 1, sm: 3 }} ground="inset" data-traffic-tiles="">
+                {trafficTiles.map((f) => (
+                  <Stat label={f.label} value={f.value} data-metric={f.key} />
+                ))}
+              </RuledGrid>
+            )}
+
+            <h3 id="trend" class="mt-v-10 mb-v-3">{tv.trendHeading}</h3>
+            <TrafficTrend
+              client:visible
+              points={traffic.trend}
+              windowFrom={traffic.window.from}
+              locale={locale}
+              strings={{
+                pageViews: p.pageViews,
+                visitors: p.visitors,
+                trendLabel: tv.trendLabel,
+                noVisitors: tv.noVisitors,
+                window: tv.window,
+                note: fill(tv.trendText, {
+                  from: day(traffic.trend[0]?.date ?? ""),
+                  to: day(traffic.window.to),
+                  visitorsFrom: day(visitorsFrom ?? traffic.window.to),
+                }),
+                attribution: words,
+                chart: p.history.chart,
+              }}
+            />
+
+            {traffic.countries.length > 0 && (
+              <>
+                <div class="mt-v-10 mb-v-3 flex items-baseline justify-between gap-4">
+                  <h3 id="countries" class="m-0">{tv.countriesHeading}</h3>
+                  <Attribution icon words={words} note={tv.countriesText} />
+                </div>
+                <TrafficMap
+                  ground="inset"
+                  countries={traffic.countries}
+                  locale={locale}
+                  strings={{ mapLabel: tv.mapLabel, country: tv.country, countriesList: tv.countriesList }}
+                />
+              </>
+            )}
+          </>
+        ) : (
+          <EmptyState text={p.trafficEmpty} />
+        )
+      }
+    </section>
+  </div>
+</Page>
+
+<script>
+  import "../../../components/ui/dot-titles";
+  import "../../../components/ui/attribution-hover";
+</script>

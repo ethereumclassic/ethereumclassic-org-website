@@ -1,0 +1,10 @@
+---
+title: Kraken, Bittrex, Bitfinex, Yunbi dan Coincheck Menyenaraikan ETC
+summary: Antara 2016-07-26 dan 2016-07-28 Kraken, Bittrex, Bitfinex, Yunbi dan Coincheck membuka pasaran ETC, dan kebanyakannya mengkreditkan ETC kepada pengguna bagi ETH yang mereka pegang semasa fork.
+caption: Lima lagi bursa menyenaraikan ETC pada minggu selepas Poloniex.
+translation: machine
+---
+
+[[kraken]] menyiarkan pada 18:48 UTC pada 2016-07-26 bahawa "Pelanggan yang memegang $ETH semasa fork akan menerima $ETC" ([X](https://x.com/krakenfx/status/758011228304257024)). Beberapa minit kemudian ia membuka ETC/XBT, ETC/ETH, ETC/USD dan ETC/EUR serta mengkreditkan setiap akaun dengan ETH yang dipegangnya pada blok 1920000. Deposit dan pengeluaran dijangka "24-48 jam selepas pasaran ETC dibuka" ([Kraken](http://blog.kraken.com/post/147999952772/kraken-opens-classic-ether-etc-markets-and)). [[bittrex]] membuka dagangan ETC pada 2016-07-26 dengan baki fork dikreditkan, yang disiarkan oleh Barry Silbert pada hari yang sama. [[coinbase]] berkata ia tidak akan menyokong ETC ([NewsBTC](http://www.newsbtc.com/2016/07/27/major-exchanges-add-support-ethereum-classic/)).
+
+[[bitfinex]] mengumumkan pada 2016-07-27 bahawa deposit ETC akan dibuka dalam masa tiga jam, dengan baki ETH setakat 13:20:40 UTC pada 2016-07-20 dikreditkan sebagai ETC ([Bitfinex](https://blog.bitfinex.com/announcements/ethereum-classic-launch/)). Pada 2016-07-28 ia menghidupkan dagangan margin untuk ETCBTC dan ETCUSD ([Bitfinex](https://blog.bitfinex.com/announcements/etc-margin-trading/)). Pada hari yang sama [[coincheck]] membuka dagangan ETC di Jepun, dengan mengkreditkan ETC yang sama jumlahnya dengan ETH setiap pelanggan sebelum fork, dan Yunbi melancarkan ETC/CNY selepas kelewatan 24 jam yang dikaitkannya dengan serangan main semula ([Coincheck](https://coincheck.blog/1730), [Coincheck](https://coincheck.blog/1735), [Steemit](https://steemit.com/ethereum/@alexander1/chinese-yunbi-exchange-launched-trading-ethereum-classic)).

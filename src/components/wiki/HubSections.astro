@@ -1,0 +1,82 @@
+---
+
+import { ui } from "../../i18n/ui";
+import type { HubProps } from "../../layouts/hub-data";
+import type { NewsEntry } from "../../layouts/news-data";
+import { videoCardProps } from "../news/video-cards";
+import ReleaseRefresh from "../pqai/ReleaseRefresh.astro";
+import { Card } from "../ui/Card";
+import DataTable from "../ui/DataTable.astro";
+import { Collection, cx } from "../ui/primitives";
+import TableFilter from "../ui/TableFilter.astro";
+import { sectionDescription, sectionHeading } from "./EntityParts";
+import HubTable from "./HubTable.astro";
+import type { HubView } from "./hub-view";
+import { ItemList } from "./ItemList";
+import { InlineMarkdown } from "./inline-markdown";
+import VideoHub from "./VideoHub.astro";
+
+interface Props {
+  hub: HubProps;
+  view: HubView;
+  featuredVideos: readonly NewsEntry[];
+  locale: string;
+}
+
+const { hub, view, featuredVideos, locale } = Astro.props;
+const t = ui(locale);
+---
+
+{view.videoHub && <VideoHub hub={hub} locale={locale} />}
+{
+  !view.videoHub && featuredVideos.length > 0 && (
+    <section data-section="featured-videos">
+      <h2 id="featured" class={sectionHeading}>{t.entity.featured}</h2>
+      <Collection count={featuredVideos.length} layout="grid" breakout={false} maxCols={3}>
+        {featuredVideos.map((e) => (
+          <Card {...videoCardProps(e, true)} />
+        ))}
+      </Collection>
+    </section>
+  )
+}
+{
+  !view.videoHub &&
+  view.sections.map(({ section, items, table, layout, head, labels }) => (
+    <section data-section="hub" id={head ? undefined : section.id} class={cx("[&>[data-table-wrap]]:m-0", !head && "mt-section")}>
+      {head && <h2 id={section.id} class={sectionHeading}>{section.title}</h2>}
+      {section.description && (
+        <p data-section-description class={sectionDescription}>
+          <InlineMarkdown text={section.description} />
+        </p>
+      )}
+      {section.table ? (
+        <HubTable items={items} cards={hub.cards} columns={section.table} locale={locale} />
+      ) : table?.clients ? (
+        <>
+          <DataTable columns={table.columns} rows={table.rows} popular={table.popular} locale={locale} hooks={{ "data-hub-table": "" }} />
+          <ReleaseRefresh />
+        </>
+      ) : table?.filters ? (
+        <TableFilter filters={table.filters} locale={locale}>
+          <DataTable columns={table.columns} rows={table.rows} rowHooks={table.rowHooks} locale={locale} hooks={{ "data-hub-table": "" }} />
+        </TableFilter>
+      ) : table ? (
+        <DataTable columns={table.columns} rows={table.rows} popular={table.popular} locale={locale} hooks={{ "data-hub-table": "" }} />
+      ) : (
+        <ItemList
+          items={items}
+          dates={section.records}
+          summaries
+          labels={labels}
+          empty={t.entity.noItems}
+          cards={hub.cards}
+          display={layout?.display}
+          collection={layout?.collection}
+          full={layout?.full}
+          className="my-0"
+        />
+      )}
+    </section>
+  ))
+}

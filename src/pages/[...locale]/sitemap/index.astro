@@ -1,0 +1,29 @@
+---
+
+import SiteTree from "../../../components/sitemap/SiteTree.astro";
+import { sitemapViews } from "../../../components/sitemap/views";
+import FilterTabs from "../../../components/ui/FilterTabs.astro";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { linkQuiet } from "../../../components/ui/primitives";
+import { fill, formatCount } from "../../../i18n/format";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import Page from "../../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const { root, pages, tabs } = await sitemapViews(locale, "tree");
+const rows = [{ ...root, children: [] }, ...root.children];
+---
+
+<Page shape="wide" title={pageTitle(t.footer.sitemap, t)} description={t.sitemap.description} locale={locale} hooks={{ "data-sitemap": "tree" }} childRow={false}>
+  <PageHeader slot="header" title={t.footer.sitemap} dek={fill(t.sitemap.dek, { n: formatCount(pages, locale) })} locale={locale}>
+    <a slot="meta" href="/sitemap-index.xml" class={linkQuiet} data-sitemap-xml>{t.sitemap.xml}</a>
+  </PageHeader>
+  <FilterTabs tabs={tabs} label={t.sitemap.views.label} locale={locale} class="mt-0 mb-v-6" />
+  <SiteTree nodes={rows} top />
+</Page>

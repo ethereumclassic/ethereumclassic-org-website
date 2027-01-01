@@ -1,0 +1,6 @@
+title: ESerialize
+url: https://eserialize.com/?input=string&output=hex
+kind: tool
+summary: The goal of this module is to provide easy functions to serialize and deserialize data for the Ethereum Stack.
+about: [developer-tools]
+tags: [development-experience]

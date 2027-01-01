@@ -1,0 +1,137 @@
+---
+
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { attachmentProps } from "../../../attachments/props";
+import type { DisclaimerProps } from "../../../components/banners/Notices";
+import { postJsonLd } from "../../../graph/jsonld";
+import { listed } from "../../../graph/select";
+import { defaultLocale } from "../../../i18n/locales";
+import { localizePath } from "../../../i18n/paths";
+import { itemFor, localeRefPaths } from "../../../i18n/static-paths";
+import { ui } from "../../../i18n/ui";
+import { uiNews } from "../../../i18n/ui-news";
+import { postPageKey } from "../../../layouts/cache-key";
+import {
+  authorLinks,
+  linksFor,
+  postItems,
+  prevNext,
+  relatedPosts,
+  seriesInfoProps,
+} from "../../../layouts/entity-data";
+import Post from "../../../layouts/Post.astro";
+import { opensWithVideo, readingMinutes, showsImage } from "../../../layouts/post-data";
+import { pagePath } from "../../../links/page-path";
+import { ogImageOf } from "../../../og/page-image";
+import { isOpinion } from "../../../schemas/blog";
+import { describePage } from "../../../surfaces/description";
+import { lastmodOf } from "../../../surfaces/lastmod";
+
+export async function getStaticPaths() {
+  return localeRefPaths(postItems, (item) => ({ slug: item.node.id }), postPageKey);
+}
+
+const { locale, ref } = Astro.props;
+const item = await itemFor(postItems, locale, ref);
+const t = ui(locale);
+const entry = item.entry as CollectionEntry<"blog">;
+const data = entry.data;
+const { Content, headings } = await render(entry);
+
+const opinion = isOpinion(data.tags);
+const kind = opinion ? "opinion" : "post";
+const debate = data.disclaimer === "debate" ? t.disclaimers.debate : undefined;
+const disclaimers: DisclaimerProps[] = [
+  ...(opinion
+    ? [
+        {
+          kind: "opinion",
+          title: t.opinion.title,
+          text: t.opinion.text,
+          link: { href: `${localizePath("/legal/", locale)}#posts`, label: t.opinion.policy },
+        },
+      ]
+    : []),
+  ...(debate ? [{ kind: "debate", ...debate }] : []),
+];
+const { previous, next } = await prevNext(item.node.id, locale);
+const related = await relatedPosts(item.node.id, locale);
+const series = await seriesInfoProps(item.node.key, locale);
+const video = /^\s*::video\{/m.test(entry.body ?? "");
+const body = entry.body ?? "";
+const minutes = readingMinutes(body, item.fallback ? defaultLocale : locale);
+const banner =
+  data.image && !showsImage(body, data.image.src) && !opensWithVideo(body)
+    ? { src: data.image, alt: data.imageAlt ?? "" }
+    : undefined;
+const authors = await authorLinks(data, locale);
+const attachments = await attachmentProps(data.attachments, {
+  locale,
+  title: item.title,
+  id: item.node.id,
+  file: item.node.file,
+});
+const site = String(Astro.site);
+const ogImage = await ogImageOf(data.ogImage ?? data.image);
+const description = describePage(data.summary, entry.body ?? "");
+const jsonld = postJsonLd({
+  site,
+  siteName: t.siteName,
+  slug: item.node.id,
+  url: new URL(item.url, site).href,
+  locale,
+  title: item.title,
+  summary: description,
+  date: data.date,
+  updated: data.updated,
+  modified: await lastmodOf(pagePath("post", item.node.id)),
+  image: new URL(ogImage.src, site).href,
+  authors: authors.map((a) => ({ id: a.key, kind: a.kind, name: a.title })),
+  byline: data.byline,
+  section: uiNews(locale).views.blog,
+  about: data.about,
+  mentions: data.mentions,
+  series: series && {
+    name: series.title,
+    url: new URL(series.href, site).href,
+    position: series.part,
+  },
+});
+---
+
+<Post
+  locale={locale}
+  ogImage={ogImage}
+  title={item.title}
+  heading={data.title}
+  summary={data.summary}
+  description={description}
+  date={data.date}
+  updated={data.updated}
+  kind={kind}
+  authors={authors}
+  byline={data.byline}
+  disclaimers={disclaimers}
+  unlisted={data.unlisted === true}
+  indexed={listed(item.node) && !item.fallback}
+  keywords={data.keywords}
+  fallback={item.fallback}
+  locales={item.node.locales}
+  about={await linksFor(data.about, locale)}
+  mentions={await linksFor(data.mentions, locale)}
+  previous={previous}
+  next={next}
+  related={related}
+  series={series}
+  video={video}
+  attachments={attachments}
+  headings={headings}
+  minutes={minutes}
+  banner={banner}
+  tags={data.tags}
+  file={entry.filePath}
+  jsonld={jsonld}
+>
+  <Content />
+</Post>

@@ -1,0 +1,64 @@
+# The daily link check (scripts/links/, docs/upkeep.md).
+#
+# It reads the links off the live site, checks each one and changes the archive
+# records. It never pushes. The change goes up as the archive-records artifact,
+# and the next daily batch (scripts/batch/archive.ts) brings it into main.
+# Failure counts and the Save Page Now queue live in the Actions cache under
+# .cache/links.
+#
+# The schedule does nothing until the repository variable UPKEEP_ENABLED is
+# "true". A run by hand works without it.
+
+name: Links
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    if: github.event_name == 'workflow_dispatch' || vars.UPKEEP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: upkeep
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2
+        with:
+          tool: lychee
+      - name: Restore link state
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/links
+          key: links-state-${{ github.run_id }}
+          restore-keys: links-state-
+      - name: Daily check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARCHIVE_ORG_ACCESS_KEY: ${{ secrets.ARCHIVE_ORG_ACCESS_KEY }}
+          ARCHIVE_ORG_SECRET_KEY: ${{ secrets.ARCHIVE_ORG_SECRET_KEY }}
+        run: |
+          pnpm links daily
+          git add -A content/data/archive
+          git diff --cached --binary > archive-records.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: archive-records
+          path: archive-records.patch
+          if-no-files-found: ignore

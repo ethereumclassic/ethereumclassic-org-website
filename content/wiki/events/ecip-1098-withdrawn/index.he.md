@@ -1,0 +1,10 @@
+---
+title: הצעת הקופה ECIP-1098 נמשכה בחזרה ו-IOHK עוזבת
+summary: ב-2021-09-20 משך ה-ETC Cooperative את תמיכתו בקופת הפרוטו ECIP-1098 של IOHK לאחר ש-IOHK דחתה תקרה על רווחי צוותי תוכנות הלקוח, ועד 2021-10-11 שחררה IOHK את גרסת Mantis האחרונה שלה ומשכה את ה-ECIP.
+caption: ה-Cooperative זונח את קופת הפרוטו ו-IOHK עוזבת את ETC.
+translation: machine
+---
+
+[[ecip-1098]], שנוצרה ב-2020-08-26, הייתה שולחת 20% מכל תגמול בלוק לחוזה קופה, ש-90% ממנו מחולקים בין צוותי תוכנות הלקוח ו-10% למענק Gitcoin ‏([ECIP-1098](https://ecips.ethereumclassic.org/ECIPs/ecip-1098)). ה-[[etc-cooperative]] השקיע חודשים בעיבודה מחדש יחד עם [[iohk-mantis|IOHK]]. ב-2021-09-20 הוא משך את תמיכתו. "הקש האחרון היה הדחייה של IOHK את 'מנגנון הגריפה'" שהציע [[bob-summerwill]], שהיה מעביר כספים של צוותי לקוח שלא נוצלו לקרן המענקים הקהילתית. "הריסון הזה על רווחים פרטיים היה 'לא מוחלט' עבור IOHK אך 'תנאי הכרחי' עבור ETC Cooperative". ה-Cooperative גם התנצל על כך שהשיחות "התנהלו מאחורי דלתיים סגורות זמן רב מדי" ([ETC Cooperative](https://etccooperative.org/posts/2021-09-20-withdraws-support-for-ecip-1098/)).
+
+IOHK פרסמה את Mantis v3.3.0 ב-2021-09-24 עם פיצול [[magneto]], ואמרה ש"זו הגרסה האחרונה המתוחזקת בידי צוות Mantis" ([GitHub](https://github.com/input-output-hk/mantis/releases/tag/v3.3.0)). ב-2021-10-11 פתח [[stevan-lohja]] בקשת משיכה, שמוזגה באותו יום, שהעבירה את ECIP-1098 ואת [[ecip-1097]] לסטטוס withdrawn (נמשכה בחזרה) משום ש"צוות Mantis ימשוך בחזרה את ECIP-1097/98" ([GitHub](https://github.com/ethereumclassic/ECIPs/pull/447)). בסקירה לאחור של ה-Cooperative נאמר ש-IOHK אז "הודיעה על פרישתה בפועל מהאקוסיסטם של ETC" ([ETC Cooperative](https://etccooperative.org/ETC-Cooperative-Retrospective-2021.pdf)). ציר הזמן של ethereumclassic.org אומר שב-2022-09-05 אותת Charles Hoskinson שבכוונתו "לייעד מחדש" את חשבון ה-Twitter הראשי של ETC, כשאחת הסיבות היא הקופה שנדחתה, והוא קושר את העברת [[twitter-ergo]] לאותה דחייה ([ethereumclassic.org](https://github.com/ethereumclassic/ethereumclassic.github.io/blob/master/content/knowledge/history/timeline.yaml)).

@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-01",
+  "pageViews": 48011,
+  "visitors": 10587,
+  "topPages": [
+    {
+      "path": "/",
+      "count": 11561
+    },
+    {
+      "path": "/news/tag/blog/",
+      "count": 4286
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 275
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 266
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 253
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 252
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 248
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 243
+    },
+    {
+      "path": "/blog/2024-06-26-a-call-to-wallets-to-use-the-standard-etc-derivation-path/",
+      "count": 238
+    },
+    {
+      "path": "/blog/2024-05-14-manage-your-etc-by-connecting-ledger-nano-s-plus-to-your-phone/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-05-23-etc-proof-of-work-course-27-what-does-security-mean-in-pow-blockchains/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-06-27-etc-proof-of-work-course-32-the-enormous-value-of-pow-during-banking-crises/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-07-25-etc-proof-of-work-course-34-mining-etc/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-07-30-ethereum-classic-pathways-by-etc-cooperative-istora-and-donald-mcintyre/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-05-16-etc-proof-of-work-course-26-pos-social-consensus-vs-pow-code-is-law/",
+      "count": 235
+    },
+    {
+      "path": "/blog/2024-06-25-why-you-should-mine-etc/",
+      "count": 235
+    },
+    {
+      "path": "/blog/2024-05-07-buying-and-trading-ethereum-classic-through-okx/",
+      "count": 235
+    },
+    {
+      "path": "/blog/2024-06-04-correcting-the-coinbase-article-about-ethereum-classic/",
+      "count": 235
+    },
+    {
+      "path": "/blog/2024-08-14-a-warning-of-false-dapps/",
+      "count": 234
+    },
+    {
+      "path": "/blog/2024-06-06-etc-proof-of-work-course-29-pow-is-a-commodity-pos-is-a-security/",
+      "count": 234
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 41642
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 681
+    },
+    {
+      "referrer": "google.com",
+      "count": 244
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 35
+    },
+    {
+      "referrer": "t.co",
+      "count": 23
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 22
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 11
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 6
+    },
+    {
+      "referrer": "chainlist.app",
+      "count": 6
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "baidu.com",
+      "count": 5
+    },
+    {
+      "referrer": "search.brave.com",
+      "count": 5
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 4
+    },
+    {
+      "referrer": "bing.com",
+      "count": 3
+    },
+    {
+      "referrer": "m.search.naver.com",
+      "count": 3
+    },
+    {
+      "referrer": "ethereumclassic.github.io",
+      "count": 2
+    },
+    {
+      "referrer": "cryptonisation.com",
+      "count": 2
+    },
+    {
+      "referrer": "blockchainmachines.com",
+      "count": 2
+    },
+    {
+      "referrer": "github.com",
+      "count": 2
+    },
+    {
+      "referrer": "aocr.org",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/rss-blog.xml",
+      "count": 87
+    },
+    {
+      "path": "/page-data/rss.xml/page-data.json",
+      "count": 83
+    },
+    {
+      "path": "/robots.txt",
+      "count": 78
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 73
+    },
+    {
+      "path": "/fb",
+      "count": 62
+    },
+    {
+      "path": "/fwc",
+      "count": 62
+    },
+    {
+      "path": "/1",
+      "count": 60
+    },
+    {
+      "path": "/aaabbbccc",
+      "count": 60
+    },
+    {
+      "path": "/fzh",
+      "count": 58
+    },
+    {
+      "path": "/main.c6d13be3ea6fc9cb.js",
+      "count": 42
+    },
+    {
+      "path": "/assets/favicon-aOK6_042.ico",
+      "count": 42
+    },
+    {
+      "path": "/assets/GanjingAbout-Cb73sJYd.js",
+      "count": 42
+    },
+    {
+      "path": "/res/favicon.ico",
+      "count": 42
+    },
+    {
+      "path": "/icons/favicon.ico",
+      "count": 41
+    },
+    {
+      "path": "/news5c/assets/images/logo.svg",
+      "count": 41
+    },
+    {
+      "path": "/images/01.jpg",
+      "count": 41
+    },
+    {
+      "path": "/wp-content/uploads/2023/02/1677572030-814390417fe413b.png",
+      "count": 40
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/logo-gold.png",
+      "count": 39
+    },
+    {
+      "path": "/wp-content/uploads/2020/10/official-logo-512x512.png",
+      "count": 39
+    },
+    {
+      "path": "/favicon-32x32.png",
+      "count": 37
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 15670
+    },
+    {
+      "country": "HK",
+      "count": 8013
+    },
+    {
+      "country": "CN",
+      "count": 3183
+    },
+    {
+      "country": "DE",
+      "count": 3086
+    },
+    {
+      "country": "SG",
+      "count": 2645
+    },
+    {
+      "country": "JP",
+      "count": 2084
+    },
+    {
+      "country": "FR",
+      "count": 1401
+    },
+    {
+      "country": "GB",
+      "count": 1351
+    },
+    {
+      "country": "UA",
+      "count": 1299
+    },
+    {
+      "country": "NL",
+      "count": 1159
+    },
+    {
+      "country": "CZ",
+      "count": 579
+    },
+    {
+      "country": "CA",
+      "count": 555
+    },
+    {
+      "country": "BR",
+      "count": 491
+    },
+    {
+      "country": "PL",
+      "count": 416
+    },
+    {
+      "country": "IE",
+      "count": 369
+    },
+    {
+      "country": "VN",
+      "count": 366
+    },
+    {
+      "country": "ZA",
+      "count": 350
+    },
+    {
+      "country": "ES",
+      "count": 347
+    },
+    {
+      "country": "RU",
+      "count": 316
+    },
+    {
+      "country": "BD",
+      "count": 288
+    },
+    {
+      "country": "IR",
+      "count": 281
+    },
+    {
+      "country": "IT",
+      "count": 260
+    },
+    {
+      "country": "RS",
+      "count": 210
+    },
+    {
+      "country": "CH",
+      "count": 207
+    },
+    {
+      "country": "SC",
+      "count": 205
+    },
+    {
+      "country": "FI",
+      "count": 189
+    },
+    {
+      "country": "SI",
+      "count": 173
+    },
+    {
+      "country": "CR",
+      "count": 150
+    },
+    {
+      "country": "RO",
+      "count": 144
+    },
+    {
+      "country": "IN",
+      "count": 135
+    },
+    {
+      "country": "AU",
+      "count": 124
+    },
+    {
+      "country": "TR",
+      "count": 107
+    },
+    {
+      "country": "AR",
+      "count": 106
+    },
+    {
+      "country": "ID",
+      "count": 100
+    },
+    {
+      "country": "KR",
+      "count": 92
+    },
+    {
+      "country": "LT",
+      "count": 90
+    },
+    {
+      "country": "DK",
+      "count": 85
+    },
+    {
+      "country": "HU",
+      "count": 78
+    },
+    {
+      "country": "PH",
+      "count": 76
+    },
+    {
+      "country": "SK",
+      "count": 72
+    },
+    {
+      "country": "EE",
+      "count": 66
+    },
+    {
+      "country": "GR",
+      "count": 65
+    },
+    {
+      "country": "MX",
+      "count": 62
+    },
+    {
+      "country": "TH",
+      "count": 54
+    },
+    {
+      "country": "LV",
+      "count": 51
+    },
+    {
+      "country": "CO",
+      "count": 45
+    },
+    {
+      "country": "CL",
+      "count": 44
+    },
+    {
+      "country": "SE",
+      "count": 39
+    },
+    {
+      "country": "BE",
+      "count": 36
+    },
+    {
+      "country": "MY",
+      "count": 36
+    }
+  ],
+  "bandwidth": 4583312912
+}

@@ -1,0 +1,24 @@
+:root:not([data-page="landing"]) {
+  & article[data-entity-type="guide"] .prose > ol {
+    list-style: none;
+    counter-reset: step;
+    padding-inline-start: 2.5rem;
+  }
+
+  & article[data-entity-type="guide"] .prose > ol > li {
+    position: relative;
+    counter-increment: step;
+  }
+
+  & article[data-entity-type="guide"] .prose > ol > li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: -2.5rem;
+    top: -0.1em;
+    color: var(--green);
+    font-family: var(--serif);
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+}

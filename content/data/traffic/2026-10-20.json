@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-20",
+  "pageViews": 61964,
+  "visitors": 10579,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 20490
+    },
+    {
+      "path": "/",
+      "count": 8212
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 323
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 247
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 245
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 242
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 242
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 240
+    },
+    {
+      "path": "/blog/2025-11-05-discord-migration/",
+      "count": 238
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-06-13-etc-proof-of-work-course-30-why-does-etc-have-value/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2025-10-15-why-ethereum-classic-endures/",
+      "count": 229
+    },
+    {
+      "path": "/blog/2025-10-11-what-do-we-want-for-the-future-of-ethereum-classic/",
+      "count": 229
+    },
+    {
+      "path": "/blog/2024-06-26-a-call-to-wallets-to-use-the-standard-etc-derivation-path/",
+      "count": 227
+    },
+    {
+      "path": "/blog/2024-07-23-what-are-externally-owned-addresses-and-contract-addresses-in-ethereum-classic/",
+      "count": 227
+    },
+    {
+      "path": "/news/",
+      "count": 225
+    },
+    {
+      "path": "/blog/2024-07-31-using-ethereum-classic-with-guarda-wallet/",
+      "count": 224
+    },
+    {
+      "path": "/blog/2024-07-17-why-ethereum-classic-should-be-the-second-largest-blockchain-in-the-world/",
+      "count": 224
+    },
+    {
+      "path": "/blog/2024-07-24-the-negative-effects-of-eip-1559/",
+      "count": 224
+    },
+    {
+      "path": "/blog/2024-07-11-etc-proof-of-work-course-33-tthe-meaning-of-finality-in-pow/",
+      "count": 223
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 57022
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 3140
+    },
+    {
+      "referrer": "google.com",
+      "count": 146
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 40
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 35
+    },
+    {
+      "referrer": "t.co",
+      "count": 25
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 12
+    },
+    {
+      "referrer": "baidu.com",
+      "count": 9
+    },
+    {
+      "referrer": "uniuit.com",
+      "count": 7
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 6
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "bing.com",
+      "count": 3
+    },
+    {
+      "referrer": "github.com",
+      "count": 3
+    },
+    {
+      "referrer": "search.brave.com",
+      "count": 2
+    },
+    {
+      "referrer": "google.org",
+      "count": 2
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 2
+    },
+    {
+      "referrer": "yandex.by",
+      "count": 2
+    },
+    {
+      "referrer": "yandex.org",
+      "count": 2
+    },
+    {
+      "referrer": "coinweb.com",
+      "count": 2
+    },
+    {
+      "referrer": "xrpbtc.ru",
+      "count": 1
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/rss-blog.xml",
+      "count": 89
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 80
+    },
+    {
+      "path": "/fwc",
+      "count": 55
+    },
+    {
+      "path": "/fzh",
+      "count": 54
+    },
+    {
+      "path": "/1",
+      "count": 54
+    },
+    {
+      "path": "/aaabbbccc",
+      "count": 53
+    },
+    {
+      "path": "/fb",
+      "count": 52
+    },
+    {
+      "path": "/robots.txt",
+      "count": 46
+    },
+    {
+      "path": "/wp-content/uploads/2020/10/official-logo-512x512.png",
+      "count": 41
+    },
+    {
+      "path": "/assets/GanjingAbout-Cb73sJYd.js",
+      "count": 37
+    },
+    {
+      "path": "/assets/favicon-aOK6_042.ico",
+      "count": 37
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/logo-gold.png",
+      "count": 37
+    },
+    {
+      "path": "/res/favicon.ico",
+      "count": 37
+    },
+    {
+      "path": "/icons/favicon.ico",
+      "count": 36
+    },
+    {
+      "path": "/images/01.jpg",
+      "count": 36
+    },
+    {
+      "path": "/wp-content/uploads/2023/02/1677572030-814390417fe413b.png",
+      "count": 36
+    },
+    {
+      "path": "/news5c/assets/images/logo.svg",
+      "count": 36
+    },
+    {
+      "path": "/favicon-32x32.png",
+      "count": 35
+    },
+    {
+      "path": "/main.c6d13be3ea6fc9cb.js",
+      "count": 33
+    },
+    {
+      "path": "/.env.local",
+      "count": 27
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 21481
+    },
+    {
+      "country": "CN",
+      "count": 5841
+    },
+    {
+      "country": "DE",
+      "count": 5005
+    },
+    {
+      "country": "HK",
+      "count": 4789
+    },
+    {
+      "country": "GB",
+      "count": 4176
+    },
+    {
+      "country": "NL",
+      "count": 4056
+    },
+    {
+      "country": "CA",
+      "count": 3124
+    },
+    {
+      "country": "SG",
+      "count": 2650
+    },
+    {
+      "country": "FR",
+      "count": 1871
+    },
+    {
+      "country": "JP",
+      "count": 1589
+    },
+    {
+      "country": "CZ",
+      "count": 795
+    },
+    {
+      "country": "AT",
+      "count": 687
+    },
+    {
+      "country": "BR",
+      "count": 401
+    },
+    {
+      "country": "ES",
+      "count": 381
+    },
+    {
+      "country": "ZA",
+      "count": 361
+    },
+    {
+      "country": "IE",
+      "count": 338
+    },
+    {
+      "country": "PL",
+      "count": 337
+    },
+    {
+      "country": "IT",
+      "count": 262
+    },
+    {
+      "country": "IR",
+      "count": 249
+    },
+    {
+      "country": "FI",
+      "count": 222
+    },
+    {
+      "country": "CH",
+      "count": 188
+    },
+    {
+      "country": "IN",
+      "count": 166
+    },
+    {
+      "country": "SI",
+      "count": 159
+    },
+    {
+      "country": "RO",
+      "count": 137
+    },
+    {
+      "country": "RU",
+      "count": 132
+    },
+    {
+      "country": "NG",
+      "count": 130
+    },
+    {
+      "country": "RS",
+      "count": 129
+    },
+    {
+      "country": "KR",
+      "count": 119
+    },
+    {
+      "country": "CR",
+      "count": 113
+    },
+    {
+      "country": "TR",
+      "count": 110
+    },
+    {
+      "country": "LT",
+      "count": 105
+    },
+    {
+      "country": "MX",
+      "count": 103
+    },
+    {
+      "country": "UA",
+      "count": 87
+    },
+    {
+      "country": "HU",
+      "count": 85
+    },
+    {
+      "country": "AR",
+      "count": 81
+    },
+    {
+      "country": "ID",
+      "count": 81
+    },
+    {
+      "country": "DK",
+      "count": 81
+    },
+    {
+      "country": "GR",
+      "count": 74
+    },
+    {
+      "country": "BD",
+      "count": 70
+    },
+    {
+      "country": "SK",
+      "count": 65
+    },
+    {
+      "country": "PH",
+      "count": 65
+    },
+    {
+      "country": "VN",
+      "count": 56
+    },
+    {
+      "country": "LV",
+      "count": 51
+    },
+    {
+      "country": "AU",
+      "count": 50
+    },
+    {
+      "country": "SE",
+      "count": 48
+    },
+    {
+      "country": "CL",
+      "count": 47
+    },
+    {
+      "country": "EE",
+      "count": 43
+    },
+    {
+      "country": "HN",
+      "count": 42
+    },
+    {
+      "country": "PT",
+      "count": 37
+    },
+    {
+      "country": "CO",
+      "count": 36
+    }
+  ],
+  "bandwidth": 5983042886
+}

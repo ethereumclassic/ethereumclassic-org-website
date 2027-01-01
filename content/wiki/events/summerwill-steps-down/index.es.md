@@ -1,0 +1,10 @@
+---
+title: Summerwill dimite y la Cooperative abandona Grants DAO
+summary: El 2024-12-05, Bob Summerwill anunció que dejaría ETC Cooperative a finales de 2024, después de que sus reservas cayeran de $4.2M a $2.25M, y la Cooperative abandonó ETC Grants DAO.
+caption: Summerwill se va y la Cooperative deja Grants DAO.
+translation: machine
+---
+
+[[bob-summerwill]] anunció el 2024-12-05 que a finales de año dejaba el cargo de director ejecutivo de [[etc-cooperative]], que ocupaba desde enero de 2019. Entre marzo y agosto de 2024, las reservas de la Cooperative en USD y ETC cayeron de $4.2M a $2.25M. El gasto mensual pasó de $147K a $99K y luego a $72K de cara a 2025, y con la subida del precio de ETC en el cuarto trimestre calculó que los fondos alcanzarían hasta septiembre de 2027. Hubo recortes de personal después de la [[pow-summit-2024]], y a mediados de noviembre el equipo de desarrollo del núcleo pasó de tres desarrolladores a dos. [[ziogaschr]] y [[diego-ll]] continuaron como desarrolladores del núcleo ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+El mismo artículo decía que la Cooperative ya no formaba parte de [[etc-grants-dao]]. De los $10M que [[antpool]] y [[bitmain]] habían comprometido más de dos años antes, «solo unos $500K de esos fondos llegaron a los equipos de los proyectos», y el programa abierto de subvenciones «fue en gran medida ineficaz, y algunos proyectos resultaron ser auténticos rug pulls». Los fondos no gastados seguían bajo el control exclusivo de Bitmain y ascendían a más de $11M. El consejo dijo que estaba «evaluando los siguientes pasos para Ethereum Classic Cooperative, incluidos los planes de sucesión» ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). La retrospectiva de 2024 de la Cooperative, publicada el 2025-03-14, da las mismas cifras y fecha la salida de Grants DAO «a fecha del 5 de diciembre» ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

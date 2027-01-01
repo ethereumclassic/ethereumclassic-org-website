@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-20",
+  "pageViews": 127460,
+  "visitors": 13374,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 89029
+    },
+    {
+      "path": "/",
+      "count": 4370
+    },
+    {
+      "path": "/news/",
+      "count": 600
+    },
+    {
+      "path": "/services/",
+      "count": 337
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 333
+    },
+    {
+      "path": "/blog/2026-10-28-run-your-own-etc-node-part-2-run-core-geth-with-docker/",
+      "count": 325
+    },
+    {
+      "path": "/blog/2026-11-18-run-your-own-etc-node-part-3-download-the-core-geth-binary/",
+      "count": 320
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 304
+    },
+    {
+      "path": "/community/events/",
+      "count": 303
+    },
+    {
+      "path": "/zh/",
+      "count": 107
+    },
+    {
+      "path": "/knowledge/foundation/",
+      "count": 94
+    },
+    {
+      "path": "/knowledge/history/",
+      "count": 79
+    },
+    {
+      "path": "/services/apps/",
+      "count": 74
+    },
+    {
+      "path": "/mining/",
+      "count": 74
+    },
+    {
+      "path": "/blog/2023-02-09-ethereum-classic-course-8-ethereum-classics-monetary-policy/",
+      "count": 71
+    },
+    {
+      "path": "/blog/2026-12-05-security-advisory-website-build-pipeline-incident/",
+      "count": 69
+    },
+    {
+      "path": "/ar/",
+      "count": 65
+    },
+    {
+      "path": "/de/",
+      "count": 64
+    },
+    {
+      "path": "/why-classic/",
+      "count": 63
+    },
+    {
+      "path": "/fr/",
+      "count": 63
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 116974
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 1622
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 126
+    },
+    {
+      "referrer": "google.com",
+      "count": 78
+    },
+    {
+      "referrer": "t.co",
+      "count": 14
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 12
+    },
+    {
+      "referrer": "bing.com",
+      "count": 7
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 7
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 5
+    },
+    {
+      "referrer": "cmamastg.com",
+      "count": 4
+    },
+    {
+      "referrer": "ecips.ethereumclassic.org",
+      "count": 3
+    },
+    {
+      "referrer": "coingecko.com",
+      "count": 3
+    },
+    {
+      "referrer": "duckduckgo.com",
+      "count": 3
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 3
+    },
+    {
+      "referrer": "docs.ethereumclassic.org",
+      "count": 3
+    },
+    {
+      "referrer": "unblock.net",
+      "count": 2
+    },
+    {
+      "referrer": "trademarketsnews.com",
+      "count": 2
+    },
+    {
+      "referrer": "wordpress.ethereumclassic.org",
+      "count": 2
+    },
+    {
+      "referrer": "figment.io",
+      "count": 2
+    },
+    {
+      "referrer": "cc.ethereumclassic.org",
+      "count": 1
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.well-known/security.txt",
+      "count": 143
+    },
+    {
+      "path": "/security",
+      "count": 132
+    },
+    {
+      "path": "/bug-bounty",
+      "count": 131
+    },
+    {
+      "path": "/security.txt",
+      "count": 129
+    },
+    {
+      "path": "/bugbounty",
+      "count": 128
+    },
+    {
+      "path": "/responsible-disclosure",
+      "count": 128
+    },
+    {
+      "path": "/vulnerability-disclosure",
+      "count": 127
+    },
+    {
+      "path": "/robots.txt",
+      "count": 96
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 92
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 80
+    },
+    {
+      "path": "/",
+      "count": 44
+    },
+    {
+      "path": "/el/blog/2022-12-29-ethereum-classic-course-2-the-cypherpunks",
+      "count": 40
+    },
+    {
+      "path": "/nl/blog/2016-10-17-gas-reprice-hard-fork",
+      "count": 40
+    },
+    {
+      "path": "/ru/blog/2024-01-23-the-blockchain-protocol-is-the-constitution",
+      "count": 39
+    },
+    {
+      "path": "/ru/blog/2023-05-04-ethereum-classic-course-20-what-are-custodial-and-non-custodial-wallets",
+      "count": 39
+    },
+    {
+      "path": "/nl/blog/2023-03-02-ethereum-classic-course-11-ethereum-classic-social-and-physical-layer-security",
+      "count": 38
+    },
+    {
+      "path": "/th/blog/2023-03-23-ethereum-classic-course-14-what-are-smart-contracts",
+      "count": 38
+    },
+    {
+      "path": "/ru/blog/2022-11-27-internationalization-korena",
+      "count": 38
+    },
+    {
+      "path": "/th/blog/2016-12-12-TeamGrothendieck",
+      "count": 38
+    },
+    {
+      "path": "/ar/blog/2017-10-25-all-thats-new-in-classic-october-edition",
+      "count": 38
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 46415
+    },
+    {
+      "country": "DE",
+      "count": 24149
+    },
+    {
+      "country": "GB",
+      "count": 14701
+    },
+    {
+      "country": "CA",
+      "count": 10044
+    },
+    {
+      "country": "CN",
+      "count": 7411
+    },
+    {
+      "country": "NL",
+      "count": 5710
+    },
+    {
+      "country": "AT",
+      "count": 3681
+    },
+    {
+      "country": "JP",
+      "count": 2049
+    },
+    {
+      "country": "FR",
+      "count": 1779
+    },
+    {
+      "country": "BR",
+      "count": 1561
+    },
+    {
+      "country": "SG",
+      "count": 1531
+    },
+    {
+      "country": "CZ",
+      "count": 1242
+    },
+    {
+      "country": "RU",
+      "count": 781
+    },
+    {
+      "country": "UA",
+      "count": 556
+    },
+    {
+      "country": "FI",
+      "count": 468
+    },
+    {
+      "country": "ID",
+      "count": 460
+    },
+    {
+      "country": "TR",
+      "count": 349
+    },
+    {
+      "country": "MX",
+      "count": 258
+    },
+    {
+      "country": "IN",
+      "count": 221
+    },
+    {
+      "country": "IR",
+      "count": 215
+    },
+    {
+      "country": "BE",
+      "count": 212
+    },
+    {
+      "country": "AR",
+      "count": 192
+    },
+    {
+      "country": "PH",
+      "count": 152
+    },
+    {
+      "country": "BD",
+      "count": 151
+    },
+    {
+      "country": "HK",
+      "count": 143
+    },
+    {
+      "country": "VN",
+      "count": 139
+    },
+    {
+      "country": "PK",
+      "count": 130
+    },
+    {
+      "country": "MY",
+      "count": 117
+    },
+    {
+      "country": "SA",
+      "count": 108
+    },
+    {
+      "country": "SC",
+      "count": 107
+    },
+    {
+      "country": "KR",
+      "count": 100
+    },
+    {
+      "country": "IQ",
+      "count": 99
+    },
+    {
+      "country": "CO",
+      "count": 87
+    },
+    {
+      "country": "IL",
+      "count": 82
+    },
+    {
+      "country": "IT",
+      "count": 80
+    },
+    {
+      "country": "KZ",
+      "count": 74
+    },
+    {
+      "country": "IE",
+      "count": 72
+    },
+    {
+      "country": "AU",
+      "count": 71
+    },
+    {
+      "country": "ES",
+      "count": 69
+    },
+    {
+      "country": "XK",
+      "count": 67
+    },
+    {
+      "country": "EC",
+      "count": 65
+    },
+    {
+      "country": "ZA",
+      "count": 65
+    },
+    {
+      "country": "MD",
+      "count": 65
+    },
+    {
+      "country": "VE",
+      "count": 63
+    },
+    {
+      "country": "UZ",
+      "count": 63
+    },
+    {
+      "country": "PE",
+      "count": 59
+    },
+    {
+      "country": "PY",
+      "count": 58
+    },
+    {
+      "country": "AE",
+      "count": 57
+    },
+    {
+      "country": "MA",
+      "count": 57
+    },
+    {
+      "country": "TW",
+      "count": 56
+    }
+  ],
+  "bandwidth": 12644401652
+}

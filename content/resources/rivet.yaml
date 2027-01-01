@@ -1,0 +1,6 @@
+title: Rivet
+url: https://rivet.link/
+kind: tool
+summary: Rivet is an Ethereum Virtual Machine (EVM) Remote Procedure Call (RPC) providing Ethereum Classic (ETC) endpoints.
+about: [developer-tools, etc-cooperative-rpc]
+tags: [node-deployment]

@@ -1,0 +1,134 @@
+# The weekly pull request (scripts/batch/weekly.ts, docs/upkeep.md), with what a
+# person has to read: links from sources nobody vouches for, tags and summaries
+# for news, and links that moved or rotted.
+#
+# `collect` holds the model key and reads text from strangers, so its token only
+# reads. `pull-request` can write, and runs none of it. While last week's pull
+# request is open, no new one is made.
+#
+# The schedule does nothing until the repository variable UPKEEP_ENABLED is
+# "true". A run by hand works without it.
+
+name: Weekly updates
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays, after the daily batch.
+    - cron: "37 6 * * 1"
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || vars.UPKEEP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: upkeep
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      changed: ${{ steps.result.outputs.changed }}
+      failed: ${{ steps.result.outputs.failed }}
+    steps:
+      - name: Look for an open weekly pull request
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:weekly-updates" --jq '.[0].html_url // empty')
+          if [ -n "$url" ]; then
+            echo "::notice::$url is still open, so there is no new one this week"
+          else
+            echo "none=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.open.outputs.none == 'true'
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        if: steps.open.outputs.none == 'true'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        if: steps.open.outputs.none == 'true'
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+        if: steps.open.outputs.none == 'true'
+      - name: Run the weekly job
+        if: steps.open.outputs.none == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          # 30 links one by one, and 30 news items in tens.
+          LLM_MAX_CALLS: "40"
+        run: pnpm weekly --limit 30 --out "$RUNNER_TEMP/weekly"
+      - name: Sum up
+        id: result
+        if: steps.open.outputs.none == 'true'
+        run: |
+          cd "$RUNNER_TEMP/weekly"
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -s changes.patch ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          echo "failed=$(wc -l < failed.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.result.outputs.changed == 'true'
+        with:
+          name: weekly
+          path: ${{ runner.temp }}/weekly
+          retention-days: 7
+
+  pull-request:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: weekly
+          path: ${{ runner.temp }}/weekly
+      - name: Push the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/batch/publish.ts "$RUNNER_TEMP/weekly" weekly
+      # Needs "Allow GitHub Actions to create and approve pull requests". Should it fail,
+      # the branch is there, and the link opens the pull request by hand.
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create --base main --head weekly-updates \
+            --title "Weekly updates, $(date -u +%F)" --body-file "$RUNNER_TEMP/weekly/body.md" || {
+            echo "::error::Open it by hand at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...weekly-updates?expand=1"
+            exit 1
+          }
+
+  sources:
+    needs: [collect, pull-request]
+    if: always() && needs.collect.result == 'success' && needs.collect.outputs.failed != '' && needs.collect.outputs.failed != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          FAILED: ${{ needs.collect.outputs.failed }}
+        run: |
+          echo "::error::$FAILED sources or steps failed, the summary of this run names them"
+          exit 1

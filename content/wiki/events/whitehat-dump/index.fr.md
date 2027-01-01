@@ -1,0 +1,12 @@
+---
+title: Le White Hat Group tente de vendre ses ETC issus de The DAO
+summary: Les 2016-08-09 et 2016-08-10, le White Hat Group a envoyé environ 2,99 millions d’ETC récupérés de The DAO à quatre plateformes d’échange pour les convertir en ETH, et Poloniex et Kraken en ont gelé la majeure partie.
+caption: Des white hats envoient les ETC de The DAO aux plateformes, qui en gèlent la plupart.
+translation: machine
+---
+
+Le [[white-hat-group]] avait transféré le reste de l’ether de The DAO dans ses propres DAO filles lors de la [[white-hat-drain|vidange opérée par les white hats]], et après le [[dao-fork|DAO Fork]] les mêmes contrats détenaient des ETC. La White Hat DAO n° 78 détenait environ 7,2 millions d’ETC ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). À partir du 2016-08-09, sans annonce publique préalable, environ 2 987 009 ETC ont quitté le multisig du groupe `0x1ac729d2db43103faf213cb9371d6b42ea7a830f` à destination de Poloniex, Kraken, Bittrex et Yunbi ([ethereumclassic.com](https://ethereumclassic.com/research/dao-fork)). Bity, une plateforme d’échange suisse, les a envoyés depuis ses comptes vérifiés.
+
+Poloniex a gelé les dépôts avant que ses transactions ne passent, et Kraken a laissé les échanges commencer puis a bloqué les retraits ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). Les ETC déposés sur Bittrex et Yunbi ont été vendus ensemble au prix du marché à 06:00 UTC le 2016-08-10 ([WhalePanda](https://medium.com/@WhalePanda/ethereum-chain-of-liars-thieves-b04aaa0762cb)). Bity a évalué la part convertie à environ 14 % des 7,2 millions d’ETC.
+
+Bity a écrit être « convaincue que convertir au moins une part importante des ETC en ETH était dans le meilleur intérêt des détenteurs de jetons DAO », en invoquant le risque de rejeu, l’absence d’outils pour ETC et des menaces d’attaques à 51 %. WhalePanda a qualifié ces ventes de dumping « visant à faire s’effondrer le marché de l’ETC ». Le 2016-08-14, Bity a indiqué que le groupe distribuerait finalement des ETC aux détenteurs de jetons DAO au bloc 1,919,999. Bitcoin Magazine a rapporté que 28 % des fonds du groupe se trouvaient encore chez Poloniex et 16 % chez Kraken lorsqu’environ 4,1 millions d’ETC ont été mis à disposition pour retrait le 2016-08-30, lors du [[dao-funds-unlock|déblocage des fonds de The DAO]] ([Bitcoin Magazine](https://bitcoinmagazine.com/business/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)).

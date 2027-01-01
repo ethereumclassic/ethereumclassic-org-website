@@ -1,0 +1,13 @@
+{
+  "month": "2026-08",
+  "summary": {
+    "hashrate": 153683272223590,
+    "difficulty": 2084041000669334,
+    "blockTime": 13.56,
+    "endBlock": 25256758,
+    "supply": 158080433,
+    "transactionsPerDay": 7250,
+    "source": "BigQuery classix-etc-data.crypto_ethereum_classic, queried 2026-10-29, scripts/history/monthly.sql"
+  },
+  "days": []
+}

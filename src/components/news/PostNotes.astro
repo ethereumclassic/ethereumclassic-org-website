@@ -1,0 +1,17 @@
+---
+
+import type { ImageMetadata } from "astro";
+import { uiNews } from "../../i18n/ui-news";
+import Figure from "../ui/Figure.astro";
+
+interface Props {
+  locale: string;
+  banner?: { src: ImageMetadata; alt: string };
+}
+
+const p = Astro.props;
+const tn = uiNews(p.locale);
+---
+
+<p data-site-disclaimer data-pagefind-ignore class="mt-v-4 mb-0 max-w-measure text-meta/[1.55] text-dim">{tn.post.disclaimer}</p>
+{p.banner && <div class="mt-v-8 *:m-0"><Figure src={p.banner.src} alt={p.banner.alt} /></div>}

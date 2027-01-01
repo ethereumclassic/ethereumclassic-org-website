@@ -1,0 +1,5 @@
+title: Triforce
+url: https://triforce.classix.dev/
+kind: tool
+summary: Ethereum Classic network and client-diversity dashboard, with node status across four clients, reorgs, the mempool and a devp2p peer explorer.
+about: [network-monitors, triforce]

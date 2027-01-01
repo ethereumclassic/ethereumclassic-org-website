@@ -1,0 +1,4 @@
+- { person: kevin-lord, role: author, origin: git, hash: dd088d }
+- { person: r0n1n, role: editor, from: 2020-09-02, to: 2020-09-21, edits: 5, origin: git, hash: 6b0d9a }
+- { person: istora-mandiri, role: editor, from: 2022-03-03, to: 2022-03-03, edits: 1, origin: git, hash: 0eb731 }
+- { person: kevin-lord, role: editor, origin: git, hash: ba84d6 }

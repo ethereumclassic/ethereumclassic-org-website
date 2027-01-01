@@ -1,0 +1,12 @@
+---
+title: Nasce ETCDEV
+summary: Il 2017-02-20 un team di collaboratori di lunga data di ETC guidato da Igor Artamonov si è costituito come ETCDEV, che ha poi lavorato a ETC Geth, al wallet Emerald, alla politica monetaria ECIP-1017 e a SputnikVM.
+caption: Collaboratori di lunga data di ETC diventano l'ETCDEV Team.
+translation: machine
+---
+
+La cronologia storica di ethereumclassic.org data il cambiamento al 2017-02-20, quando “un team di collaboratori e volontari di lunga data di ETC assume il nuovo nome di team ETCDEV” ([cronologia](https://github.com/ethereumclassic/ethereumclassic.github.io/blob/master/content/knowledge/history/timeline.yaml)). Mastering Ethereum indica lo stesso giorno e scrive che “Si forma l'ETCDEVTeam, guidato da Igor Artamonov, uno dei primi sviluppatori di ETC” ([Mastering Ethereum](https://github.com/ethereumbook/ethereumbook/blob/first_edition_first_print/appdx-forks-history.asciidoc)). Nel dicembre 2016 [[igor-artamonov]] era stato annunciato come relatore a un evento londinese sulla politica monetaria in qualità di CTO di Classic Development Labs ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-12-04-monetary-policy-event)).
+
+La homepage del team su etcdevteam.com era online entro il 2017-02-23. Classic Ether indicava Artamonov come chief technology officer, Pascal de Kloe come programmatore Go, Dmitry Ulanov e Stewart Mackenzie come programmatori Rust e [[matthew-mazur]], autore della proposta di politica monetaria [[ecip-1017]], come analista strategico. Avtar Sehra, Elaine Ou, [[arvicco]] e [[cody-burns]] erano consulenti. Il sito descriveva una nuova Ethereum Virtual Machine scritta in Rust, un wallet desktop e un SDK dal nome in codice Emerald, diventato poi [[emerald-wallet]], i test di ECIP-1017 ed ETC Geth ([Classic Ether](https://medium.com/@classicether/etcdev-team-launches-homepage-at-etcdevteam-com-c6d4ef80469a), [newsletter](https://ethereumclassic.org/blog/2017-03-02-newsletter)). [[wei-tang]] e [[meowsbits]] si sono uniti nell'aprile 2017, in un resoconto settimanale che trattava anche SputnikVM ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-04-19-newsletter)).
+
+ETCDEV ha pubblicato la dichiarazione sulla politica monetaria ([[monetary-policy-statement]]) nove giorni dopo la data indicata dalla cronologia. Ha chiuso il 2018-12-03, quando Artamonov ha scritto che “ETCDEV non può continuare a lavorare nella situazione attuale” ([Crypto Briefing](https://cryptobriefing.com/etcdev-ethereum-classic/), [[etcdev-shutdown]]).

@@ -1,0 +1,4 @@
+- { person: christian-seberino, role: author, origin: git, hash: 9ede32 }
+- { person: christian-seberino, role: editor, from: 2016-11-07, to: 2016-11-25, edits: 3, origin: git, hash: 0c06d6 }
+- { person: istora-mandiri, role: editor, from: 2019-11-06, to: 2022-03-03, edits: 2, origin: git, hash: 6908c9 }
+- { person: r0n1n, role: editor, from: 2020-04-21, to: 2020-04-21, edits: 1, origin: git, hash: f3f0aa }

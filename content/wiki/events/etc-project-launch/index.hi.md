@@ -1,0 +1,12 @@
+---
+title: Ethereum Classic प्रोजेक्ट की शुरुआत
+summary: 2016-07-15 को, DAO फ़ोर्क से कुछ दिन पहले, Arvicco ने मूल Ethereum चेन को चालू रखने की अपील पोस्ट की और उपयोगकर्ताओं व माइनरों से अपग्रेड न करने को कहा।
+caption: मूल चेन को चालू रखने की अपील।
+translation: machine
+---
+
+2016-07-15 को 06:57 UTC पर Reddit उपयोगकर्ता bit_novosti ने r/ethereum पर "Ethereum Classic: keep original censorship-resistant Ethereum going" पोस्ट की, जिसमें ethereumclassic GitHub संगठन के एक README का लिंक था ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/))। यह संगठन उसी दिन 02:11 UTC पर बनाया गया था ([GitHub](https://api.github.com/orgs/ethereumclassic))। उस पाठ में कहा गया है कि "Foundation को नियंत्रित करने वाले निहित स्वार्थ, एक अच्छे-ख़ासे आर्थिक अल्पसंख्यक के सैद्धांतिक विरोध के बावजूद DAO बेलआउट हार्ड फ़ोर्क को ज़बरदस्ती थोप रहे हैं" और इसमें [[carbonvote]] की गिनती का हवाला दिया गया है, जिसके अनुसार "ETH धारकों में से 19% इस हार्ड फ़ोर्क का विरोध करते हैं" ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/))।
+
+इसमें उपयोगकर्ताओं से कहा गया कि वे "Ethereum Foundation द्वारा थोपे गए हार्ड फ़ोर्क क्लाइंट संस्करण पर" अपग्रेड न करें, और "सभी प्रमुख Ethereum क्लाइंट के बिना फ़ोर्क वाले संस्करण" देने का वादा किया गया। माइनरों से अपने मौजूदा सॉफ़्टवेयर के साथ माइनिंग जारी रखने को कहा गया, क्योंकि कठिनाई "जल्द ही वास्तविक हैशरेट के अनुसार ढल जाएगी (केवल 2048 ब्लॉक, कुछ घंटे)"। इसमें बताया गया कि Bitsquare वह एकमात्र एक्सचेंज है जो ETC रखने पर सहमत हुआ है, और स्वयंसेवकों को [[r-ethereumclassic]] और GitHub की ओर भेजा गया ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/))। अपस्ट्रीम पैच को "Redhat और CentOS के बीच के संबंध की तरह" बनाए रखने की इसकी योजना में freeworldcomputer-project के README के शब्द इस्तेमाल हुए हैं। उस README पर Seed के हस्ताक्षर हैं, वह आख़िरी बार 2016-06-26 को अपडेट हुआ था, और पोस्ट में उसका लिंक है ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project))। Medium वाला संस्करण 2016-07-16 को प्रकाशित हुआ ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255))।
+
+[[arvicco]], जिनका व्यवसाय BitNovosti है, ने बाद में इसे "मूल Ethereum चेन को बनाए रखने के लिए कार्रवाई का आह्वान" बताया, जो [[crypto-decentralist-manifesto]] के बाद आया था ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/))।

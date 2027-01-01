@@ -1,0 +1,749 @@
+---
+
+import { attachmentProps } from "../../attachments/props";
+import { ui } from "../../i18n/ui";
+import { youtubeStill } from "../../images/remote";
+import { creditProps } from "../../layouts/credit-data";
+import { postItems } from "../../layouts/entity-data";
+import Page from "../../layouts/Page.astro";
+import { repoUrl } from "../../links/repo";
+import { Announcement } from "../banners/Announcement";
+import { announcementsOn } from "../banners/announcements";
+import { Video } from "../markdown/Video";
+import { Attachments } from "../ui/Attachments";
+import { Card } from "../ui/Card";
+import ContentFooter from "../ui/ContentFooter.astro";
+import DataTable from "../ui/DataTable.astro";
+import EmptyState from "../ui/EmptyState.astro";
+import Figure from "../ui/Figure.astro";
+import FilterTabs from "../ui/FilterTabs.astro";
+import { ArrowOutIcon, ArrowRightIcon, ChevronDownIcon, GlobeIcon, PlusIcon } from "../ui/Icons";
+import Listing from "../ui/Listing.astro";
+import { MoreLink } from "../ui/MoreLink";
+import PageActions from "../ui/PageActions.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import PrevNext from "../ui/PrevNext.astro";
+import {
+  Button,
+  buttonSizes,
+  buttonVariants,
+  Chip,
+  ChipRow,
+  Collection,
+  cardRule,
+  chipShapes,
+  chipTones,
+  currentStart,
+  cx,
+  disclosureChevron,
+  disclosureSummary,
+  EntityRow,
+  type EntityRowProps,
+  entityRowSizes,
+  Field,
+  fieldSizes,
+  figureLabel,
+  glyphWeights,
+  groupTitle,
+  headingLook,
+  IconButton,
+  iconButtonSizes,
+  iconButtonVariants,
+  Kbd,
+  kickerClass,
+  linkNav,
+  Notice,
+  Panel,
+  panelVariants,
+  RowList,
+  RuledGrid,
+  Stat,
+  type TileTone,
+  tileClass,
+} from "../ui/primitives";
+import Toc from "../ui/Toc.astro";
+import YearPager from "../ui/YearPager.astro";
+import { ForkInfobox } from "../wiki/infobox/ForkInfobox";
+import DevNav from "./DevNav.astro";
+import HeaderSamples from "./HeaderSamples.astro";
+import KitchenSink from "./KitchenSink.astro";
+import { KnobPanel } from "./KnobPanel";
+import type { KitShape } from "./kit-paths";
+import RailSamples from "./RailSamples.astro";
+import { readKnobs } from "./read-knobs";
+
+interface Props {
+  shape: KitShape;
+  knobs: boolean;
+}
+
+const { shape, knobs: playground } = Astro.props;
+const knobs = playground ? readKnobs() : undefined;
+const title = playground ? "Knobs" : "Components";
+
+// The import is dynamic and behind the DEV flag, so no build compiles the sample, runs its
+// directives against the content or writes its images.
+const markdown =
+  playground && import.meta.env.DEV ? await import("./markdown-sample.md") : undefined;
+const Markdown = markdown?.Content;
+const withFiles = playground
+  ? (await postItems("en")).find(
+      (item) => item.node.id === "2016-07-11-crypto-decentralist-manifesto",
+    )
+  : undefined;
+const attachments = withFiles
+  ? await attachmentProps(
+      (withFiles.entry.data as { attachments?: Parameters<typeof attachmentProps>[0] })
+        .attachments ?? [],
+      { locale: "en", title: withFiles.title, id: withFiles.node.id, file: withFiles.node.file },
+    )
+  : [];
+
+const sub = (slug: string, text: string) => ({ depth: 3, slug, text });
+const headings = [
+  { depth: 2, slug: "knobs", text: "Knobs" },
+  ...(playground
+    ? [
+        { depth: 2, slug: "headers", text: "Page Headers" },
+        sub("header-post", "A Post"),
+        sub("header-project", "A Project With an App"),
+        sub("header-retired", "A Retired Stub"),
+        sub("header-essay", "An Essay in a Series"),
+        sub("header-hub", "A Hub"),
+        sub("header-news", "The News"),
+        sub("header-video", "A Video"),
+        sub("header-page", "A Plain Page"),
+      ]
+    : []),
+  { depth: 2, slug: "controls", text: "Controls" },
+  { depth: 2, slug: "notices", text: "Notices" },
+  { depth: 2, slug: "listings", text: "Listings" },
+  { depth: 2, slug: "navigation", text: "Navigation" },
+  { depth: 2, slug: "media", text: "Media" },
+  { depth: 2, slug: "figures", text: "Figures" },
+  { depth: 2, slug: "prose", text: "Prose" },
+  ...(playground
+    ? [
+        { depth: 2, slug: "more", text: "More Components" },
+        sub("more-buttons", "Buttons in Use"),
+        sub("more-forms", "Form Controls"),
+        sub("more-notices", "Notices"),
+        sub("more-kickers", "Kickers, Headings and Meta Lines"),
+        sub("more-links", "Links"),
+        sub("more-panels", "Panels"),
+        sub("more-tiles", "Tiles and Cards"),
+        sub("more-projects", "Project Rows and Item Lists"),
+        sub("more-badges", "Badges and Marks"),
+        sub("more-tables", "Tables and Figures"),
+        sub("more-navigation", "Tabs, Pagers and Empty States"),
+        sub("more-news", "The Next Call and Search Results"),
+        sub("more-icons", "Icons"),
+        sub("more-squares", "Squares"),
+        { depth: 2, slug: "markdown", text: "Markdown" },
+        ...(markdown?.getHeadings() ?? [])
+          .filter((h) => h.depth === 2)
+          .map((h) => sub(h.slug, h.text)),
+      ]
+    : []),
+];
+const rows = [
+  {
+    date: "2026-10-20",
+    label: "Post",
+    title: "The Ethereum Classic Safe Multisignature Wallet Explained",
+    href: "/news/blog/",
+    summary: "How Safe works on ETC and when to use it.",
+    aside: "Bob Summerwill",
+  },
+  {
+    date: "2026-10-11",
+    label: "Link",
+    title: "An external article",
+    href: "https://www.coindesk.com/",
+    external: true,
+    aside: "coindesk.com",
+  },
+  {
+    date: "2025-06-02",
+    label: "Fork",
+    title: "Thanos",
+    href: "/legal/",
+    summary: "Thanos cut the DAG size so 3 and 4 GB cards could keep mining.",
+  },
+];
+const demoStill = await youtubeStill("7QVY5-arvPQ");
+const credits = playground
+  ? await creditProps(
+      [
+        { person: "r0n1n", role: "editor" },
+        { person: "istora-mandiri", role: "editor" },
+        { person: "bob-summerwill", role: "author" },
+        { person: "arvicco", role: "author" },
+        { person: "meowsbits", role: "editor" },
+      ],
+      "en",
+      { avatars: true },
+    )
+  : [
+      { name: "r0n1n", role: "editor" },
+      { name: "Istora Mandiri", url: "/people/contributors/", role: "editor" },
+      { name: "Bob Summerwill", role: "author" },
+      { name: "Arvicco", role: "author" },
+    ];
+const actions = {
+  title,
+  source: "src/components/dev/KitSheet.astro",
+  markdown: "/clients.md",
+  feeds: true,
+  locale: "en",
+};
+
+/* Every class is written out so Tailwind sees it. */
+const weights = [
+  { name: "border (--theme-border)", sample: "border-t border-head" },
+  { name: "border-strong", sample: "border-t-strong border-head" },
+];
+const lineColours = [
+  { name: "line", sample: "border-s-strong border-s-line" },
+  { name: "line-strong", sample: cardRule.strong },
+  { name: "accent-line", sample: "border-s-strong border-s-accent-line" },
+  { name: "amber-line", sample: "border-s-strong border-s-amber-line" },
+  { name: "eth-line", sample: "border-s-strong border-s-eth-line" },
+  { name: "accent-underline", sample: "border-s-strong border-s-accent-underline" },
+];
+const grounds = [
+  { name: "ink", sample: "bg-ink" },
+  { name: "deep", sample: "bg-deep" },
+  { name: "alt", sample: "bg-alt" },
+  { name: "ink-glass", sample: "bg-ink-glass" },
+  { name: "alt-glass", sample: "bg-alt-glass" },
+  { name: "accent-wash", sample: "bg-accent-wash" },
+];
+const tones = [
+  { name: "head", sample: "text-head" },
+  { name: "copy", sample: "text-copy" },
+  { name: "dim", sample: "text-dim" },
+  { name: "title", sample: "text-title" },
+  { name: "accent", sample: "text-accent" },
+  { name: "amber", sample: "text-amber" },
+  { name: "fault", sample: "text-fault" },
+  { name: "eth", sample: "text-eth" },
+];
+const radii = [
+  { name: "xs", sample: "rounded-xs" },
+  { name: "sm", sample: "rounded-sm" },
+  { name: "md", sample: "rounded-md" },
+  { name: "inset", sample: "rounded-inset" },
+  { name: "lg", sample: "rounded-lg" },
+  { name: "pill", sample: "rounded-pill" },
+  { name: "full", sample: "rounded-full" },
+];
+const heights = [
+  { name: "control-sm", sample: "h-control-sm" },
+  { name: "control-md", sample: "h-control-md" },
+  { name: "control-lg", sample: "h-control-lg" },
+];
+const opacities = [
+  { name: "opacity-mark", sample: "opacity-mark" },
+  { name: "opacity-disabled", sample: "opacity-disabled" },
+];
+const figureLook = "font-mono font-medium tabular-nums text-head";
+const typeScale: { size: string; samples: { look: string; text: string }[] }[] = [
+  {
+    size: "text-micro",
+    samples: [
+      { look: figureLabel, text: "Block Height" },
+      { look: "font-mono text-micro tabular-nums text-dim", text: "21,904,113" },
+    ],
+  },
+  {
+    size: "text-kicker",
+    samples: [
+      { look: kickerClass({ tone: "dim" }), text: "On This Page" },
+      { look: kickerClass(), text: "Next Community Call" },
+      { look: kickerClass({ tone: "dim", mono: true }), text: "EN" },
+    ],
+  },
+  {
+    size: "text-meta",
+    samples: [
+      { look: "text-meta text-dim", text: "3 editors, last updated" },
+      { look: "font-mono text-meta text-dim", text: "2026-11-21" },
+    ],
+  },
+  {
+    size: "text-small",
+    samples: [{ look: "text-small text-dim", text: "The Go client for Ethereum Classic." }],
+  },
+  {
+    size: "text-ui",
+    samples: [
+      { look: "text-ui font-medium text-head", text: "Core-Geth" },
+      { look: "text-ui text-copy", text: "External links are unofficial." },
+    ],
+  },
+  {
+    size: "text-body",
+    samples: [{ look: "text-body text-copy", text: "Body text, the size of a page's article." }],
+  },
+  {
+    size: "text-essay",
+    samples: [{ look: "text-essay text-copy", text: "Essay text, the size of a post's body." }],
+  },
+  {
+    size: "text-dek",
+    samples: [
+      { look: "text-dek/[1.45] text-copy", text: "The one sentence under a page's title." },
+    ],
+  },
+  {
+    size: "text-figure-sm",
+    samples: [{ look: cx(figureLook, "text-figure-sm"), text: "188.69 TH/s" }],
+  },
+  { size: "text-figure", samples: [{ look: cx(figureLook, "text-figure"), text: "188.69 TH/s" }] },
+  {
+    size: "text-figure-lg",
+    samples: [{ look: cx(figureLook, "text-figure-lg"), text: "188.69 TH/s" }],
+  },
+  {
+    size: "text-h4",
+    samples: [{ look: "font-serif text-h4 font-medium text-head", text: "Code is law" }],
+  },
+  {
+    size: "text-door",
+    samples: [
+      { look: "font-serif text-door font-light tracking-tight text-head", text: "Code is law" },
+    ],
+  },
+  { size: "text-h3", samples: [{ look: headingLook.h3, text: "Code is law" }] },
+  { size: "text-h2", samples: [{ look: headingLook.h2, text: "Code is law" }] },
+  { size: "text-h1", samples: [{ look: headingLook.h1, text: "Code is law" }] },
+  { size: "text-h1-essay", samples: [{ look: headingLook.essay, text: "Code is law" }] },
+  { size: "text-display-sm", samples: [{ look: headingLook["display-sm"], text: "Code is law" }] },
+  { size: "text-display", samples: [{ look: headingLook.display, text: "Code is law" }] },
+];
+const knobList = "m-0 mb-v-6 flex list-none flex-wrap items-end gap-x-6 gap-v-4 p-0";
+const knobItem = "m-0 flex flex-col items-start gap-v-1.5";
+const knobName = "font-mono text-meta text-dim";
+const swatch = "block size-sq-xl rounded-sm border border-line";
+
+const chipToneKeys = [undefined, ...chipTones] as const;
+const tileTones = ["plain", "featured"] as const satisfies readonly TileTone[];
+const controlRow = "my-v-4 flex flex-wrap items-center gap-x-3 gap-v-3";
+
+const rowSamples: { slot: string; props: Omit<EntityRowProps, "size"> }[] = [
+  { slot: "title", props: { title: "Core-Geth", href: "/stats/" } },
+  {
+    slot: "meta",
+    props: {
+      title: "The Meaning of Finality",
+      href: "/news/",
+      label: "Post",
+      date: "2023-04-25",
+      aside: "Bob Summerwill",
+    },
+  },
+  {
+    slot: "icon",
+    props: {
+      title: "Ethereum Classic",
+      href: "/explore/",
+      icon: { src: "/icon-192.png", width: 192, height: 192 },
+      summary: "The original Ethereum chain, proof of work since 2015.",
+      chips: [{ label: "Network" }, { label: "Open Source", tone: "positive" }],
+    },
+  },
+  {
+    slot: "monogram",
+    props: {
+      title: "Mordor",
+      href: "/explore/",
+      monogram: "M",
+      summary: "The proof of work test network.",
+    },
+  },
+  {
+    slot: "thumb",
+    props: {
+      title: "The Meaning of Finality",
+      href: "/news/videos/",
+      thumb: demoStill ?? { src: "/etc-social-card.png", width: 1200, height: 630 },
+      date: "2023-04-25",
+    },
+  },
+  {
+    slot: "popular",
+    props: {
+      title: "Core-Geth",
+      href: "/stats/",
+      popular: "Popular",
+      summary: "The Go client for Ethereum Classic.",
+    },
+  },
+  {
+    slot: "retired",
+    props: {
+      title: "Parity Ethereum",
+      href: "/explore/",
+      retired: true,
+      summary: "Retired since 2020.",
+    },
+  },
+  { slot: "stub", props: { title: "Thanos", href: "/legal/", stub: true } },
+  {
+    slot: "external",
+    props: {
+      title: "An external article",
+      href: "https://www.coindesk.com/",
+      external: true,
+      aside: "coindesk.com",
+    },
+  },
+];
+const gridRows = ["Core-Geth", "Hyperledger Besu", "Fukuii", "Mordor"];
+---
+
+<Page shape={shape} title={`${title} · Ethereum Classic`} description="The shared components on the site tokens." locale="en" noindex trailOf={playground ? "/clients" : "/development"}>
+  {playground && <DevNav slot="header" current="knobs" />}
+  <PageHeader
+    slot="header"
+    title={title}
+    essay={shape === "essay"}
+    dek={knobs ? "Every shared component on the site tokens, under the knobs of tokens.css and global.css. Turn one and the page moves, header and footer included." : "Every shared component on the site tokens, for checking by eye."}
+  >
+    <Fragment slot="meta">
+      <time datetime="2026-10-27">2026-10-27</time>
+      <span>6 min</span>
+      <a href="/explore/">Stub</a>
+    </Fragment>
+    <Notice variant="caution" lead="Don't Trust, Verify.">External links are unofficial community submissions.</Notice>
+  </PageHeader>
+
+  <Fragment slot="rail">
+    <ForkInfobox
+      id="__components"
+      type="fork"
+      locale="en"
+      title="Components"
+      heading="Details"
+      data={{ chain: "etc", block: 11700000, date: "2020-11-28", ecips: ["ecip-1099"] }}
+      relations={[]}
+      refs={{ "ecip-1099": { key: "ecip-1099", kind: "ecip", title: "ECIP-1099", url: "/atlas/", stub: false, external: false } }}
+    />
+    <Toc headings={headings} />
+    {playground && <RailSamples actions={actions} />}
+  </Fragment>
+
+  {knobs && <KnobPanel client:load knobs={knobs} />}
+
+  <h2 id="knobs">Knobs</h2>
+  <div data-kit-knobs>
+    <h3>Line Weights</h3>
+    <ul class={knobList}>
+      {weights.map((k) => <li class={knobItem}><span class={cx("block w-24", k.sample)} /><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    <h3>Line Colours</h3>
+    <ul class={knobList}>
+      {lineColours.map((k) => <li class={knobItem}><span class={cx("block h-6", k.sample)} /><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    <h3>Grounds</h3>
+    <ul class={knobList}>
+      {grounds.map((k) => <li class={knobItem}><span class={cx(swatch, k.sample)} /><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    <h3>Text Tones</h3>
+    <ul class={knobList}>
+      {tones.map((k) => <li class={knobItem}><span class={cx("text-ui font-medium", k.sample)}>Classic</span><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    {knobs && (
+      <>
+        <h3>Type Scale</h3>
+        <ul class="m-0 mb-v-6 flex list-none flex-col gap-v-2 p-0">
+          {typeScale.map((row) => (
+            <li class="m-0 flex flex-wrap items-baseline gap-x-4 gap-v-1">
+              <code class={cx(knobName, "w-32 shrink-0")}>{row.size}</code>
+              {row.samples.map((sample) => <span class={cx("m-0", sample.look)}>{sample.text}</span>)}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <h3>Corners</h3>
+    <ul class={knobList}>
+      {radii.map((k) => <li class={knobItem}><span class={cx("block size-sq-xl border border-line bg-deep", k.sample)} /><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    <h3>Focus Ring</h3>
+    <p class="flex items-center gap-4">
+      <span class="inline-flex min-h-control-md items-center rounded-md bg-deep px-3 outline-focus outline-offset-focus outline-accent">Focused</span>
+      <code class={knobName}>--theme-focus, --theme-focus-offset</code>
+    </p>
+    <h3>Control Heights</h3>
+    <ul class={knobList}>
+      {heights.map((k) => <li class={knobItem}><span class={cx("block w-16 rounded-md border border-line bg-deep", k.sample)} /><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+    <h3>Opacity</h3>
+    <ul class={knobList}>
+      {opacities.map((k) => <li class={knobItem}><span class={cx("text-ui font-medium text-head", k.sample)}>Classic</span><code class={knobName}>{k.name}</code></li>)}
+    </ul>
+  </div>
+
+  {playground && <HeaderSamples />}
+
+  <h2 id="controls">Controls</h2>
+  <h3>Button</h3>
+  {
+    buttonSizes.map((size) => (
+      <div class={controlRow}>
+        {buttonVariants.map((variant) => (
+          <Button variant={variant} size={size} data-kit-variant={`button:${variant}:${size}`}>
+            {`${variant} ${size}`}
+          </Button>
+        ))}
+      </div>
+    ))
+  }
+  <div class={controlRow}>
+    <Button disabled data-kit-variant="button:default:md:disabled">Disabled</Button>
+  </div>
+  <h3>Icon Button</h3>
+  {
+    iconButtonSizes.map((size) => (
+      <div class={controlRow}>
+        {iconButtonVariants.map((variant) =>
+          size === "field" ? (
+            <Field size="lg" placeholder="Search" aria-label={`Search, ${variant} field`}>
+              <IconButton slot="trailing" variant={variant} size="field" label="Search" data-kit-variant={`iconbutton:${variant}:${size}`}>
+                <ArrowRightIcon weight="tool" size="glyph" />
+              </IconButton>
+            </Field>
+          ) : size === "wide" ? (
+            <IconButton variant={variant} size={size} label={`Language, ${variant} ${size}`} data-kit-variant={`iconbutton:${variant}:${size}`}>
+              <GlobeIcon weight="tool" size="glyph" />
+              <span class="text-ui">EN</span>
+            </IconButton>
+          ) : (
+            <IconButton variant={variant} size={size} label={`Add, ${variant} ${size}`} data-kit-variant={`iconbutton:${variant}:${size}`}>
+              <PlusIcon weight="tool" size="glyph" />
+            </IconButton>
+          ),
+        )}
+      </div>
+    ))
+  }
+  <h3>Field</h3>
+  {
+    fieldSizes.map((size) => (
+      <form action="/search/" method="get" role="search" class="my-v-4">
+        <Field size={size} name="q" placeholder="Search" aria-label={`Search, ${size}`} hooks={{ "data-kit-variant": `field:${size}` }}>
+          <IconButton slot="trailing" type="submit" variant="primary" size={size === "lg" ? "field" : "sm"} label="Search">
+            <ArrowRightIcon weight="tool" size="glyph" />
+          </IconButton>
+        </Field>
+      </form>
+    ))
+  }
+  <div class="my-v-4">
+    <Field disabled placeholder="Disabled" aria-label="Disabled field" hooks={{ "data-kit-variant": "field:md:disabled" }} />
+  </div>
+  <h3>Chip</h3>
+  {
+    chipShapes.map((shape) => (
+      <div class={controlRow}>
+        {chipToneKeys.map((tone) => (
+          <Chip tone={tone} shape={shape} data-kit-variant={`chip:${tone ?? "none"}:${shape}`}>
+            {tone ?? "plain"}
+          </Chip>
+        ))}
+        <Chip shape={shape} href="/explore/" data-kit-variant={`chip:link:${shape}`}>link</Chip>
+        <Chip shape={shape} selected data-kit-variant={`chip:selected:${shape}`}>selected</Chip>
+      </div>
+    ))
+  }
+  <h3>Panel</h3>
+  {
+    panelVariants.map((variant) => (
+      <Panel variant={variant} data-kit-variant={`panel:${variant}`} className="my-v-4">
+        <p class="m-0">{`A ${variant} panel.`}</p>
+      </Panel>
+    ))
+  }
+  <h3>Glyph</h3>
+  <div class={controlRow}>
+    {
+      glyphWeights.map((weight) => (
+        <span data-kit-variant={`glyph:${weight}`} class="inline-flex items-center gap-2 text-head">
+          <ArrowRightIcon weight={weight} size="glyph" />
+          <ArrowOutIcon weight={weight} size="glyph" />
+          <code class={knobName}>{weight}</code>
+        </span>
+      ))
+    }
+  </div>
+  <h3>Keys, Onward Links and Folds</h3>
+  <div class={controlRow}>
+    <span>Press <Kbd>/</Kbd> to search</span>
+    <span class="text-dek">Field hint <Kbd size="meta">/</Kbd></span>
+  </div>
+  <div class={controlRow}>
+    <MoreLink href="/news/">All news</MoreLink>
+    <MoreLink href="/news/" size="sm">All calls</MoreLink>
+  </div>
+  <details class="my-v-4">
+    <summary class={cx(disclosureSummary, "text-ui")}>
+      Show 3 more
+      <ChevronDownIcon className={disclosureChevron} />
+    </summary>
+    <p>The rest, opened in place.</p>
+  </details>
+  <h3>Current Marks</h3>
+  <ul class="my-v-4 list-none border-s border-line p-0">
+    <li class="m-0"><a href="/__components/" aria-current="page" class={cx(linkNav, currentStart, "-ms-hairline block py-v-1 ps-3 text-ui")}>Knobs</a></li>
+    <li class="m-0"><a href="/news/" class={cx(linkNav, currentStart, "-ms-hairline block py-v-1 ps-3 text-ui")}>News</a></li>
+    <li class="m-0"><a href="/explore/" class={cx(linkNav, currentStart, "-ms-hairline block py-v-1 ps-3 text-ui")}>Explore</a></li>
+  </ul>
+  <h3>Tiles</h3>
+  <div class="my-v-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-x-4 gap-v-4">
+    {
+      tileTones.map((tone) => (
+        <a href="/explore/" class={cx("group block no-underline", tileClass({ tone, pad: "md" }))}>
+          <span class={cx("block text-ui font-medium", groupTitle)}>{tone}</span>
+          <span class="block text-small text-dim">A linked tile.</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <h2 id="notices">Notices</h2>
+  {announcementsOn("hero", "en").map((a) => <div class="mb-v-6"><Announcement {...a} /></div>)}
+  <Notice lead="Translation.">This page has no translation yet and shows the English text.</Notice>
+  {knobs && <Notice variant="info" lead="Info.">A notice in the info tone, with <a href="/news/">a link</a>.</Notice>}
+  <Notice variant="caution" lead="Retired.">The project stopped in 2019.</Notice>
+  <p>
+    <Chip>Wallet</Chip>
+    <Chip tone="positive">Open Source</Chip>
+    <Chip tone="caution">Retired</Chip>
+  </p>
+  <ChipRow chips={[{ label: "Web" }, { label: "Android" }, { label: "iOS" }, { label: "Linux" }, { label: "macOS" }, { label: "Windows" }, { label: "Hardware" }]} max={4} className="mt-v-2 mb-0" />
+
+  <h2 id="listings">Listings</h2>
+  <Listing items={rows} count byYear />
+  <Listing>
+    <EntityRow title="Core-Geth" href="/stats/" summary="Core-Geth is the Go client for Ethereum Classic." monogram="C" chips={[{ label: "Client" }, { label: "Open Source", tone: "positive" }]}>
+      <a slot="aside" href="https://github.com/etclabscore/core-geth" rel="noopener">github.com</a>
+    </EntityRow>
+  </Listing>
+  <Listing items={rows} limit={1} />
+  <Listing items={[]} empty="Nothing matches “thanos”." emptyLinks={[{ label: "Explore", href: "/explore/" }, { label: "News", href: "/news/" }]} />
+
+  <h3>Rows</h3>
+  {
+    entityRowSizes.map((size) => (
+      <RowList data-kit-variant="rowlist:bleed" className="mb-v-6">
+        {rowSamples.map((row) => (
+          <EntityRow {...row.props} size={size} hooks={{ "data-kit-variant": `row:${size}:${row.slot}` }} />
+        ))}
+        <EntityRow title="Fukuii" href="/stats/" size={size} hooks={{ "data-kit-variant": `row:${size}:trail` }}>
+          <span slot="trail" class="flex items-center gap-2">
+            <data value="12" class="font-mono text-meta text-dim">12</data>
+            <IconButton as="a" href="https://github.com/" rel="noopener" variant="bare" size="sm" label="Site">
+              <ArrowOutIcon />
+            </IconButton>
+          </span>
+        </EntityRow>
+      </RowList>
+    ))
+  }
+  <h3>A Framed List</h3>
+  <Panel padding="sm" className="mb-v-6">
+    <RowList edge="framed" data-kit-variant="rowlist:framed">
+      <EntityRow title="Core-Geth" href="/stats/" size="dense" date="2026-10-20" />
+      <EntityRow title="Hyperledger Besu" href="/stats/" size="dense" date="2026-09-02" />
+    </RowList>
+  </Panel>
+  <h3>A Grid of Rows</h3>
+  <RowList grid data-kit-variant="rowlist:bleed" className="mb-v-6">
+    {gridRows.map((title) => <EntityRow title={title} href="/stats/" summary="A client or a network." />)}
+  </RowList>
+  <h3>Two Lists That Meet</h3>
+  <RowList data-kit-variant="rowlist:bleed">
+    <EntityRow title="The first list's last row" href="/news/" />
+  </RowList>
+  <RowList data-kit-variant="rowlist:bleed" className="mb-v-6">
+    <EntityRow title="The second list's first row" href="/news/" />
+  </RowList>
+
+  <h2 id="navigation">Navigation</h2>
+  <FilterTabs
+    tabs={[
+      { label: "All", href: "/news/", count: 1509, current: true },
+      { label: "Blog", href: "/news/blog/", count: 405 },
+      { label: "Videos", href: "/news/videos/", count: 254 },
+      { label: "Links", href: "/news/links/", count: 850 },
+    ]}
+  />
+  <YearPager years={[{ year: 2026, href: "/news/", current: true }, { year: 2025, href: "/news/" }, { year: 2024, href: "/news/" }]} />
+  <PrevNext label="Forks" previous={{ title: "Thanos", href: "/legal/" }} next={{ title: "ECIP-1099", href: "/atlas/" }} />
+
+  <h2 id="media">Media</h2>
+  <Video provider="youtube" id="7QVY5-arvPQ" still={demoStill} title="The Meaning of Finality" page={{ url: "/news/videos/", label: "Video page", date: "2023-04-25" }} />
+  <Collection count={2} layout="grid" breakout={false} maxCols={3} className="mb-v-6">
+    <Card href="/news/videos/" title="What Makes Ethereum Classic Valuable? Why Should You HODL?" image={demoStill} placeholder aside="ETC Cooperative" date="2017-01-10" />
+    <Card href="/news/videos/" title="Proof of Work Is Not Voting" placeholder aside="Bob Summerwill" date="2022-11-16" />
+  </Collection>
+  <Figure caption="A figure with its caption.">
+    <svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="A placeholder" class="h-auto max-w-full"><rect width="640" height="200" class="fill-deep" /></svg>
+  </Figure>
+
+  <h2 id="figures">Figures</h2>
+  <RuledGrid as="dl" data-stat-grid="" cols={{ base: 2, md: "auto" }} className="mb-v-6">
+    <Stat label="Block Height" value="21,904,113" source={{ label: "Blockscout", href: "https://etc.blockscout.com/" }} />
+    <Stat label="Hashrate" value="188.69" unit="TH/s" />
+    <Stat label="Block Time" value="13.1" unit="s" />
+  </RuledGrid>
+  <DataTable
+    stickyFirst
+    columns={[
+      { key: "name", label: "Name" },
+      { key: "edits", label: "Edits", numeric: true },
+      { key: "first", label: "First", numeric: true },
+      { key: "last", label: "Last", numeric: true },
+    ]}
+    rows={[
+      { name: { text: "r0n1n", href: "/people/contributors/" }, edits: 2114, first: "2016", last: "2026" },
+      { name: "Istora Mandiri", edits: 312, first: "2023", last: "2026" },
+    ]}
+  />
+  <EmptyState text="No traffic data in this build." />
+
+  <h2 id="prose">Prose</h2>
+  <div class="prose">
+    <p>Body text at the measure with <a href="/stats/">a link</a>, <a href="https://ethereumclassic.org/" rel="noopener">an outside link</a> and <code>inline code</code>.</p>
+    <ul><li>One</li><li>Two</li></ul>
+    <ol><li>First</li><li>Second</li></ol>
+    <blockquote><p>A quoted source, with its own words left alone.</p></blockquote>
+    <pre><code>geth --classic</code></pre>
+    <table><thead><tr><th>Pool</th><th>Fee</th></tr></thead><tbody><tr><td>2Miners</td><td>1%</td></tr></tbody></table>
+  </div>
+
+  {playground && <KitchenSink />}
+  {
+    Markdown && (
+      <>
+        <h2 id="markdown">Markdown</h2>
+        <p class="mt-0 mb-v-4 text-meta text-dim">An article written in Markdown and run through the processor the posts and the wiki use, then a post's attachments, which come from its front matter and draw after the body.</p>
+        <div class="prose">
+          <Markdown />
+        </div>
+        <Attachments label={ui("en").post.attachments.title} items={attachments} />
+      </>
+    )
+  }
+
+  <Fragment slot="foot">
+    <ContentFooter
+      credits={credits}
+      editUrl={repoUrl}
+      reportUrl={`${repoUrl}/issues`}
+    />
+    {playground && <PageActions place="foot" railed {...actions} />}
+  </Fragment>
+</Page>

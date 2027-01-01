@@ -1,0 +1,2 @@
+- { name: Jane Doe, role: author, origin: git, hash: 9c1e04 }
+- { github: cseberino, role: editor, edits: 3, origin: pr, hash: 77d0e1 }

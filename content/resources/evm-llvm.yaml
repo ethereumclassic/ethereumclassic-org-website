@@ -1,0 +1,6 @@
+title: EVM-LLVM
+url: https://github.com/etclabscore/evm_llvm
+kind: tool
+summary: Not only can developers use a large scope of programming languages (Rust for smart contracts!) other than Solidity to target the Ethereum Virtual Machine (EVM), they can also immediately benefit from various development tools built around LLVM infrastructure.
+about: [developer-tools]
+tags: [development-experience]

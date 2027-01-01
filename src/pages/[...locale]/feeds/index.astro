@@ -1,0 +1,67 @@
+---
+
+import { FeedGlyph } from "../../../components/ui/MetaGlyphs";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import {
+  EntityRow,
+  entityRowLead,
+  FoldSummary,
+  RowList,
+  Square,
+} from "../../../components/ui/primitives";
+import { enabledLocales } from "../../../i18n/locales";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiNews } from "../../../i18n/ui-news";
+import Page from "../../../layouts/Page.astro";
+import { feedPath, feedViews } from "../../../surfaces/feed";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const tn = uiNews(locale);
+const f = tn.feeds;
+const site = String(Astro.site ?? "https://ethereumclassic.org/");
+const full = (path: string) => new URL(path, site).href;
+const others = enabledLocales.filter((l) => l.code !== locale);
+---
+
+<Page shape="wide" title={pageTitle(f.title, t)} description={f.description} locale={locale}>
+  <PageHeader slot="header" title={f.title} dek={f.dek} locale={locale} />
+  <RowList as="ul" grid className="md:grid-cols-2" data-feeds="">
+    {
+      feedViews.map((view) => (
+        <EntityRow
+          heading={2}
+          title={view === "news" ? tn.news : tn.views[view]}
+          href={feedPath(locale, view)}
+          summary={f.about[view]}
+          lines="full"
+          hooks={{ "data-feed": view }}
+        >
+          <Square slot="lead" size={entityRowLead.comfortable} aria-hidden="true">
+            <FeedGlyph className="text-accent" />
+          </Square>
+          <span slot="aside">
+            <span class="sr-only">{f.address} </span>
+            <span data-feed-url class="font-mono wrap-anywhere" dir="ltr">{full(feedPath(locale, view))}</span>
+          </span>
+          <details class="mt-v-2 text-small">
+            <FoldSummary label={f.languages} />
+            <ul class="mt-v-3 mb-0 grid list-none gap-x-6 gap-v-1.5 p-0 lg:grid-cols-2">
+              {others.map((l) => (
+                <li class="m-0 flex min-w-0 items-baseline justify-between gap-3">
+                  <span lang={l.hreflang} dir={l.dir}>{l.name}</span>
+                  <a href={feedPath(l.code, view)} class="truncate font-mono text-meta" dir="ltr">{feedPath(l.code, view)}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </EntityRow>
+      ))
+    }
+  </RowList>
+</Page>

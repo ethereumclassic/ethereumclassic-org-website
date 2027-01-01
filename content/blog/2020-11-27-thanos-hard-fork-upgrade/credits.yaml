@@ -1,0 +1,5 @@
+- { person: luke-williams, role: author, origin: git, hash: bc8b06 }
+- { person: r0n1n, role: editor, from: 2020-10-28, to: 2020-11-27, edits: 2, origin: git, hash: 77d903 }
+- { person: istora-mandiri, role: editor, from: 2022-02-24, to: 2022-03-03, edits: 2, origin: git, hash: 4765a4 }
+- { person: pgrimaud, role: editor, from: 2022-12-25, to: 2022-12-25, edits: 1, origin: git, hash: d42d9d }
+- { person: luke-williams, role: editor, origin: git, hash: 166ae9 }

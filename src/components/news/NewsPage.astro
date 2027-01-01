@@ -1,0 +1,251 @@
+---
+
+import { fill, formatCount } from "../../i18n/format";
+import { defaultLocale } from "../../i18n/locales";
+import { pageTitle, ui } from "../../i18n/ui";
+import { uiNews } from "../../i18n/ui-news";
+import {
+  type NewsView,
+  newsHref,
+  newsIndexYears,
+  newsStream,
+  newsTagHref,
+  newsTagStream,
+  newsTags,
+  newsViews,
+  newsYears,
+  nextCall,
+  tagLabel,
+  tagViewOf,
+  yearOf,
+} from "../../layouts/news-data";
+import Page from "../../layouts/Page.astro";
+import type { SubmitKind } from "../../links/repo";
+import SubmitTile from "../banners/SubmitTile.astro";
+import VideoScript from "../media/VideoScript.astro";
+import FilterTabs from "../ui/FilterTabs.astro";
+import { cx, linkNav, Panel } from "../ui/primitives";
+import YearPager from "../ui/YearPager.astro";
+import { MenuSummary } from "./MenuSummary";
+import NewsCards from "./NewsCards.astro";
+import NewsHeader from "./NewsHeader.astro";
+import { NextCall } from "./NextCall";
+
+interface Props {
+  locale: string;
+  view: NewsView;
+  year?: string;
+  tag?: string;
+}
+
+const { locale, view, year, tag } = Astro.props;
+const t = ui(locale);
+const tn = uiNews(locale);
+const tagLink = cx(linkNav, "block py-line-y-sm text-small current:font-medium");
+const tagView = tagViewOf(view);
+const stream = await newsStream(locale, view);
+const all = tag && tagView ? await newsTagStream(tagView, locale, tag) : stream;
+const years = newsYears(all);
+const indexYears = new Set(years.slice(0, newsIndexYears));
+const call = view === "news" && !year ? await nextCall(locale) : undefined;
+const items = (
+  tag
+    ? all
+    : year
+      ? all.filter((e) => yearOf(e) === year)
+      : all.filter((e) => indexYears.has(yearOf(e)))
+).filter((e) => !(call && e.kind === "call" && e.item.url === call.href));
+const tabs = newsViews.map((v) => ({
+  label: tn.views[v],
+  href: newsHref(v, locale),
+  count: v === view && !tag ? all.length : undefined,
+  current: v === view,
+}));
+const shownYears = year ? new Set([year]) : indexYears;
+const pager = newsYears(stream).map((y) => ({
+  year: y,
+  href: newsHref(view, locale, y),
+  current: y === year,
+}));
+const lastShown = years.findLastIndex((y) => shownYears.has(y));
+const nextYear = !tag && lastShown >= 0 ? years[lastShown + 1] : undefined;
+const label = view === "news" ? tn.news : tn.views[view];
+const tagName = tag ? tagLabel(tag, locale) : undefined;
+const title =
+  tagName ??
+  (year && view !== "news" && view !== "blog" ? fill(tn.yearTitle, { view: label, year }) : label);
+const oldest = years.at(-1) ?? "";
+const dek =
+  tagName && view === "blog"
+    ? fill(tn.tag.dek, { n: formatCount(items.length, locale), tag: tagName })
+    : year
+      ? view === "news"
+        ? locale === defaultLocale
+          ? `Ethereum Classic News articles from ${year}.`
+          : fill(tn.yearDek, { n: formatCount(items.length, locale), year })
+        : view === "blog" && locale === defaultLocale
+          ? `Ethereum Classic Blog articles from ${year}.`
+          : fill(tn.yearDek, { n: formatCount(items.length, locale), year })
+      : fill(tn.deks[view], { year: oldest });
+const blog = view === "blog";
+const headName = tagName
+  ? `${tagName}, ${label}`
+  : year
+    ? fill(tn.yearTitle, { view: label, year })
+    : label;
+const headTitle = pageTitle(headName, t, view === "news" ? undefined : tn.news);
+const description = tagName && !blog ? `${tagName}. ${dek}` : dek;
+const tagNav = tagView ? await newsTags(tagView, locale) : [];
+const videos = view === "videos";
+const releases = view === "releases";
+const submitKind: SubmitKind = videos ? "video" : blog ? "post" : "link";
+---
+
+<Page shape="wide" title={headTitle} description={description} locale={locale} trail={false}>
+  <FilterTabs slot="bar" data-page-bar tabs={tabs} locale={locale} class="sticky top-header z-10 -mx-gutter mt-0 mb-v-12 bg-ink px-gutter pt-v-2">
+    {
+      tagNav.length > 0 && (
+        <details slot="end" data-news-tags data-pagefind-ignore>
+          <MenuSummary menu="tags" label={tagName ?? tn.tag.browse} chosen={!!tag} />
+          <Panel
+            as="nav"
+            variant="popover"
+            padding="md"
+            aria-label={tn.tag.browse}
+            className="absolute end-0 top-full z-20 mt-v-2 max-h-[calc(100dvh-var(--spacing-header)-5rem)] overflow-y-auto w-[min(26rem,calc(100vw-2*var(--spacing-gutter,1rem)))]"
+          >
+            <ul class="m-0 columns-2 list-none gap-x-6 p-0 sm:columns-3">
+              {tag && (
+                <li class="m-0">
+                  <a href={newsHref(view, locale)} class:list={[tagLink]}>{blog ? tn.post.all : label}</a>
+                </li>
+              )}
+              {tagNav.map((entry) => (
+                <li class="m-0">
+                  <a
+                    href={newsTagHref(tagView ?? "blog", entry.tag, locale)}
+                    aria-current={entry.tag === tag ? "page" : undefined}
+                    class:list={[tagLink]}
+                  >
+                    {entry.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </details>
+      )
+    }
+    {pager.length > 0 && (
+      <details slot="end" data-news-years data-pagefind-ignore>
+        <MenuSummary menu="years" label={year ?? ui(locale).chrome.years} chosen={!!year} />
+        <Panel
+          as="nav"
+          variant="popover"
+          padding="md"
+          aria-label={ui(locale).chrome.years}
+          className="absolute end-0 top-full z-20 mt-v-2 max-h-[calc(100dvh-var(--spacing-header)-5rem)] overflow-y-auto w-[min(18rem,calc(100vw-2*var(--spacing-gutter,1rem)))]"
+        >
+          <ul class="m-0 columns-2 list-none gap-x-6 p-0 sm:columns-3">
+            {pager.map((entry) => (
+              <li class="m-0">
+                <a href={entry.href} aria-current={entry.current ? "page" : undefined} class:list={[tagLink]}>
+                  {entry.year}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </details>
+    )}
+  </FilterTabs>
+  <NewsHeader slot="header" locale={locale} title={title} dek={dek} />
+  <div data-news data-news-view={view} class:list={["[&>[data-year-pager]]:mt-v-3"]}>
+    <script is:inline>
+      for (const menu of document.querySelectorAll("details[data-news-tags], details[data-news-years]")) {
+        document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+        menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { menu.open = false; menu.querySelector("summary")?.focus(); } });
+      }
+    </script>
+    {!year && !tag && nextYear && (
+      <script is:inline>
+        (() => {
+          const init = () => {
+            const sentinel = document.querySelector("[data-news-infinite]");
+            const list = document.querySelector("[data-news-list]");
+            const grid = list?.querySelector("[data-collection]");
+            const button = document.querySelector("[data-news-load-more]");
+            if (!sentinel || !list || !grid) return;
+            if (button) button.hidden = false;
+            document.documentElement.style.overflowAnchor = "none";
+            let loading = false;
+            const loadNext = async () => {
+              const href = sentinel.getAttribute("data-next");
+              if (!href || loading) return;
+              loading = true;
+              if (button) {
+                button.setAttribute("aria-busy", "true");
+                button.setAttribute("disabled", "true");
+                button.innerHTML = '<span class="news-load-spinner" aria-hidden="true"></span><span class="sr-only">Loading articles</span>';
+              }
+              try {
+                const response = await fetch(href, { headers: { Accept: "text/html" } });
+                if (!response.ok) throw new Error(`news year ${response.status}`);
+                const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+                const nextGrid = doc.querySelector("[data-news-list] [data-collection]");
+                if (!nextGrid) throw new Error("news grid missing");
+                grid.insertAdjacentHTML("beforeend", nextGrid.innerHTML);
+                let next = doc.querySelector("[data-news-infinite]")?.getAttribute("data-next") ?? null;
+                if (!next) {
+                  const years = [...doc.querySelectorAll("[data-year-pager] a")];
+                  const current = years.findIndex((link) => link.getAttribute("aria-current") === "page");
+                  next = years[current + 1]?.getAttribute("href") ?? null;
+                }
+                if (next) {
+                  sentinel.setAttribute("data-next", next);
+                  // The observer only reports changes, so a short year that leaves the sentinel in range needs a fresh look.
+                  observer.unobserve(sentinel);
+                  observer.observe(sentinel);
+                } else { sentinel.remove(); button?.remove(); }
+              } catch (error) {
+                console.error("Could not load the next news year", error);
+              } finally {
+                loading = false;
+                if (button) {
+                  button.removeAttribute("aria-busy");
+                  button.removeAttribute("disabled");
+                  button.textContent = "Load more articles";
+                }
+              }
+            };
+            button?.addEventListener("click", loadNext);
+            const observer = new IntersectionObserver((entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) loadNext();
+            }, { rootMargin: "800px 0px" });
+            observer.observe(sentinel);
+          };
+          if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+          else init();
+        })();
+      </script>
+    )}
+    <NextCall call={call} strings={{ ...t.news, utc: t.infobox.utc }} />
+    <section data-news-list class="mt-v-6 max-w-none">
+      <NewsCards items={items} locale={locale} pictures={view !== "links"} class="mb-v-6" />
+    </section>
+    {year && <YearPager years={pager} locale={locale} class="mt-v-8" />}
+    {!year && !tag && nextYear && (
+      <>
+        <div data-news-infinite data-next={newsHref(view, locale, nextYear)} aria-hidden="true" class="h-px" />
+        <button type="button" data-news-load-more hidden class="mx-auto mt-v-6 block rounded border border-line px-4 py-2 text-small font-medium hover:border-accent" aria-label="Load more articles">Load more articles</button>
+        <noscript>
+          <p data-news-next class="mt-v-8 mb-0">
+            <a href={newsHref(view, locale, nextYear)}>{fill(tn.continue, { year: nextYear })}</a>
+          </p>
+        </noscript>
+      </>
+    )}
+    {!releases && <SubmitTile kind={submitKind} locale={locale} class="mt-section" />}
+  </div>
+  {view === "videos" && <VideoScript />}
+</Page>

@@ -1,0 +1,10 @@
+---
+title: Chandler Guo และ 51Pool ขู่โจมตี 51% ต่อ ETC
+summary: เมื่อ 2016-07-24 นักขุด Chandler Guo กล่าวว่าจะโจมตี 51% ต่อ ETC ด้วยกำลัง 98 GH/s และเมื่อถึง 2016-07-31 เขาหันมาปกป้องเชนแทน ขณะที่ 51Pool ซึ่งเป็นกลุ่มนิรนาม รวบรวมแฮชเรตได้น้อยเกินกว่าจะโจมตี
+caption: คำขู่โจมตี 51% สองครั้งต่อ ETC จบลงโดยไม่เกิดอะไรขึ้น
+translation: machine
+---
+
+ไม่กี่ชั่วโมงหลัง Poloniex เปิดซื้อขาย ETC ([[etc-trading]]) Chandler Guo โพสต์เมื่อ 12:33 UTC ของ 2016-07-24 ว่า "ผมคือ Chandler Guo การโจมตี 51% ต่อ Ethereum Classic (ETC) กำลังจะมาพร้อมแฮชเรต 98G ของผม" ([X](https://x.com/ChandlerGuo/status/757191880740184064)) เขาบอก CoinDesk ว่ากำลังพยายามประสานกับนักขุดรายอื่น ส่วน Bitbank ซึ่งบริหารพูล BW.com ที่เขาเป็นตัวแทน กล่าวว่าความเห็นของเขา "ไม่ได้เป็นตัวแทนของ Bitbank หรือ BW" ([CoinDesk](http://www.coindesk.com/ethereum-hard-fork-creates-competing-currencies-support-ethereum-classic-rises/)) เมื่อ 2016-07-26 เขาเขียนว่า "การโจมตี ETC นั้นง่าย แต่ย่อมกระทบผู้ถือ ETC ที่บริสุทธิ์แน่นอน หลักการของผมคืออย่าทำชั่ว" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/))
+
+คำขู่ครั้งที่สองมาจาก 51Pool ซึ่ง "blckeagls" ประกาศบนเว็บบอร์ด Ethereum โดยมีเป้าหมายจะ "ระดมแฮชเรตให้มากพอจะยึดฉันทามติ 51% บน ETC" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)) พูลนี้จะขุด ETH ไปจนกว่าจะมีแฮชเรตเพียงพอ ([NewsBTC](http://www.newsbtc.com/2016/07/31/51pool-attack-plans-51-network-attack-ethereum-classic/)) เมื่อ 2016-07-31 Guo กล่าวว่าจะย้าย 1200 GH/s มาที่ ETC "เพื่อปกป้องเชนนั้นจากการโจมตี 51% ใด ๆ" และ 51Pool ถูกโจมตีแบบ DDoS เมื่อ 2016-08-01 ([Live Bitcoin News](https://www.livebitcoinnews.com/ethereum-classic-attack-pool-under-ddos-attacks/)) ถึงตอนนั้น 51Pool มีกำลัง 432 MH/s ขณะที่เครือข่าย ETC มี 667 GH/s ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)) ภายหลัง Guo กล่าวว่าเขาได้บอกให้ BW และ [[f2pool]] ขุด ETC ([CoinJournal](https://coinjournal.net/news/guo-and-ethereum-classic/))

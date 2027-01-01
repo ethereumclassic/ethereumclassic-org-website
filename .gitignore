@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+.cache/
+.netlify/
+.agent/
+test-results/
+playwright-report/
+/tmp/
+/workspace/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+/generated/
+
+# The pages Pagefind reads, linked here for one build (src/integrations/pagefind.ts).
+/.pagefind-pages/
+
+# The lookbook's screenshots (scripts/lookbook.ts).
+/.lookbook/

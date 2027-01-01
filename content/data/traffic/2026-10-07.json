@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-07",
+  "pageViews": 60270,
+  "visitors": 10821,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 21465
+    },
+    {
+      "path": "/",
+      "count": 10026
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 284
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 255
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 254
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 243
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 243
+    },
+    {
+      "path": "/blog/2024-08-13-pow-is-secure-pos-is-not-scalable/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 235
+    },
+    {
+      "path": "/blog/2024-07-09-recover-your-etc-addresses-on-ledger-using-your-secret-passphrase/",
+      "count": 233
+    },
+    {
+      "path": "/news/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2024-06-26-a-call-to-wallets-to-use-the-standard-etc-derivation-path/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-08-15-etc-proof-of-work-course-36-pow-is-not-what-makes-a-blockchain-unscalable/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-05-07-buying-and-trading-ethereum-classic-through-okx/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-07-24-the-negative-effects-of-eip-1559/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-08-14-a-warning-of-false-dapps/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-05-14-manage-your-etc-by-connecting-ledger-nano-s-plus-to-your-phone/",
+      "count": 230
+    },
+    {
+      "path": "/blog/2024-07-25-etc-proof-of-work-course-34-mining-etc/",
+      "count": 230
+    },
+    {
+      "path": "/blog/2024-07-16-sending-and-receiving-etc-on-your-trezor/",
+      "count": 230
+    },
+    {
+      "path": "/blog/2024-07-23-what-are-externally-owned-addresses-and-contract-addresses-in-ethereum-classic/",
+      "count": 230
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 57356
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 663
+    },
+    {
+      "referrer": "google.com",
+      "count": 215
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 74
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 64
+    },
+    {
+      "referrer": "t.co",
+      "count": 18
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 14
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 8
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 7
+    },
+    {
+      "referrer": "bing.com",
+      "count": 6
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "forum.ethereumclassic.org",
+      "count": 3
+    },
+    {
+      "referrer": "cryptonisation.com",
+      "count": 3
+    },
+    {
+      "referrer": "yandex.org",
+      "count": 3
+    },
+    {
+      "referrer": "ru.wikipedia.org",
+      "count": 3
+    },
+    {
+      "referrer": "gtpool.io",
+      "count": 2
+    },
+    {
+      "referrer": "search.brave.com",
+      "count": 2
+    },
+    {
+      "referrer": "tokenradar.ai",
+      "count": 2
+    },
+    {
+      "referrer": "EthereumClassic.org",
+      "count": 2
+    },
+    {
+      "referrer": "papasearch.net",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.env.local",
+      "count": 118
+    },
+    {
+      "path": "/__vite_rsc_findSourceMapURL",
+      "count": 94
+    },
+    {
+      "path": "/.env.production",
+      "count": 92
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 84
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 75
+    },
+    {
+      "path": "/fzh",
+      "count": 63
+    },
+    {
+      "path": "/graphql",
+      "count": 63
+    },
+    {
+      "path": "/fwc",
+      "count": 63
+    },
+    {
+      "path": "/api/graphql",
+      "count": 62
+    },
+    {
+      "path": "/.env.development",
+      "count": 61
+    },
+    {
+      "path": "/1",
+      "count": 60
+    },
+    {
+      "path": "/v1/graphql",
+      "count": 60
+    },
+    {
+      "path": "/aaabbbccc",
+      "count": 60
+    },
+    {
+      "path": "/fb",
+      "count": 59
+    },
+    {
+      "path": "/robots.txt",
+      "count": 55
+    },
+    {
+      "path": "/main.c6d13be3ea6fc9cb.js",
+      "count": 49
+    },
+    {
+      "path": "/build/manifest.json",
+      "count": 47
+    },
+    {
+      "path": "/.vite/manifest.json",
+      "count": 47
+    },
+    {
+      "path": "/dist/manifest.json",
+      "count": 47
+    },
+    {
+      "path": "/build-manifest.json",
+      "count": 47
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 17430
+    },
+    {
+      "country": "HK",
+      "count": 7303
+    },
+    {
+      "country": "DE",
+      "count": 5674
+    },
+    {
+      "country": "RU",
+      "count": 4284
+    },
+    {
+      "country": "GB",
+      "count": 3917
+    },
+    {
+      "country": "CA",
+      "count": 2680
+    },
+    {
+      "country": "CN",
+      "count": 2440
+    },
+    {
+      "country": "SG",
+      "count": 2381
+    },
+    {
+      "country": "JP",
+      "count": 2065
+    },
+    {
+      "country": "NL",
+      "count": 1326
+    },
+    {
+      "country": "FR",
+      "count": 1101
+    },
+    {
+      "country": "CZ",
+      "count": 798
+    },
+    {
+      "country": "BR",
+      "count": 790
+    },
+    {
+      "country": "AT",
+      "count": 725
+    },
+    {
+      "country": "KR",
+      "count": 411
+    },
+    {
+      "country": "IE",
+      "count": 387
+    },
+    {
+      "country": "ZA",
+      "count": 379
+    },
+    {
+      "country": "ES",
+      "count": 338
+    },
+    {
+      "country": "VN",
+      "count": 299
+    },
+    {
+      "country": "PL",
+      "count": 297
+    },
+    {
+      "country": "AU",
+      "count": 283
+    },
+    {
+      "country": "IT",
+      "count": 269
+    },
+    {
+      "country": "IN",
+      "count": 265
+    },
+    {
+      "country": "BD",
+      "count": 250
+    },
+    {
+      "country": "IR",
+      "count": 245
+    },
+    {
+      "country": "CH",
+      "count": 210
+    },
+    {
+      "country": "TR",
+      "count": 202
+    },
+    {
+      "country": "MX",
+      "count": 190
+    },
+    {
+      "country": "FI",
+      "count": 185
+    },
+    {
+      "country": "RO",
+      "count": 179
+    },
+    {
+      "country": "SC",
+      "count": 170
+    },
+    {
+      "country": "ID",
+      "count": 169
+    },
+    {
+      "country": "SI",
+      "count": 164
+    },
+    {
+      "country": "AR",
+      "count": 150
+    },
+    {
+      "country": "CR",
+      "count": 146
+    },
+    {
+      "country": "RS",
+      "count": 138
+    },
+    {
+      "country": "UA",
+      "count": 133
+    },
+    {
+      "country": "PH",
+      "count": 123
+    },
+    {
+      "country": "HU",
+      "count": 97
+    },
+    {
+      "country": "GR",
+      "count": 69
+    },
+    {
+      "country": "LT",
+      "count": 69
+    },
+    {
+      "country": "PK",
+      "count": 66
+    },
+    {
+      "country": "EE",
+      "count": 66
+    },
+    {
+      "country": "DK",
+      "count": 65
+    },
+    {
+      "country": "SK",
+      "count": 62
+    },
+    {
+      "country": "BE",
+      "count": 61
+    },
+    {
+      "country": "TH",
+      "count": 60
+    },
+    {
+      "country": "TW",
+      "count": 54
+    },
+    {
+      "country": "LV",
+      "count": 51
+    },
+    {
+      "country": "AE",
+      "count": 47
+    }
+  ],
+  "bandwidth": 5949468715
+}

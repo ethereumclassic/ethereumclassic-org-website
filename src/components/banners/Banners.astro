@@ -1,0 +1,86 @@
+---
+
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import { uiNews } from "../../i18n/ui-news";
+import { uiWiki } from "../../i18n/ui-wiki";
+import type { LifecycleBanner } from "../../layouts/entity-data";
+import type { SubmitKind } from "../../links/repo";
+import { Notice } from "../ui/primitives";
+import { Announcement } from "./Announcement";
+import type { AnnouncementProps } from "./announcements";
+import {
+  Disclaimer,
+  type DisclaimerProps,
+  type ProjectNoticeProps,
+  ProjectNotices,
+} from "./Notices";
+import SubmitTile from "./SubmitTile.astro";
+
+interface Props {
+  locale: string;
+  announcements?: readonly AnnouncementProps[];
+  unlisted?: boolean;
+  status?: string;
+  directories?: readonly { title: string; url: string }[];
+  hasSources?: boolean;
+  disclaimers?: readonly DisclaimerProps[];
+  app?: boolean;
+  banner?: LifecycleBanner;
+  reports?: ProjectNoticeProps;
+  submitKind?: SubmitKind;
+  stacked?: boolean;
+}
+
+const p = Astro.props;
+const t = ui(p.locale);
+const w = uiWiki(p.locale);
+const disclaimers = p.disclaimers ?? [];
+const Wrap = p.stacked ? "div" : Fragment;
+const wrap = p.stacked
+  ? { "data-notices": "", class: "mb-v-8 flex flex-col gap-v-3 *:m-0 empty:hidden" }
+  : {};
+---
+
+<Wrap {...wrap}>
+  {p.announcements?.map((a) => <Announcement {...a} />)}
+  {p.unlisted && <Notice lead={t.chrome.lead.unlisted} data-unlisted="">{uiNews(p.locale).post.unlisted}</Notice>}
+  {
+    p.status === "stub" && (
+      <Notice lead={`${w.status.stub}.`} data-status="stub">
+        {t.entity.stub}
+        <div class="mt-v-2 flex flex-wrap gap-x-4 gap-v-1">
+          {p.hasSources && <a href="#page-sources">{t.entity.sources}</a>}
+          {p.directories?.map((item) => <a href={item.url}>{item.title}</a>)}
+          <a href={localizePath("/explore/stubs/", p.locale)}>{w.portal.browseStubs}</a>
+        </div>
+      </Notice>
+    )
+  }
+  {p.stacked && disclaimers.map((d) => <Disclaimer {...d} />)}
+  {
+    p.app && (
+      <Notice variant="caution" lead={w.app.warningLead} data-app-warning="">
+        {w.app.warning}
+      </Notice>
+    )
+  }
+  {
+    p.banner?.text && (
+      <Notice variant="caution" lead={p.banner.lead} data-banner="retired">
+        {p.banner.text}
+        {p.banner.archived && (
+          <>
+            {" "}
+            <a href={p.banner.archived} rel="nofollow">
+              {t.retired.archived}
+            </a>
+          </>
+        )}
+      </Notice>
+    )
+  }
+  {p.reports && p.reports.reports.length > 0 && <ProjectNotices reports={p.reports.reports} strings={p.reports.strings} />}
+  {p.submitKind && <SubmitTile kind={p.submitKind} locale={p.locale} />}
+  {!p.stacked && disclaimers.map((d) => <Disclaimer {...d} />)}
+</Wrap>

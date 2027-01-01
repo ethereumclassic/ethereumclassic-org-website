@@ -1,0 +1,6 @@
+title: RIVET
+url: https://rivet.cloud/
+kind: tool
+summary: Infinitely-scalable, highly-available Ethereum and Ethereum Classic endpoints that truly just work.
+about: [developer-tools, rivet]
+tags: [node-deployment]

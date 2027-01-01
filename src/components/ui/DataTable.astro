@@ -1,0 +1,163 @@
+---
+
+import { formatCount } from "../../i18n/format";
+import { CheckIcon, StarIcon } from "./Icons";
+import { Avatar, Chip, cx, type Hooks, IconTile, insetFrame } from "./primitives";
+import { ShareBar } from "./ShareBar";
+import { type Cell, type Column, tableCell, tableHead } from "./table";
+
+interface Props {
+  columns?: readonly Column[];
+  rows?: readonly Record<string, Cell>[];
+  caption?: string;
+  stickyFirst?: boolean;
+  framed?: boolean;
+  locale?: string;
+  hooks?: Hooks;
+  class?: string;
+  popular?: readonly number[];
+  rowHooks?: readonly Hooks[];
+}
+
+const {
+  columns = [],
+  rows = [],
+  caption,
+  stickyFirst,
+  framed,
+  hooks = {},
+  popular = [],
+  rowHooks = [],
+} = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const text = (cell: Cell): string =>
+  cell === null || cell === undefined
+    ? ""
+    : typeof cell === "number"
+      ? formatCount(cell, locale)
+      : typeof cell === "string"
+        ? cell
+        : cell.text;
+
+const stickyCell = "sticky start-0 z-1";
+---
+
+<div
+  data-table-wrap
+  data-sticky-first={stickyFirst ? "" : undefined}
+  class={cx(
+    "mb-v-6 overflow-x-auto [[data-section=hub]>&]:m-0",
+    // The shade is a mask, which would fade the frame too. From md the frame clips instead of
+    // scrolling, so the sticky head still follows the page.
+    framed ? cx(insetFrame, "md:overflow-clip") : cx("scroll-shade", stickyFirst ? "scroll-shade-end" : "md:overflow-visible"),
+    Astro.props.class,
+  )}
+  {...hooks}
+>
+  {
+    columns.length > 0 ? (
+      <table data-table class="m-0 table w-full border-collapse overflow-visible text-ui">
+        {caption && <caption class="mb-v-2 caption-top text-start text-meta text-dim">{caption}</caption>}
+        <thead>
+          <tr>
+            {columns.map((c, i) => (
+              <th
+                scope="col"
+                data-numeric={c.numeric ? "" : undefined}
+                class={cx(
+                  tableHead,
+                  c.numeric ? "text-end" : c.center ? "text-center" : "text-start",
+                  stickyFirst && i === 0 && stickyCell,
+                  !stickyFirst && "md:sticky md:top-header md:z-2",
+                  c.bars && "w-1/2",
+                  c.class,
+                )}
+              >
+                {c.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr data-popular={popular.includes(r) ? "" : undefined} {...rowHooks[r]}>
+              {columns.map((c, i) => {
+                const cell = row[c.key];
+                const link = typeof cell === "object" && cell !== null ? cell : undefined;
+                const Tag = i === 0 && stickyFirst ? "th" : "td";
+                return (
+                  <Tag
+                    scope={Tag === "th" ? "row" : undefined}
+                    data-numeric={c.numeric ? "" : undefined}
+                    data-mono={link?.mono ? "" : undefined}
+                    {...link?.hooks}
+                    class={cx(
+                      tableCell,
+                      Tag === "th" && cx("font-medium text-head", stickyCell),
+                      (c.numeric || link?.mono) && "font-mono text-small tabular-nums",
+                      c.numeric ? "text-end" : c.center ? "text-center" : "text-start",
+                      (link?.icon || link?.avatar || c.numeric || c.nowrap) && "whitespace-nowrap",
+                    )}
+                  >
+                    {link?.icon && (
+                      <IconTile
+                        image={link.icon.image}
+                        monogram={link.icon.monogram}
+                        background={link.icon.background}
+                        size="glyph"
+                        className={cx("me-2 inline-grid", link.icon.image ? "align-[-0.25em]" : "align-baseline")}
+                      />
+                    )}
+                    {link?.avatar && (
+                      <Avatar
+                        image={link.avatar.image}
+                        monogram={link.avatar.monogram}
+                        size="sm"
+                        className="me-2.5 align-middle"
+                      />
+                    )}
+                    {link?.check !== undefined ? (
+                      <>
+                        {link.check && (
+                          <span aria-hidden="true" data-check class="text-accent">
+                            <CheckIcon />
+                          </span>
+                        )}
+                        <span class="sr-only">{link.text}</span>
+                      </>
+                    ) : link?.bar !== undefined ? (
+                      <span class="flex items-center gap-x-3">
+                        <ShareBar share={link.bar} />
+                        <span class="w-16 shrink-0 text-end">{link.text}</span>
+                      </span>
+                    ) : link?.links ? (
+                      <span class="flex flex-wrap gap-x-4">
+                        {link.links.map((l) => (
+                          <a href={l.href} rel="noopener" aria-label={l.label}>{l.text}</a>
+                        ))}
+                      </span>
+                    ) : link?.href ? (
+                      <a href={link.href} rel={link.external ? "noopener" : undefined}>
+                        {link.text}
+                      </a>
+                    ) : (
+                      text(cell)
+                    )}
+                    {link?.badge && (
+                      <Chip tone="positive" data-badge="" className="ms-2 align-[0.1em]">
+                        <StarIcon className="me-1" />
+                        {link.badge}
+                      </Chip>
+                    )}
+                  </Tag>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ) : (
+      <slot />
+    )
+  }
+</div>

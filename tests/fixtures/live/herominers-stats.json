@@ -1,0 +1,19 @@
+{
+  "config": {
+    "coin": "etc",
+    "updateInterval": 120
+  },
+  "network": {
+    "difficulty": 2325829331869518,
+    "height": 25767668,
+    "difficultyTarget": 16.3,
+    "blocktimes": [[25767659, 16], [25767660, 22], [25767661, 2]]
+  },
+  "pool": {
+    "hashrate": 116523000000,
+    "soloHashrate": 19151083048,
+    "miners": 58,
+    "soloMiners": 10,
+    "workers": 108
+  }
+}

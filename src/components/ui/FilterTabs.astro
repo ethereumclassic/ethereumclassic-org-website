@@ -1,0 +1,60 @@
+---
+
+import { formatCount } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import { showCurrentTab, tabClass, tabCountClass, tabItemClass, tabRowClass } from "./filter-tabs";
+import { cx } from "./primitives";
+
+interface Props {
+  tabs: readonly { label: string; href: string; count?: number; current?: boolean }[];
+  label?: string;
+  locale?: string;
+  "data-page-bar"?: boolean;
+  class?: string;
+}
+
+const { tabs } = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const label = Astro.props.label ?? ui(locale).chrome.filter;
+const hasEnd = Astro.slots.has("end");
+---
+
+<nav
+  aria-label={label}
+  data-filter-tabs
+  data-page-bar={Astro.props["data-page-bar"] ? "" : undefined}
+  data-pagefind-ignore
+  class={cx("my-v-6", Astro.props.class)}
+>
+  <div class="flex items-stretch border-b border-line">
+  <ul class={cx(tabRowClass, "min-w-0 flex-1")}>
+    {
+      tabs.map((tab) => (
+        <li class={tabItemClass}>
+          <a
+            href={tab.href}
+            aria-current={tab.current ? "page" : undefined}
+            aria-label={tab.count !== undefined ? `${tab.label}, ${formatCount(tab.count, locale)}` : undefined}
+            class={tabClass}
+          >
+            {tab.label}
+            {tab.count !== undefined && (
+              <data value={tab.count} data-count class={tabCountClass}>
+                {formatCount(tab.count, locale)}
+              </data>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    hasEnd && (
+      <div data-filter-end class="relative flex flex-none items-end gap-x-3 ps-4 max-md:gap-x-0 max-md:ps-2">
+        <slot name="end" />
+      </div>
+    )
+  }
+  </div>
+</nav>
+<script is:inline set:html={showCurrentTab} />

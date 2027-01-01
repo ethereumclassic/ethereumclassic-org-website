@@ -1,0 +1,4 @@
+- { person: talha-cross, role: author, origin: git, hash: 85b27d }
+- { person: r0n1n, role: editor, from: 2020-04-07, to: 2020-08-29, edits: 4, origin: git, hash: 30a93d }
+- { person: istora-mandiri, role: editor, from: 2022-03-03, to: 2022-03-03, edits: 1, origin: git, hash: 0eb731 }
+- { person: talha-cross, role: editor, origin: git, hash: 1ccd5b }

@@ -1,0 +1,137 @@
+---
+
+import type { z } from "astro/zod";
+import FragmentRedirect from "../../../components/legacy/FragmentRedirect.astro";
+import { Video } from "../../../components/markdown/Video";
+import VideoScript from "../../../components/media/VideoScript.astro";
+import Relations from "../../../components/news/Relations.astro";
+import VideoHeader from "../../../components/news/VideoHeader.astro";
+import { videoCardProps } from "../../../components/news/video-cards";
+import { SearchMeta } from "../../../components/search/SearchMeta";
+import { Card } from "../../../components/ui/Card";
+import ContentFooter from "../../../components/ui/ContentFooter.astro";
+import PageActions from "../../../components/ui/PageActions.astro";
+import PrevNext from "../../../components/ui/PrevNext.astro";
+import { Collection, Kicker } from "../../../components/ui/primitives";
+import { InlineMarkdown } from "../../../components/wiki/inline-markdown";
+import { videoJsonLd } from "../../../graph/jsonld";
+import { listed } from "../../../graph/select";
+import { itemFor, localeRefPaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiNews } from "../../../i18n/ui-news";
+import { videoStill } from "../../../images/remote";
+import { videoPageKey } from "../../../layouts/cache-key";
+import { embeddedInProps, linksFor, videoItems } from "../../../layouts/entity-data";
+import { type NewsEntry, tagLabel, videoNeighbours } from "../../../layouts/news-data";
+import Page from "../../../layouts/Page.astro";
+import { embedUrl, providerNames, thumbnailUrl, watchUrl } from "../../../links/video";
+import { ogImageOfVideo } from "../../../og/page-image";
+import type { videoSchema } from "../../../schemas/records";
+import { plainText, twinPath } from "../../../surfaces/twin";
+
+export async function getStaticPaths() {
+  return localeRefPaths(videoItems, (item) => ({ id: item.node.id }), videoPageKey);
+}
+
+const { locale, ref } = Astro.props;
+const item = await itemFor(videoItems, locale, ref);
+const t = ui(locale);
+const data = item.entry.data as z.output<typeof videoSchema>;
+const about = await linksFor(data.about, locale);
+const mentions = await linksFor(data.mentions, locale);
+const posts = await embeddedInProps(item.node.key, locale);
+const still = await videoStill(data);
+// Pending videos and locale fallbacks build but stay out of search.
+const indexed = listed(item.node) && !item.fallback ? { "data-pagefind-body": "" } : {};
+const site = String(Astro.site);
+const summaryText = data.summary ? plainText(data.summary) : undefined;
+const jsonld = videoJsonLd({
+  site,
+  siteName: t.siteName,
+  id: item.node.id,
+  url: new URL(item.url, site).href,
+  locale,
+  title: data.title,
+  summary: summaryText,
+  date: data.date,
+  duration: data.duration,
+  thumbnail: thumbnailUrl(data),
+  embed: embedUrl(data),
+  watch: watchUrl(data),
+  about: data.about,
+  mentions: data.mentions,
+});
+const tn = uiNews(locale);
+const near = await videoNeighbours(locale, item.node.key, data.channel);
+const tile = (e: NewsEntry | undefined) =>
+  e?.item.url
+    ? { title: e.item.title, href: e.item.url, image: e.thumbnail, date: e.item.date }
+    : undefined;
+const previous = tile(near.previous);
+const next = tile(near.next);
+const more = near.more;
+const markdown = twinPath(Astro.url.pathname);
+const title = pageTitle(data.title, t, t.kinds.video);
+const facts = [
+  data.title,
+  t.kinds.video,
+  data.channel,
+  data.date,
+  ...(data.tags ?? []).map((tag) => tagLabel(tag, locale)),
+]
+  .filter(Boolean)
+  .join(" · ");
+const watchHref = watchUrl(data);
+const watch = watchHref
+  ? {
+      href: watchHref,
+      label: `${t.video.watchOn} ${providerNames[data.provider] ?? data.provider}`,
+    }
+  : undefined;
+---
+
+<Page shape="wide" article hooks={{ "data-video": data.id, ...indexed }} title={title} description={summaryText ?? facts} locale={locale} fallback={item.fallback} locales={item.node.locales} markdown={markdown} jsonld={jsonld} ogImage={await ogImageOfVideo(data)} ogType="video.other">
+  <Fragment slot="head">
+    <FragmentRedirect path={Astro.url.pathname} />
+    <VideoScript />
+  </Fragment>
+  <Fragment slot="header">
+    <SearchMeta type="video" locale={locale} date={data.date} />
+    <VideoHeader locale={locale} title={data.title} fallback={item.fallback} date={data.date} channel={data.channel} channelUrl={data.channelUrl} watch={watch} />
+  </Fragment>
+  <Video
+    provider={data.provider}
+    id={data.id}
+    title={data.title}
+    instance={data.instance}
+    offset={data.offset}
+    url={data.url}
+    playLabel={t.chrome.play}
+    still={still}
+  />
+  <div data-video-text class="max-w-measure text-essay empty:hidden [&>[data-relations]:first-child]:mt-0 [&>[data-relations]:first-child]:border-t-0 [&>[data-relations]:first-child]:pt-0">
+    {data.summary && <p data-summary data-pagefind-meta="summary" class="m-0 text-copy leading-(--leading-body)"><InlineMarkdown text={data.summary} /></p>}
+    <Relations
+      rows={[
+        { section: "about", label: t.video.about, items: about },
+        { section: "posts", label: tn.video.embeddedIn, items: posts },
+        { section: "mentions", label: t.post.mentions, items: mentions },
+      ]}
+    />
+  </div>
+  <PrevNext label={tn.views.videos} previous={previous} next={next} locale={locale} />
+  {
+    more.length > 0 && (
+      <section data-video-more data-pagefind-ignore aria-labelledby="more-videos" class="mt-section-sm">
+        <Kicker as="h2" id="more-videos" tone="dim" className="mt-0 mb-v-3">{tn.video.more}</Kicker>
+        <Collection count={more.length} layout="grid" breakout={false} maxCols={3}>
+          {more.map((e) => <Card {...videoCardProps(e)} />)}
+        </Collection>
+      </section>
+    )
+  }
+  <Fragment slot="foot">
+    <ContentFooter source={item.entry.filePath} title={data.title} locale={locale} />
+    <PageActions place="foot" title={data.title} source={item.entry.filePath} markdown={item.fallback ? undefined : markdown} locale={locale} />
+  </Fragment>
+</Page>

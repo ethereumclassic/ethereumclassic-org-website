@@ -1,0 +1,5 @@
+title: MiningPoolStats
+url: https://miningpoolstats.stream/ethereumclassic
+kind: tool
+summary: Live stats about the state of mining pools on ETC, including block distribution, hashrate history, etc.
+about: [network-monitors]

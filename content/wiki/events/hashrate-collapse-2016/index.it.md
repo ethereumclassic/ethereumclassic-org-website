@@ -1,0 +1,12 @@
+---
+title: L'hashrate della catena senza fork crolla quasi a zero
+summary: Dopo il blocco 1.920.000, il 2016-07-20, la maggior parte dei miner ha lasciato la catena senza fork, i 100 blocchi successivi hanno richiesto oltre sette ore e la difficoltà è scesa da 62,4 mila miliardi a circa 0,29 mila miliardi entro il 2016-07-24.
+caption: I blocchi rallentano a passo d'uomo finché la difficoltà non si adegua.
+translation: machine
+---
+
+Il blocco 1,920,000 è stato il primo blocco di Ethereum Classic rimasto fuori dalla catena con il fork ([Wikipedia](https://en.wikipedia.org/wiki/Ethereum_Classic)). È stato minato alle 13:20 UTC del 2016-07-20 con una difficoltà di 62,4 mila miliardi ([Blockscout](https://etc.blockscout.com/block/1920000)). I 100 blocchi precedenti avevano richiesto 21 minuti ([Blockscout](https://etc.blockscout.com/block/1919900)). La [[ethereum-foundation]] contava “circa l'85% dei miner che minavano sul fork” dopo il [[dao-fork]] di quel giorno ([Ethereum Foundation](https://blog.ethereum.org/2016/07/20/hard-fork-completed)). Su ETC i 100 blocchi successivi sono arrivati solo alle 20:30 UTC, dopo oltre sette ore ([Blockscout](https://etc.blockscout.com/block/1920100)).
+
+Il post fondativo aveva detto ai miner che la difficoltà “si adeguerà presto all'hashrate effettivo (solo 2048 blocchi, poche ore)” ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). Il blocco 1,920,500 è arrivato alle 12:11 UTC del 2016-07-21 con la difficoltà scesa a 1,6 mila miliardi. Il blocco 1,922,048, il 2048º dopo la scissione, è arrivato alle 00:21 UTC del 2016-07-22, circa dodici ore dopo, a 0,56 mila miliardi ([Blockscout](https://etc.blockscout.com/block/1920500), [Blockscout](https://etc.blockscout.com/block/1922048)). Ha continuato a scendere, a 0,51 mila miliardi al blocco 1,925,000 alle 12:33 UTC di quel giorno e a 0,29 mila miliardi al blocco 1,934,384 alle 05:24 UTC del 2016-07-24 ([Blockscout](https://etc.blockscout.com/block/1925000), [Blockscout](https://etc.blockscout.com/block/1934384)).
+
+La difficoltà è risalita dopo l'inizio delle contrattazioni di ETC il 2016-07-24 ([[etc-trading]]). Era di 2,2 mila miliardi al blocco 1,940,000 quel pomeriggio e di 9,1 mila miliardi al blocco 1,990,000 il 2016-08-01 ([Blockscout](https://etc.blockscout.com/block/1940000), [Blockscout](https://etc.blockscout.com/block/1990000)), ancora meno di un sesto del livello al momento della scissione.

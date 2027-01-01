@@ -1,0 +1,31 @@
+# The site-wide announcement bar, drawn under the header by
+# src/components/layout/Announcement.astro. Off by default. To show one, set
+# enabled to true, give it a new id and write the text in every enabled
+# locale (src/i18n/locales.ts). The build fails if a locale is missing.
+#
+# id        Visitors who close the bar are not shown that id again, so a new
+#           announcement needs a new id.
+# allPages  true on every page, false on the home page only.
+# tone      note (green) or caution (amber), the two Notice looks.
+# lead      Optional lead word before the text, as the notices have.
+# text      One line of plain text per locale.
+# link      Optional. href is a site path (localised for each locale) or a
+#           full URL, label is per locale.
+#
+# The example below is the last announcement the old site carried, kept off.
+
+enabled: false
+id: spiral-upgrade-2024
+allPages: false
+tone: caution
+lead:
+  en: Network Upgrade.
+  ja: ネットワークアップグレード。
+text:
+  en: The Spiral network upgrade activates at block 19,250,000, expected on 2024-01-31. Update your node to the latest release before then.
+  ja: Spiral ネットワークアップグレードはブロック 19,250,000 で有効になり、2024-01-31 ごろの見込みです。それまでにノードを最新リリースへ更新してください。
+link:
+  href: /blog/2023-12-09-spiral-fork-announcement/
+  label:
+    en: Read the announcement
+    ja: お知らせを読む

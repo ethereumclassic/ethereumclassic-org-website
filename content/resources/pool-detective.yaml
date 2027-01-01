@@ -1,0 +1,5 @@
+title: Pool Detective
+url: https://pooldetective.org/
+kind: tool
+summary: Mining pools are important players in proof-of-work cryptocurrencies. But who monitors what they tell their miners to work on? MIT's Digital Currency Initiative started a project in the summer of 2019 to start monitoring the behavior of mining pools.
+about: [network-monitors]

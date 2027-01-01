@@ -1,0 +1,10 @@
+---
+title: OpenEthereum en Multi-Geth laten ETC vallen
+summary: Op 2020-07-16 voegde OpenEthereum een pull request samen om Ethereum Classic te verwijderen, en Multi-Geth verwijderde het op 2020-07-31, waardoor Core-Geth en Besu overbleven als clients die toekomstige ETC-forks konden volgen.
+caption: Twee clients die de meeste ETC-nodes draaiden, verlaten de keten.
+translation: machine
+---
+
+OpenEthereum-ontwikkelaar vorot93 opende op 2020-07-15 "Remove Ethereum Classic", met een verwijzing naar "aanhoudende negatieve publiciteit van ETC-belanghebbenden" en als slot "Misschien is het tijd voor een scheiding." [[wei-tang]] keurde het dezelfde dag goed en voegde toe dat de ETC-ondersteuning in Multi-Geth "ook werd uitgefaseerd". Georgi87 keurde het goed zodat Gnosis "onze ontwikkelinspanningen op Ethereum mainnet kon richten", en het werd op 2020-07-16 om 16:54 UTC samengevoegd. [[bob-summerwill]] antwoordde dat de codebase "nog steeds door bijna 50% van de eindgebruikers op ETC wordt gebruikt" en dat de Cooperative [[core-geth]] en Hyperledger Besu zou aanbevelen ([GitHub](https://github.com/openethereum/parity-ethereum/pull/11821)). OpenEthereum kondigde het op 2020-07-21 aan op X ([OpenEthereum](https://x.com/OpenEthereumOrg/status/1285555754775322626)).
+
+CoinDesk telde 615 ETC-nodes, met OpenEthereum op 294 en Multi-Geth op 131, zodat 425 daarvan toekomstige forks niet zouden volgen. Besu had er drie en Core-Geth 187 ([CoinDesk](https://www.coindesk.com/tech/2020/07/20/openethereum-supported-50-of-ethereum-classic-nodes-now-its-leaving-the-project)). Multi-Geth v1.9.18 verwijderde ETC op 2020-07-31, met de mededeling dat Ethereum Classic in Phoenix "zijn kernprincipe had gebroken", onveranderlijkheid, en met een verwijzing naar "buitensporige toxiciteit in de community" ([GitHub](https://github.com/multi-geth/multi-geth/releases/tag/v1.9.18)). De [[attack-2020-08-a]] begon dezelfde dag. OpenEthereum v3.1.0 liet Classic op 2020-11-03 uit zijn code vallen ([GitHub](https://github.com/openethereum/openethereum/releases/tag/v3.1.0)).

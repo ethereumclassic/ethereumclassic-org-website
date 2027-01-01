@@ -1,0 +1,149 @@
+---
+// Heading ids on this page are linked from elsewhere as addresses, keep them as they are.
+
+import { mediaKit, typefaces } from "../../brand/data";
+import { fontFamilies, oflUrl, thirdPartyCredits } from "../../brand/third-party";
+import { SearchMeta } from "../../components/search/SearchMeta";
+import ContentFooter from "../../components/ui/ContentFooter.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Toc from "../../components/ui/Toc.astro";
+import { defaultLocale } from "../../i18n/locales";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import Page from "../../layouts/Page.astro";
+import { editUrl, fileUrl, repoUrl } from "../../links/repo";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const title = "Legal";
+const indexed = locale === defaultLocale ? { "data-pagefind-body": "" } : {};
+const edit = editUrl("src/pages/[...locale]/legal.astro");
+const to = (path: string) => localizePath(path, locale);
+const credits = thirdPartyCredits("en");
+const ccBy = "https://creativecommons.org/licenses/by/4.0/";
+const scriptFamilies = new Intl.ListFormat("en", { type: "conjunction" }).format(
+  fontFamilies.slice(typefaces.length),
+);
+
+const tocHeadings = [
+  { slug: "licences", text: "Licences" },
+  { slug: "trademarks", text: "Trademarks" },
+  { slug: "disclaimers", text: "Disclaimers" },
+  { slug: "privacy", text: "Privacy" },
+  { slug: "policy", text: "Listing and Publication Policy" },
+].map((h) => ({ ...h, depth: 2 }));
+---
+
+<Page shape="doc" title={pageTitle(title, t)} description="The licences, trademarks, disclaimers, privacy and listing policy of ethereumclassic.org." locale={locale} hooks={indexed}>
+  <PageHeader slot="header" title={title} dek="What you can reuse from this site and on what terms, what the site is and is not, what it records about a visit, and the rules it lists and publishes by." locale={locale} />
+  <Fragment slot="rail">
+    <Toc headings={tocHeadings} locale={locale} />
+  </Fragment>
+  <div class="prose" data-legal>
+    <SearchMeta type="page" locale={locale} />
+
+    <h2 id="licences">Licences</h2>
+    <h3 id="licence-site">The Site</h3>
+    <p>
+      The site's source, its code and its pages, is public on <a href={repoUrl} rel="noopener">GitHub</a>. Its <a href={fileUrl("LICENSE")} rel="license noopener">licence file</a> was carried over from the site as it stood before 2026 and holds two texts, the MIT License and CC0 1.0 Universal. The file does not say which text covers which part of the site.
+    </p>
+    <h3 id="licence-logos">The Logos</h3>
+    <p>
+      The Ethereum Classic logo comes from the <a href={mediaKit.repo} rel="noopener">Ethereum Classic Media Kit</a>, published under <a href={ccBy} rel="license noopener">CC BY 4.0</a>. The Neo Logo and the Lal Logo on the <a href={to("/brand/")}>brand page</a> are both rebuilt from it, so credit the Media Kit when you use them, and credit lal's studio team for the Lal Logo. lal's pack states CC BY 4.0 for its own files.
+    </p>
+    <p data-logo-credit>The credit this site gives for the Lal Logo reads as follows. {credits.lalLogo.text}</p>
+    <h3 id="licence-fonts">The Fonts</h3>
+    <p>
+      Every font is served from this site, and every one is under the <a href={oflUrl} rel="license noopener">SIL Open Font License 1.1</a>. The four brand families each publish their copy of it.
+    </p>
+    <ul>
+      {
+        typefaces.map((f) => (
+          <li data-font-licence={f.id}>
+            <a href={f.licence} rel="license noopener">{f.family}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <p data-script-fonts>The pages in other scripts add {scriptFamilies}.</p>
+    <h3 id="licence-statue">The Statue</h3>
+    <p data-statue-credit>
+      The statue on the home page is cut from <a href={credits.statue.href} rel="noopener">SR_STUDIO's Lady Justice with Scales and Sword</a>, published under <a href={ccBy} rel="license noopener">CC BY 4.0</a>. It is modified. The scales and the blade of the sword were rebuilt.
+    </p>
+    <h3 id="licence-icons">The Icons</h3>
+    <p>
+      The social icons in the footer are from <a href="https://simpleicons.org" rel="noopener">Simple Icons</a>, released under CC0. The other interface icons are the site's own.
+    </p>
+
+    <h2 id="trademarks">Trademarks</h2>
+    <p>
+      CC BY 4.0 covers copyright, not trademarks. It grants no trademark rights and implies no endorsement by Ethereum Classic or by the Media Kit's authors. The <a href={`${to("/brand/")}#usage`}>rules for using the logos</a> are on the brand page.
+    </p>
+
+    <h2 id="disclaimers">Disclaimers</h2>
+    <p>
+      The content on this website is user-generated and solely for informational purposes. Since the creation of Ethereum Classic the site has served as an unofficial source of information about the project, maintained by various community members. There is "no official anything" in Ethereum Classic, and that includes this site.
+    </p>
+    <p>
+      Do not read any content as an endorsement of a product or service. A listing says a project exists and works with Ethereum Classic, and nothing more. External links are unofficial community submissions.
+    </p>
+    <p>
+      A post marked Opinion speaks for its author, not for every Ethereum Classic stakeholder. A page marked Under Consideration covers a discussion the community has not finished.
+    </p>
+    <p>Always do your own research. Don't trust, verify.</p>
+
+    <h2 id="privacy">Privacy</h2>
+    <p>Last updated 2026-12-31.</p>
+    <p>
+      ethereumclassic.org is a static, informational community site. It has no accounts and collects no personal information directly from visitors. The site sets no cookies, runs no tracking script and carries no advertising. Nobody sells data about its visitors.
+    </p>
+    <h3 id="privacy-data">What Is Processed</h3>
+    <p>
+      Netlify hosts the site. When you visit, Netlify's network handles the request, and with it standard technical data such as your IP address, your browser type, the page you asked for and the time. Netlify counts traffic from those requests on its own servers, without cookies and without a script on the page.
+    </p>
+    <p>
+      Once a day the site reads those counts as totals for the day. They are page views, visitors, the most viewed pages, referrers, page views by country and bandwidth. The <a href={to("/stats/website/")}>website statistics page</a> shows the page views, visitors, countries and bandwidth. A request for a page that does not exist is also logged with its path and the time, and nothing about the visitor, so broken links can be found and fixed.
+    </p>
+    <p>
+      Search uses an index the site serves itself, so what you type goes to no search company. A search sent from a search box puts the query in the page address, which Netlify receives like any other request.
+    </p>
+    <p>
+      Video stills, contributor pictures and fonts are served from this site. Pressing play on a video loads the player from the video's host, which is YouTube through youtube-nocookie.com, Odysee or a PeerTube server. That host then receives your request and applies its own policy. You can avoid this by not pressing play.
+    </p>
+    <p>
+      Your browser keeps a few settings for this site, such as the theme you chose and the last announcement you closed. They stay in your browser and the site never receives them.
+    </p>
+    <h3 id="privacy-processors">Who Else Is Involved</h3>
+    <p>
+      Netlify is the only company that handles every visit. See <a href="https://www.netlify.com/privacy/" rel="noopener">Netlify's privacy policy</a> and its <a href="https://www.netlify.com/gdpr-ccpa/" rel="noopener">GDPR information</a>. A video host is involved only after you press play, and <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> covers YouTube. Links that leave the site, the social channels and Chainlist among them, lead to services with policies of their own.
+    </p>
+    <h3 id="privacy-retention">Retention</h3>
+    <p>
+      Netlify keeps its logs according to its own policies. The site keeps the daily totals and the log of missing pages, neither of which holds personal data. It has no other store of data about visitors.
+    </p>
+    <h3 id="privacy-rights">Your Rights and Contact</h3>
+    <p>
+      The laws of the EEA, the UK and some other places give people rights over their personal data, among them to see it, correct it, delete it and object to its use. This site stores almost none, so a request about data Netlify or a video host holds goes to that provider.
+    </p>
+    <p>
+      The site is maintained by its community and no single legal entity stands behind it. For a privacy question or request, open an issue on the site's <a href={repoUrl} rel="noopener">GitHub repository</a> or ask in one of the <a href={to("/channels/")}>community channels</a>. Maintainers answer where they can.
+    </p>
+    <h3 id="privacy-changes">Changes</h3>
+    <p>This section changes when the site does, and the date at its top changes with it.</p>
+
+    <h2 id="policy">Listing and Publication Policy</h2>
+    <p>The rules the site follows when it lists a project and when it publishes a post. The text is still being written with the community, and the outline below is what it will cover.</p>
+    <h3 id="posts">Posts</h3>
+    <p>Every post sits in one blog. Posts that give opinion or analysis, or that promote a project, carry the <code>opinion</code> tag, which puts an Opinion label on them in lists and search and a disclaimer at the top of the post. The rule goes back to the 2023 proposal in <a href="https://github.com/ethereumclassic/ethereumclassic.github.io/issues/1270" rel="noopener">issue 1270</a>.</p>
+    <h3 id="listings">Listings</h3>
+    <p>Directories of wallets, exchanges, pools, apps and channels follow the rule "platform, not publisher". The written criteria for getting listed, and for staying listed, go here, including which chat channels count as ETC channels (<a href="https://github.com/ethereumclassic/ethereumclassic.github.io/issues/925" rel="noopener">issue 925</a>).</p>
+    <h3 id="changes">Changes</h3>
+    <p>Anyone can propose a listing or a correction with a pull request on the site's repository, and the <a href={to("/people/contributors/")}>contributors page</a> credits everyone whose change landed.</p>
+  </div>
+  <ContentFooter slot="foot" editUrl={edit} locale={locale} />
+</Page>

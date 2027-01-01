@@ -1,0 +1,5 @@
+title: Besu ETC plugin releases
+kind: github-releases
+repo: besu-etc/besu-etc-plugin
+trusted: true
+since: 2026-01-01

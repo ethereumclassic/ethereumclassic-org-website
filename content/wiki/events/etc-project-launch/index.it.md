@@ -1,0 +1,12 @@
+---
+title: Nasce il progetto Ethereum Classic
+summary: Il 2016-07-15, pochi giorni prima del fork della DAO, Arvicco ha pubblicato l'appello a tenere in vita la catena originale di Ethereum e ha chiesto a utenti e miner di non aggiornare.
+caption: Un appello a tenere in vita la catena originale.
+translation: machine
+---
+
+Alle 06:57 UTC del 2016-07-15 l'utente di Reddit bit_novosti ha pubblicato su r/ethereum “Ethereum Classic: keep original censorship-resistant Ethereum going”, con il link a un README nell'organizzazione GitHub ethereumclassic ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/)). L'organizzazione era stata creata alle 02:11 UTC di quel giorno ([GitHub](https://api.github.com/orgs/ethereumclassic)). Il testo afferma che “interessi particolari che controllano la Foundation stanno imponendo a forza l'hard fork di salvataggio della DAO contro l'opposizione di principio di una significativa minoranza economica” e cita il conteggio del [[carbonvote]], secondo cui “il 19% dei detentori di ETH si oppone a questo hard fork” ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)).
+
+Chiedeva agli utenti di non aggiornare “alla versione del client con l'hard fork spinta dalla Ethereum Foundation” e prometteva “versioni senza fork di tutti i principali client Ethereum”. Ai miner si diceva di continuare a minare con il software che usavano, dato che la difficoltà “si adeguerà presto all'hashrate effettivo (solo 2048 blocchi, poche ore)”. Indicava Bitsquare come l'unico exchange che aveva accettato di quotare ETC e indirizzava i volontari verso [[r-ethereumclassic]] e GitHub ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). Il piano di mantenere le patch dell'upstream in modo “simile al rapporto tra Redhat e CentOS” riprende le parole del README di freeworldcomputer-project, firmato Seed e aggiornato l'ultima volta il 2016-06-26, a cui il post rimanda ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project)). La versione su Medium è uscita il 2016-07-16 ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255)).
+
+[[arvicco]], che gestisce BitNovosti, ha poi descritto quel post come un “invito ad agire per mantenere la catena originale di Ethereum”, successivo al manifesto ([[crypto-decentralist-manifesto]]) ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/)).

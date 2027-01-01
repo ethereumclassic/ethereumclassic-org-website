@@ -1,0 +1,454 @@
+{
+  "date": "2026-09-30",
+  "pageViews": 46096,
+  "visitors": 10940,
+  "topPages": [
+    {
+      "path": "/",
+      "count": 12765
+    },
+    {
+      "path": "/news/tag/blog/",
+      "count": 4342
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 259
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 257
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 246
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 242
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 241
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 239
+    },
+    {
+      "path": "/blog/2024-06-25-why-you-should-mine-etc/",
+      "count": 236
+    },
+    {
+      "path": "/news/",
+      "count": 234
+    },
+    {
+      "path": "/blog/2025-11-05-discord-migration/",
+      "count": 234
+    },
+    {
+      "path": "/blog/2024-05-22-ethereum-classic-is-bitcoin-but-with-smart-contracts/",
+      "count": 234
+    },
+    {
+      "path": "/blog/2024-05-08-the-4-security-keys-of-etc-full-replication-proof-of-work-verification-the-coordination-problem/",
+      "count": 233
+    },
+    {
+      "path": "/blog/2024-06-11-recover-your-etc-addresses-on-trezor-using-your-secret-passphrase/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2024-06-26-a-call-to-wallets-to-use-the-standard-etc-derivation-path/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2024-07-24-the-negative-effects-of-eip-1559/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2024-07-10-why-you-should-build-on-ethereum-classic-etc-is-hard-money/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-06-04-correcting-the-coinbase-article-about-ethereum-classic/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-07-09-recover-your-etc-addresses-on-ledger-using-your-secret-passphrase/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-05-15-the-difference-between-the-etc-coin-and-erc-20-tokens-in-etc/",
+      "count": 230
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 42484
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 766
+    },
+    {
+      "referrer": "google.com",
+      "count": 275
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 32
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 29
+    },
+    {
+      "referrer": "t.co",
+      "count": 27
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 12
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 11
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 7
+    },
+    {
+      "referrer": "m.search.naver.com",
+      "count": 4
+    },
+    {
+      "referrer": "aocr.org",
+      "count": 3
+    },
+    {
+      "referrer": "baidu.com",
+      "count": 3
+    },
+    {
+      "referrer": "duckduckgo.com",
+      "count": 3
+    },
+    {
+      "referrer": "coingecko.com",
+      "count": 3
+    },
+    {
+      "referrer": "en.wikipedia.org",
+      "count": 3
+    },
+    {
+      "referrer": "gtpool.io",
+      "count": 2
+    },
+    {
+      "referrer": "so.com",
+      "count": 2
+    },
+    {
+      "referrer": "ethereumclassic.github.io",
+      "count": 2
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 2
+    },
+    {
+      "referrer": "bing.com",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/",
+      "count": 136
+    },
+    {
+      "path": "/fwc",
+      "count": 111
+    },
+    {
+      "path": "/fb",
+      "count": 110
+    },
+    {
+      "path": "/fzh",
+      "count": 110
+    },
+    {
+      "path": "/aaabbbccc",
+      "count": 110
+    },
+    {
+      "path": "/1",
+      "count": 109
+    },
+    {
+      "path": "/robots.txt",
+      "count": 88
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 85
+    },
+    {
+      "path": "/wp/",
+      "count": 82
+    },
+    {
+      "path": "/wordpress/",
+      "count": 82
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 73
+    },
+    {
+      "path": "/res/favicon.ico",
+      "count": 71
+    },
+    {
+      "path": "/index.php",
+      "count": 68
+    },
+    {
+      "path": "/wp-content/uploads/2023/02/1677572030-814390417fe413b.png",
+      "count": 66
+    },
+    {
+      "path": "/favicon-32x32.png",
+      "count": 66
+    },
+    {
+      "path": "/images/01.jpg",
+      "count": 66
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/logo-gold.png",
+      "count": 62
+    },
+    {
+      "path": "/assets/GanjingAbout-Cb73sJYd.js",
+      "count": 61
+    },
+    {
+      "path": "/news5c/assets/images/logo.svg",
+      "count": 60
+    },
+    {
+      "path": "/main.c6d13be3ea6fc9cb.js",
+      "count": 60
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 12941
+    },
+    {
+      "country": "HK",
+      "count": 8482
+    },
+    {
+      "country": "CN",
+      "count": 3719
+    },
+    {
+      "country": "JP",
+      "count": 2088
+    },
+    {
+      "country": "GB",
+      "count": 1884
+    },
+    {
+      "country": "SG",
+      "count": 1816
+    },
+    {
+      "country": "PL",
+      "count": 1550
+    },
+    {
+      "country": "DE",
+      "count": 1215
+    },
+    {
+      "country": "FR",
+      "count": 1170
+    },
+    {
+      "country": "UA",
+      "count": 1052
+    },
+    {
+      "country": "NL",
+      "count": 716
+    },
+    {
+      "country": "CA",
+      "count": 640
+    },
+    {
+      "country": "CZ",
+      "count": 605
+    },
+    {
+      "country": "KR",
+      "count": 602
+    },
+    {
+      "country": "BR",
+      "count": 579
+    },
+    {
+      "country": "IN",
+      "count": 465
+    },
+    {
+      "country": "VN",
+      "count": 416
+    },
+    {
+      "country": "IE",
+      "count": 382
+    },
+    {
+      "country": "ES",
+      "count": 375
+    },
+    {
+      "country": "ZA",
+      "count": 369
+    },
+    {
+      "country": "BD",
+      "count": 363
+    },
+    {
+      "country": "RU",
+      "count": 321
+    },
+    {
+      "country": "IR",
+      "count": 275
+    },
+    {
+      "country": "SC",
+      "count": 261
+    },
+    {
+      "country": "IT",
+      "count": 256
+    },
+    {
+      "country": "RS",
+      "count": 250
+    },
+    {
+      "country": "FI",
+      "count": 215
+    },
+    {
+      "country": "CH",
+      "count": 179
+    },
+    {
+      "country": "SI",
+      "count": 179
+    },
+    {
+      "country": "ID",
+      "count": 172
+    },
+    {
+      "country": "RO",
+      "count": 168
+    },
+    {
+      "country": "CR",
+      "count": 145
+    },
+    {
+      "country": "MX",
+      "count": 142
+    },
+    {
+      "country": "AR",
+      "count": 141
+    },
+    {
+      "country": "AU",
+      "count": 138
+    },
+    {
+      "country": "TR",
+      "count": 109
+    },
+    {
+      "country": "LT",
+      "count": 95
+    },
+    {
+      "country": "DK",
+      "count": 86
+    },
+    {
+      "country": "BG",
+      "count": 80
+    },
+    {
+      "country": "PH",
+      "count": 80
+    },
+    {
+      "country": "TH",
+      "count": 74
+    },
+    {
+      "country": "EE",
+      "count": 72
+    },
+    {
+      "country": "GR",
+      "count": 72
+    },
+    {
+      "country": "HU",
+      "count": 66
+    },
+    {
+      "country": "SK",
+      "count": 62
+    },
+    {
+      "country": "CL",
+      "count": 52
+    },
+    {
+      "country": "SA",
+      "count": 45
+    },
+    {
+      "country": "CO",
+      "count": 45
+    },
+    {
+      "country": "LV",
+      "count": 43
+    },
+    {
+      "country": "MA",
+      "count": 42
+    }
+  ],
+  "bandwidth": 4506861282
+}

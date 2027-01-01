@@ -1,0 +1,316 @@
+---
+
+import { Font } from "astro:assets";
+import statueUrl from "../../assets/landing/lady-justice.glb?url";
+import { announcementsOn } from "../../components/banners/announcements";
+import { Circuit } from "../../components/landing/circuit/Circuit";
+import { circuitData } from "../../components/landing/circuit/circuit-data";
+import { DecadeLine } from "../../components/landing/DecadeLine";
+import { decadeFigures, marquee, network } from "../../components/landing/landing.config";
+import {
+  circuitMore,
+  decadeHistory,
+  doorsData,
+  numbersData,
+  principlesData,
+} from "../../components/landing/landing-data";
+import { NetworkMap } from "../../components/landing/Network";
+import { Numbers } from "../../components/landing/Numbers";
+import { networkView } from "../../components/landing/network-data";
+import {
+  ActivityHead,
+  CircuitIntro,
+  Doors,
+  HeroCopy,
+  PrincipleStep,
+} from "../../components/landing/Sections";
+import { StatsMarquee } from "../../components/landing/StatsMarquee";
+import { HeroStill, StopStill } from "../../components/landing/Still";
+import { StoryScene } from "../../components/landing/StoryScene";
+import { placeholderSvg, statueStills } from "../../components/landing/statue-stills";
+import { fitStoryTitles } from "../../components/landing/story/fit-titles";
+import { sceneOrStill } from "../../components/landing/story/scene-or-still";
+import { stopAt, WINDOWS, watchWindows } from "../../components/landing/story/windows";
+import NewsCards from "../../components/news/NewsCards.astro";
+import { ExploreSearch, exploreStrings } from "../../components/search/ExploreSearch";
+import { SearchMeta } from "../../components/search/SearchMeta";
+import { searchStrings } from "../../components/search/strings";
+import { ArrowDownIcon } from "../../components/ui/Icons";
+import { MoreLink, moreLinkClass } from "../../components/ui/MoreLink";
+import { cx } from "../../components/ui/primitives";
+import { landingUi } from "../../i18n/landing";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { ui } from "../../i18n/ui";
+import Base from "../../layouts/Base.astro";
+import { latestActivity } from "../../layouts/news-data";
+import { buildSnapshot } from "../../live/snapshot";
+import { type FigureKey, pickFigures } from "../../live/types";
+import "../../styles/landing/index.css";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const l = landingUi(locale);
+const href = (path: string) => localizePath(path, locale);
+const snapshot = await buildSnapshot();
+const today = new Date().toISOString().slice(0, 10);
+const [doors, principles, numbers, circuit, historyHref, moreHref, news] = await Promise.all([
+  doorsData(locale, l),
+  principlesData(locale, l),
+  numbersData(locale),
+  circuitData(locale, l.circuit),
+  decadeHistory(locale),
+  circuitMore(locale),
+  latestActivity(locale, undefined, today),
+]);
+const nodes = networkView(snapshot, network);
+const statsHref = href("/stats/");
+const withTemplates: Partial<Record<FigureKey, string>> = {
+  daysToNextEra: l.marquee.daysToNext,
+  supplyCapShare: l.marquee.capShare,
+};
+const marqueeItems = marquee.map((item) => ({
+  key: item.key,
+  label: l.figures[item.key],
+  ...(item.with ? { with: { key: item.with, template: withTemplates[item.with] ?? "{n}" } } : {}),
+  ...(item.cap ? { cap: { value: item.cap, template: l.marquee.ofCap } } : {}),
+}));
+const marqueeKeys = marquee.flatMap((item) => (item.with ? [item.key, item.with] : [item.key]));
+// The meter of daysToNextEra is drawn from blocksToNextEra.
+const numbersKeys: FigureKey[] = [...numbers.live, "blocksToNextEra"];
+
+const genesis = numbers.genesis ?? "2015-07-30";
+const years = Math.floor((Date.parse(today) - Date.parse(genesis)) / (365.25 * 864e5));
+
+const stills = await statueStills(principles.length + 1);
+const heroSizes = "(orientation: portrait) 94vw, min(49vw, 940px)";
+// Must run right after the stage is parsed. Asked after first paint, the still arrives seconds
+// late on slow connections.
+const sceneScript = `(${sceneOrStill.toString()})()`;
+// Runs at parse time so the story has its held length from first paint and words follow scroll
+// before the island loads.
+const windowsScript = `(${watchWindows.toString()})(${JSON.stringify(WINDOWS)},${stopAt.toString()})`;
+const stillWithoutScripting =
+  ".statue-still { display: block } .statue-placeholder, .hero-logo { display: none }";
+
+const attrs = (record: Record<string, string>) =>
+  Object.entries(record)
+    .map(([k, v]) => ` ${k}="${v}"`)
+    .join("");
+const sprite = circuit.symbols
+  .map(
+    (s) => `<symbol id="${s.id}" viewBox="${s.viewBox}"><g${attrs(s.attrs)}>${s.body}</g></symbol>`,
+  )
+  .join("");
+
+const drawnBoard = [
+  ".cx-cap { opacity: 1 }",
+  ".cx-rev-rect { height: 1000000px !important }",
+  ".cx-pad rect, .cx-pad .cx-shell, .cx-headpad rect { stroke: var(--green) }",
+  ".cx-pad.eth rect { stroke: var(--eth) }",
+  ".cx-pad.fault rect { stroke: var(--fault) }",
+  ".cx-pad .cx-sym { color: var(--green) }",
+  ".cx-pad .cx-gold { fill: var(--green); stroke: var(--green) }",
+  ".cx-reorg path, .cx-patch-reveal { stroke-dashoffset: 0 !important }",
+  ".cx-pry { --cx-pry: 1 }",
+  ".cx-fork { stroke: var(--eth) }",
+  ".cx-board { overflow-x: auto; overflow-y: hidden }",
+].join("\n");
+---
+
+<Base title={l.wordmark} description={l.description} locale={locale} page="landing">
+  <Fragment slot="head">
+    <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-red-hat-text" />
+    <Font cssVariable="--font-poppins" />
+    <Font cssVariable="--font-jetbrains-mono" />
+  </Fragment>
+  <main class="landing" data-pagefind-body>
+    <SearchMeta type="page" locale={locale} />
+    <section class="story relative z-2" data-story-section aria-label={l.title}>
+      <div class="stage" data-story-stage>
+        <div class="statue-frame" data-statue-frame>
+          <div class="statue-box" data-statue-box>
+            <Fragment set:html={placeholderSvg} />
+            <HeroStill still={stills.hero} sizes={heroSizes} />
+          </div>
+          <script is:inline set:html={sceneScript} />
+          <noscript><style set:html={stillWithoutScripting} /></noscript>
+          <StoryScene
+            client:visible
+            model={statueUrl}
+            label={l.statueLabel}
+          />
+        </div>
+      </div>
+      <div class="steps pointer-events-none relative z-4 -mt-[100svh]">
+        <HeroCopy
+          home={href("/")}
+          wordmark={l.wordmark}
+          title={l.title}
+          announcements={announcementsOn("hero", locale)}
+        />
+        <h2 class="sr-only">{l.principles.heading}</h2>
+        {principles.map((principle, i) => <PrincipleStep principle={principle} still={stills.stops[i]} />)}
+        <div class="step" data-story-step>
+          <StopStill still={stills.stops[principles.length]} />
+          <article class="card whole sticky top-21 md:top-26" data-avoid>
+            <h2>{l.principles.decade}</h2>
+            <DecadeLine
+              client:idle
+              snapshot={pickFigures(snapshot, decadeFigures)}
+              template={l.principles.decadeLine}
+              short={l.principles.decadeShort}
+              genesis={{ text: l.principles.genesis, href: historyHref ?? href("/") }}
+              years={years}
+              locale={locale}
+            />
+          </article>
+        </div>
+      </div>
+      <script is:inline set:html={`(${fitStoryTitles.toString()})()`} />
+      <script is:inline set:html={windowsScript} />
+      <a
+        href="#find-h"
+        data-scroll-cue
+        class={cx(
+          moreLinkClass("md"),
+          "group fixed bottom-[calc(var(--marquee-height)+1rem)] end-gutter z-5 min-h-9 duration-300 max-md:bottom-[calc(var(--marquee-height)+0.375rem)]",
+          // The link's transition-colors comes later in the sheet, so the fade needs important
+          // to keep animating.
+          "transition!",
+          "data-[gone]:pointer-events-none data-[gone]:opacity-0",
+        )}
+      >
+        {l.start}
+        <ArrowDownIcon className="motion-safe:group-hover:animate-bounce motion-safe:group-focus-visible:animate-bounce" />
+      </a>
+      <StatsMarquee
+        client:visible
+        snapshot={pickFigures(snapshot, marqueeKeys)}
+        items={marqueeItems}
+        label={l.marquee.label}
+        locale={locale}
+        titles={l.figureTitle}
+        change={l.marquee.change}
+      />
+    </section>
+
+    <section
+      class="find relative z-3 bg-alt px-gutter py-band"
+      aria-labelledby="find-h"
+      data-width="standard"
+    >
+      <div class="mx-auto w-full max-w-standard">
+        <div class="find-search mb-14" data-landing-search>
+          <ExploreSearch
+            client:load
+            headingId="find-h"
+            action={href("/search/")}
+            explorers={href("/explorers/")}
+            strings={searchStrings(t)}
+            explore={exploreStrings(l)}
+          />
+        </div>
+        <Doors heading={l.doors.heading} doors={doors} />
+      </div>
+    </section>
+
+    {
+      news.length > 0 && (
+        <section
+          class="activity relative z-2 border-t border-line bg-ink px-gutter py-band"
+          aria-labelledby="activity-h"
+          data-width="standard"
+          data-activity
+        >
+          <div class="@container mx-auto w-full max-w-standard">
+            <ActivityHead strings={l.activity} allHref={href("/news/")} />
+            <NewsCards items={news} locale={locale} class="max-sm:*:nth-[n+5]:hidden @min-[53rem]:@max-[71rem]:*:nth-[n+7]:hidden" />
+          </div>
+        </section>
+      )
+    }
+
+    <section
+      class="circuit relative z-2 overflow-x-clip border-t border-line bg-ink px-gutter pt-20 pb-16"
+      data-width="standard"
+      aria-labelledby="cx-h"
+      aria-describedby="cx-d cx-hr-d"
+      data-pagefind-ignore
+    >
+      <div class="@container/circuit mx-auto w-full max-w-standard">
+        <CircuitIntro heading={l.circuit.heading} sub={l.circuit.sub} intro={l.circuit.intro} />
+        <svg class="cx-sprite absolute size-0 overflow-hidden" width="0" height="0" aria-hidden="true"><defs set:html={sprite} /></svg>
+        <Circuit client:visible data={circuit.data} locale={locale} />
+        <noscript><style set:html={drawnBoard} /></noscript>
+        {
+          moreHref && (
+            <p class="mt-v-3 mb-0 flex justify-center" data-circuit-more>
+              <MoreLink href={moreHref}>{l.circuit.more}</MoreLink>
+            </p>
+          )
+        }
+      </div>
+    </section>
+
+    <section
+      class="figures relative z-2 border-t border-line bg-ink px-gutter py-band"
+      aria-labelledby="num-h"
+      data-width="standard"
+      data-figures-band
+      data-pagefind-ignore
+    >
+      <div class="mx-auto grid w-full max-w-standard gap-8 md:grid-cols-2 md:items-center md:gap-10">
+        <h2 id="num-h" class="sr-only">{l.numbers.heading}</h2>
+        <Numbers
+          client:visible
+          snapshot={pickFigures(snapshot, numbersKeys)}
+          data={numbers}
+          strings={{ ...l.numbers, figures: l.figures, titles: l.figureTitle }}
+          locale={locale}
+        />
+        <div class="flex flex-col gap-10">
+          {nodes && (
+            <a href={`${href("/stats/network/")}#nodes`} class="block rounded-xs no-underline" aria-label={l.numbers.mapLink} data-figures-map>
+              <NetworkMap view={nodes} strings={l.network} locale={locale} />
+            </a>
+          )}
+          <MoreLink href={statsHref} className="self-center" data-more-stats="">{l.numbers.more}</MoreLink>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    import "../../components/ui/dot-titles";
+  </script>
+  <script is:inline>
+    (() => {
+      const cue = document.querySelector("[data-scroll-cue]");
+      const story = document.querySelector("[data-story-section]");
+      if (!cue || !story) return;
+      const banners = story.querySelector(".hero-banners");
+      const fade = () => {
+        const gone = scrollY > 8;
+        cue.toggleAttribute("data-gone", gone);
+        cue.inert = gone;
+        if (banners) banners.inert = gone;
+      };
+      // Not during parsing, where reading scrollY lays the whole page out.
+      requestAnimationFrame(fade);
+      addEventListener("scroll", fade, { passive: true });
+      cue.addEventListener("click", (event) => {
+        event.preventDefault();
+        const bar = document.querySelector("[data-site-header]")?.getBoundingClientRect().height ?? 56;
+        const ticker = document.querySelector("[data-marquee]")?.getBoundingClientRect().height ?? 44;
+        const end = story.getBoundingClientRect().bottom + scrollY;
+        scrollTo({ top: end - ticker - bar, behavior: "smooth" });
+      });
+    })();
+  </script>
+</Base>

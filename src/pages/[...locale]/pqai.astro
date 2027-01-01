@@ -1,0 +1,236 @@
+---
+
+import { getEntry } from "astro:content";
+import Draw from "../../components/pqai/Draw.astro";
+import ForkMark from "../../components/pqai/ForkMark.astro";
+import Picker from "../../components/pqai/Picker.astro";
+import ReleaseRefresh from "../../components/pqai/ReleaseRefresh.astro";
+import Stages from "../../components/pqai/Stages.astro";
+import { SearchMeta } from "../../components/search/SearchMeta";
+import {
+  ArrowDownIcon,
+  BookIcon,
+  ChatIcon,
+  ChipIcon,
+  DownloadIcon,
+  FeedIcon,
+  FlaskIcon,
+  PeopleIcon,
+  ServerIcon,
+  SignpostIcon,
+} from "../../components/ui/Icons";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import { Button, cx, Heading, type IconImage } from "../../components/ui/primitives";
+import { InlineMarkdown } from "../../components/wiki/inline-markdown";
+import { related } from "../../graph/query";
+import { localizePath } from "../../i18n/paths";
+import { pqaiFeed, pqaiUi } from "../../i18n/pqai";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import Page from "../../layouts/Page.astro";
+import { buildSnapshot } from "../../live/snapshot";
+import { type ClientRelease, newerRelease } from "../../live/types";
+import baseline from "../../pqai/baseline.json";
+import { pqaiClients } from "../../pqai/clients";
+import { forkStages, planLinks, plannedForks } from "../../pqai/plan";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = pqaiUi(locale);
+
+interface ProjectFacts {
+  icon?: IconImage;
+  latestRelease?: { tag: string; date?: string; url?: string };
+}
+const live = await buildSnapshot();
+const today = live.clientNodes ?? baseline;
+const clients = await Promise.all(
+  pqaiClients.map(async (c) => {
+    const entry = await getEntry("project", c.id);
+    const data = (entry?.data ?? {}) as ProjectFacts;
+    const current = live.releases?.clients[c.id];
+    const release: Partial<ClientRelease> | undefined =
+      current?.tag === data.latestRelease?.tag
+        ? current
+        : (newerRelease(current, data.latestRelease) ?? data.latestRelease);
+    return {
+      ...c,
+      page: entry ? localizePath(`/${c.id}/`, locale) : `#${c.id}`,
+      icon: c.logo === false ? undefined : data.icon,
+      release,
+      maintainers: entry
+        ? (await related(c.id, "maintainedBy", { locale })).map((m) => ({
+            name: m.title,
+            url: localizePath(`/${m.node.id}/`, locale),
+          }))
+        : [],
+    };
+  }),
+);
+
+const open = clients[1]?.id ?? "";
+const feed = "/feeds/pqai.xml";
+const forks = plannedForks.map((fork) => ({
+  ...fork,
+  when: t.timeline.when[fork.id].fork,
+  stages: forkStages.map((id) => ({
+    name: t.timeline.stages[id],
+    when: t.timeline.when[fork.id][id],
+    url: fork.running?.[id],
+    done: fork.running?.[id] !== undefined,
+  })),
+}));
+const why = [
+  { ...t.why.items.update, Icon: DownloadIcon },
+  { ...t.why.items.practise, Icon: FlaskIcon },
+  { ...t.why.items.follow, Icon: FeedIcon },
+];
+const what = [
+  { ...t.what.items.risk, Icon: ChipIcon },
+  { ...t.what.items.operators, Icon: ServerIcon },
+  { ...t.what.items.wasp, fork: "wasp" as const },
+  { ...t.what.items.stinger, fork: "stinger" as const },
+];
+const more = [
+  { title: t.what.more.ecips, links: planLinks.ecips, Icon: BookIcon },
+  { title: t.what.more.discussion, links: planLinks.discussion, Icon: ChatIcon },
+  { title: t.what.more.calls, links: planLinks.calls, Icon: PeopleIcon },
+  { title: t.what.more.info, links: planLinks.info, Icon: SignpostIcon },
+];
+const step = "m-0 font-serif text-dek/[1.25] font-medium text-balance text-head";
+---
+
+<Page shape="wide" title={pageTitle(t.title, ui(locale))} description={t.description} locale={locale} trail={false}>
+  <link slot="head" rel="alternate" type="application/rss+xml" title={pqaiFeed.title} href={feed} />
+  <div data-pagefind-body data-pqai class="[&_:not(pre)>code]:inline-block [&_:not(pre)>code]:max-w-full [&_:not(pre)>code]:wrap-anywhere">
+    <SearchMeta type="page" locale={locale} />
+    <Stages t={t.figure} locale={locale} clients={clients} start={baseline} today={today} open={open}>
+      <PageHeader title={t.title} locale={locale}>
+        <p class="mt-v-2 mb-0 font-serif text-h4 text-balance text-head">{t.display}</p>
+        <p data-dek data-summary data-pagefind-meta="summary" class="mt-v-4 mb-0 max-w-measure text-body/[1.5] text-pretty text-copy">{t.dek}</p>
+        <p class="mt-v-3 mb-0 max-w-measure text-body/[1.5] text-pretty text-copy">{t.goal}</p>
+        <ol aria-label={t.timeline.label} class="isolate m-0 mt-v-6 list-none p-0">
+          <li class="relative m-0 flex items-baseline gap-x-4 pb-v-3">
+            <span aria-hidden="true" class="absolute start-[5px] -z-1 top-3 bottom-0 border-s-2 border-accent" />
+            <span aria-hidden="true" class="relative size-3 flex-none rounded-full bg-accent outline-2 outline-offset-2 outline-accent-line" />
+            <span class="w-24 flex-none font-serif text-dek/[1.25] font-medium text-head">{t.timeline.today.name}</span>
+            <span class="min-w-0 text-ui text-head">{t.timeline.today.when}</span>
+          </li>
+          {
+            forks.map((fork, i) => {
+              const next = forks[i + 1];
+              return (
+                <li class={cx("relative m-0", next && "pb-v-3")}>
+                  {i === 0 && <span aria-hidden="true" class={cx("absolute start-[5px] -z-1 top-0 h-3 border-s-2", fork.done ? "border-accent" : "border-dashed border-line-strong")} />}
+                  <span class="flex items-baseline gap-x-4">
+                    <span aria-hidden="true" class={cx("relative size-3 flex-none rounded-full border-2", fork.done ? "border-accent bg-accent" : "border-dim bg-ink")} />
+                    <span class="flex w-24 flex-none items-center gap-x-2 font-serif text-dek/[1.25] font-medium text-head"><a href={localizePath(`/${fork.id}/`, locale)}>{fork.name}</a><ForkMark fork={fork.id} large /></span>
+                    <span class="flex min-w-0 flex-wrap gap-x-2 text-ui text-copy xs:gap-x-4">
+                      <a href={fork.ecip.url} target="_blank" rel="noopener" class="arrow-after">{fork.ecip.name}<span class="sr-only"> {t.newTab}</span></a>
+                      {fork.when && <span>{fork.when}</span>}
+                    </span>
+                  </span>
+                  <ol class="m-0 mt-v-1 list-none ps-7">
+                    {fork.stages.map((stage, k) => {
+                      const line = stage.done ? "border-accent" : "border-dashed border-line-strong";
+                      return (
+                        <li class="relative m-0 flex items-center gap-x-3 py-[0.1em] text-ui">
+                          {k === 0 ? (
+                            <span aria-hidden="true" class={cx("absolute -start-[23px] -z-1 -top-2 max-[22rem]:-top-7 bottom-[calc(50%-1px)] w-[24px] rounded-es-lg border-s-2 border-b-2", line)} />
+                          ) : (
+                            <span aria-hidden="true" class={cx("absolute start-[4px] -z-1 -top-1/2 h-full border-s-2", line)} />
+                          )}
+                          {next && k === fork.stages.length - 1 && (
+                            <svg aria-hidden="true" width="30" height="38" fill="none" stroke-width="2" stroke-dasharray={next.done ? undefined : "4 3"} class={cx("absolute -start-[23px] top-1/2 -z-1", next.done ? "stroke-accent" : "stroke-line-strong")}>
+                              <path d="M28 0V10Q28 18 20 18H9Q1 18 1 26V38" />
+                            </svg>
+                          )}
+                          <span aria-hidden="true" class={cx("relative size-2.5 flex-none rounded-full border-2", stage.done ? "border-accent bg-accent" : "border-dim bg-ink")} />
+                          <span class="w-[4.875rem] flex-none text-head">{stage.url ? <a href={stage.url} rel="noopener">{stage.name}</a> : stage.name}</span>
+                          {stage.when && <span class={cx("min-w-0", stage.done ? "text-head" : "text-copy")}>{stage.when}</span>}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </li>
+              );
+            })
+          }
+        </ol>
+        <Fragment slot="actions">
+          <Button as="a" variant="primary" href="#find"><ArrowDownIcon />{t.choose}</Button>
+          <Button as="a" href="#what"><BookIcon />{t.what.heading}</Button>
+        </Fragment>
+      </PageHeader>
+      <div slot="cards" class="rounded-md border border-line bg-(--frost) px-6 py-v-12 backdrop-blur-lg lg:px-10 lg:py-v-16">
+        <section id="why">
+          <Heading level={2} look="h3" className="m-0 text-center">{t.why.heading}</Heading>
+          <ul class="mt-v-8 mb-0 grid list-none gap-x-10 gap-v-6 p-0 md:grid-cols-3">
+            {
+              why.map(({ Icon, ...item }) => (
+                  <li class="m-0 flex gap-x-4 md:max-lg:flex-col md:max-lg:gap-y-v-2">
+                    <Icon className="mt-[0.05em] self-start! text-h4 text-head" />
+                    <div>
+                      <h3 class={step}>{item.title}</h3>
+                      <p class="mt-v-1 mb-0 text-ui text-copy [&_a]:underline [&_a]:decoration-hairline"><InlineMarkdown text={item.text} locale={locale} /></p>
+                    </div>
+                  </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section id="find" class="mt-v-16 scroll-mt-header">
+          <Draw t={t.draw} />
+        </section>
+      </div>
+    </Stages>
+    <section aria-labelledby="pick">
+      <h2 id="pick" class="sr-only">{t.pick.heading}</h2>
+      <Picker t={t.pick} locale={locale} newTab={t.newTab} clients={clients} open={open} feed={feed} />
+    </section>
+    <section id="what" class="mt-v-16 scroll-mt-header border-t border-line pt-v-12">
+      <Heading level={2} look="h3" className="m-0 text-center">{t.what.heading}</Heading>
+      <p class="mx-auto mt-v-3 mb-0 max-w-measure text-center text-body/[1.5] text-balance text-copy">{t.what.lead}</p>
+      <ul class="mx-auto mt-v-8 mb-0 grid max-w-5xl list-none gap-x-12 gap-v-8 p-0 md:grid-cols-2">
+        {
+          what.map((item) => (
+              <li class="m-0 flex gap-x-4">
+                {"fork" in item ? (
+                  <span class="mt-[0.05em] self-start text-h4/none text-head"><ForkMark fork={item.fork} /></span>
+                ) : (
+                  <item.Icon className="mt-[0.05em] self-start! text-h4 text-head" />
+                )}
+                <div>
+                  <h3 class={step}>{item.title}</h3>
+                  <p class="mt-v-1 mb-0 text-ui text-copy [&_a]:underline [&_a]:decoration-hairline"><InlineMarkdown text={item.text} locale={locale} /></p>
+                </div>
+              </li>
+          ))
+        }
+      </ul>
+      <h3 class="m-0 mt-v-12 text-center font-serif text-h4 font-medium text-balance text-head">{t.what.learn}</h3>
+      <ul class="mt-v-6 mb-0 grid list-none gap-x-10 gap-v-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          more.map(({ Icon, ...group }) => (
+              <li class="m-0 flex gap-x-3 text-ui">
+                <Icon className="mt-[0.2em] self-start! text-dim" />
+                <div class="min-w-0">
+                  <h4 class="m-0 text-ui font-medium text-head">{group.title}</h4>
+                  <ul class="m-0 mt-v-1 list-none p-0">
+                    {group.links.map((link) => (
+                      <li class="m-0 py-[0.1em]"><a href={link.url} target="_blank" rel="noopener" class="arrow-after">{link.name}<span class="sr-only"> {t.newTab}</span></a></li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Page>
+
+<ReleaseRefresh />

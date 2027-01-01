@@ -1,0 +1,10 @@
+---
+title: Cadangan Keccak ECIP-1049 Ditarik Balik
+summary: Pada 2022-05-20, Bob Summerwill menarik balik ECIP-1049, cadangan untuk mengalihkan Proof of Work ETC daripada Etchash kepada Keccak-256, kerana ketiadaan kerja aktif dan konsensus yang jelas.
+caption: Peralihan kepada Keccak-256 ditarik balik dan ETC kekal pada Etchash.
+translation: machine
+---
+
+[[bob-summerwill]] membuka pull request pada 2022-05-20 untuk menarik balik [[ecip-1049]], yang akan menggantikan Etchash dengan Keccak-256. Beliau memberikan tiga sebab, iaitu bahawa "tiada sebarang kerja aktif mengenainya selama beberapa bulan", bahawa "tiada konsensus yang jelas tentang pengaktifan ciri tersebut", dan bahawa "kita juga telah terlepas peluang untuk membuat peralihan sebelum peristiwa 'The Merge' Ethereum, dan jangkaan banjir hashrate ke dalam ETC" ([PR 486](https://github.com/ethereumclassic/ECIPs/pull/486)). Editor ECIP [[r0n1n]] menggabungkannya pada 21:35 UTC. Dua minit kemudian r0n1n menutup [pull request 465](https://github.com/ethereumclassic/ECIPs/pull/465), yang dibuka oleh r0n1n pada 2022-02-20 untuk memindahkan ECIP itu ke status Rejected.
+
+[[antsankov]] dan Summerwill ialah pengarangnya, dan ia bertarikh 2019-01-08 ([ECIP-1049](https://ecips.ethereumclassic.org/ECIPs/ecip-1049)). Pada Core Devs Call 22, Tsankov berundur sebagai champion dan Summerwill mengambil alih, dengan masa untuk mengemas kini teks itu mengikut ECIP-1000. Nota panggilan itu menamakan "ketiadaan konsensus yang didokumenkan" sebagai "isu besar yang dielakkan semua orang" ([ethereumclassic.org](https://ethereumclassic.org/blog/2022-02-23-core-devs-call-22-ecip-1049-call-results)). Sebulan kemudian, satu hantaran yang ditujukan kepada pelombong Ethash menyatakan bahawa melalui panggilan itu rangkaian "secara terbuka memberi isyarat sokongan berterusan terhadap algoritma perlombongan ETChash sepanjang masa hadapan yang dapat dijangka" ([ethereumclassic.org](https://ethereumclassic.org/blog/2022-03-18-etc-welcomes-ethash-miners)).

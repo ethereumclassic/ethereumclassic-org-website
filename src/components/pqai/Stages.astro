@@ -1,0 +1,289 @@
+---
+
+import { fill, formatCount, formatDay } from "../../i18n/format";
+import type { PqaiUi } from "../../i18n/pqai";
+import type { ClientNodes } from "../../live/types";
+import {
+  grey,
+  headHeight,
+  percent,
+  rise,
+  type StageClient,
+  type StageLayoutName,
+  type StagePath,
+  sharesOf,
+  stageCounts,
+  stageLayouts,
+  stagePaths,
+  stageRows,
+  totalOf,
+} from "../../pqai/stages";
+import { cx, focusRing, type IconImage } from "../ui/primitives";
+import ClientMark from "./ClientMark.astro";
+
+interface Props {
+  t: PqaiUi["figure"];
+  locale: string;
+  clients: readonly {
+    id: string;
+    name: string;
+    node: StageClient;
+    icon?: IconImage;
+  }[];
+  start: ClientNodes & { day: string };
+  today: ClientNodes;
+  open: string;
+}
+
+const { t, locale, clients, start, today, open } = Astro.props;
+const [before, now] = [stageCounts(start.counts), stageCounts(today.counts)];
+const isDash = (p: StagePath) => p.key.startsWith("line-");
+const [headEnd, footTop] = [stageRows[2][1], stageRows[3][0]];
+const partsOf = (paths: StagePath[]) => [
+  {
+    top: 0,
+    end: headEnd,
+    style: `top:0;height:${headHeight}rem`,
+    paths: paths.filter((p) => p.end <= headEnd || p.key === "1-grey-end"),
+  },
+  {
+    top: headEnd,
+    end: footTop,
+    style: `top:${headHeight}rem;height:calc(100% - ${headHeight}rem - var(--foot))`,
+    paths: paths.filter((p) => p.top >= headEnd && p.top < footTop),
+  },
+  {
+    top: footTop,
+    end: 1000,
+    style: "bottom:0;height:var(--foot)",
+    paths: paths.filter((p) => p.top >= footTop),
+  },
+];
+const drawings = (Object.keys(stageLayouts) as StageLayoutName[]).map((name) => ({
+  name,
+  fade: stageLayouts[name].fade,
+  parts: partsOf(stagePaths(before, now, name)),
+}));
+const main = clients[0]!;
+const shares = Object.fromEntries(clients.map((c) => [c.node, sharesOf(c.node, before, now)]));
+const nodes = (counts: typeof now) =>
+  fill(t.nodes, { count: formatCount(totalOf(counts), locale) });
+const stages = [
+  { title: formatDay(start.day, locale), note: nodes(before) },
+  { title: t.today, note: nodes(now) },
+  { title: t.acceptable, note: t.acceptableWhy },
+  { title: t.ideal, note: t.idealWhy },
+];
+const left = "start-0 w-[41%] pt-v-2 lg:start-auto lg:end-[35.5%] lg:text-end";
+const places = [
+  cx(left, "lg:w-44"),
+  cx(left, "lg:w-44"),
+  cx(left, "lg:w-68"),
+  "inset-x-0 mx-auto max-sm:w-full sm:max-lg:w-fit max-lg:-mt-3 max-lg:-translate-y-full max-lg:rounded-md max-lg:border max-lg:border-line max-lg:bg-[color-mix(in_oklch,var(--ink)_86%,transparent)] max-lg:px-6 max-lg:py-v-3 max-lg:text-center max-lg:backdrop-blur-lg lg:end-auto lg:mx-0 lg:w-[15%] lg:pt-v-2 lg:text-end",
+];
+const tops = stageRows.map(([top], i) =>
+  i === 3 ? "top:calc(100% - var(--foot))" : `top:${(top / headEnd) * headHeight}rem`,
+);
+const colour = (band: string) => `var(--client-${band})`;
+const paintOf = (name: string, p: StagePath, fade: boolean) =>
+  p.key === "1-grey-end"
+    ? `url(#${name}-end)`
+    : p.from !== p.to
+      ? `url(#${name}-${p.key})`
+      : fade && p.key === `0-${p.from}`
+        ? `url(#${name}-start-${p.from})`
+        : colour(p.from);
+---
+
+<div
+  data-stages
+  data-start={JSON.stringify(start.counts)}
+  data-today={JSON.stringify(today.counts)}
+  data-checked={today.checkedAt}
+  data-nodes={t.nodes}
+  data-locale={locale}
+  class="[--foot:6rem] lg:[--foot:4.375rem]"
+  style="--frost:color-mix(in oklch, var(--ink) 74%, transparent)"
+>
+  <div class="lg:relative">
+    <div class="lg:relative lg:z-1 lg:max-w-[45%] lg:pb-v-12"><slot /></div>
+    <div class="mt-28 max-lg:relative lg:mt-0">
+    {
+      drawings.map(({ name, fade, parts }) => parts.map((part) => (
+        <svg data-drawing={name} aria-hidden="true" viewBox={`0 ${part.top} 1000 ${part.end - part.top}`} preserveAspectRatio="none" class={cx("absolute inset-x-0 w-full overflow-visible [&:dir(rtl)]:-scale-x-100", name === "wide" ? "max-lg:hidden" : "lg:hidden")} style={part.style}>
+          <defs>
+            {
+              part.paths.filter((p) => p.from !== p.to).map((p) => (
+                <linearGradient id={`${name}-${p.key}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={p.top} y2={p.end}>
+                  <stop offset="0.25" stop-color={colour(p.from)} />
+                  <stop offset="0.75" stop-color={colour(p.to)} />
+                </linearGradient>
+              ))
+            }
+            {
+              part.top === 0 && fade && part.paths.filter((p) => p.key === `0-${p.from}`).map((p) => (
+                <linearGradient id={`${name}-start-${p.from}`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={-rise} y2="0">
+                  <stop offset="0" stop-color={colour(p.from)} stop-opacity="0" />
+                  <stop offset="1" stop-color={colour(p.from)} />
+                </linearGradient>
+              ))
+            }
+            {
+              part.top === 0 && (
+                <linearGradient id={`${name}-end`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={stageRows[1][1]} y2={stageRows[1][1] + (stageRows[2][0] - stageRows[1][1]) * 0.55}>
+                  <stop offset="0" stop-color={colour(grey)} />
+                  <stop offset="1" stop-color={colour(grey)} stop-opacity="0" />
+                </linearGradient>
+              )
+            }
+          </defs>
+          {
+            part.paths.filter((p) => !isDash(p)).map((p) => (
+              <path
+                d={p.d}
+                data-path={p.key}
+                data-from={p.from}
+                data-to={p.to}
+                stroke={paintOf(name, p, fade)}
+                class="transition-opacity data-off:opacity-10"
+                fill={paintOf(name, p, fade)}
+                stroke-width="0.75"
+                vector-effect="non-scaling-stroke"
+              />
+            ))
+          }
+          {
+            part.paths.filter(isDash).map((p) => (
+              <path
+                d={p.d}
+                data-path={p.key}
+                data-from={p.from}
+                data-to={p.to}
+                stroke={p.key.endsWith("lead") ? "var(--dim)" : `color-mix(in oklab, ${colour(p.from)} 62%, var(--head))`}
+                class="transition-opacity data-off:opacity-10"
+                fill="none"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+                stroke-dasharray="6 5"
+              />
+            ))
+          }
+        </svg>
+      )))
+    }
+    <ol aria-label={t.label} class="m-0 list-none p-0 max-lg:h-160">
+      {
+        stages.map((stage, i) => (
+          <li class={cx("absolute m-0", places[i])} style={tops[i]}>
+            <p class={cx("m-0 text-ui text-head lg:absolute lg:inset-x-0 lg:bottom-full lg:pb-v-1.5", i < 3 && "max-lg:absolute max-lg:inset-x-0 max-lg:bottom-full max-lg:pb-v-1.5")}>{stage.title}</p>
+            <p data-share={i === 1 ? t.share : undefined} data-name={main.name} class="m-0 font-serif text-dek/[1.25] text-head max-[24rem]:text-ui/[1.35] max-lg:whitespace-nowrap">{i === 3 ? t.idealShare : fill(t.share, { name: main.name, share: percent(shares[main.node]![i]!) })}</p>
+            <p data-total={i < 2 ? i : undefined} class="m-0 text-small text-balance text-dim">{stage.note}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="relative"><slot name="cards" /></div>
+    <div aria-hidden="true" class="h-[calc(9.5rem+var(--foot))] lg:h-[calc(var(--spacing)*12*var(--theme-air)+1.8125rem+var(--foot))]" />
+    </div>
+  </div>
+  <nav id="clients" aria-label={t.nav} data-pagefind-ignore class="scroll-mt-header lg:ms-[17%]">
+    <ol class="m-0 grid list-none grid-cols-5 p-0">
+      {
+        clients.map((c) => (
+          <li class="m-0 flex min-w-0 justify-center">
+            <a
+              href={`#${c.id}`}
+              data-client-tab={c.id}
+              data-light={c.node}
+              data-name={c.name}
+              aria-current={c.id === open ? "true" : undefined}
+              style={`--client:var(--client-${c.node})`}
+              class={cx(
+                "flex w-[92%] flex-col items-center gap-x-3 gap-y-2 border-t-mark border-(--client) py-v-4 no-underline xl:flex-row xl:px-2 transition-[opacity,background-color] data-off:opacity-35 data-on:bg-[color-mix(in_oklch,var(--client)_30%,transparent)] hover:bg-[color-mix(in_oklch,var(--client)_10%,transparent)] current:bg-[color-mix(in_oklch,var(--client)_18%,transparent)]",
+                focusRing,
+              )}
+            >
+              <ClientMark name={c.name} node={c.node} icon={c.icon} size="md" />
+              <span class="min-w-0 text-center font-serif text-[clamp(0.7rem,3.6vw,0.875rem)]/[1.2] whitespace-nowrap font-medium text-(--client) sm:text-dek/[1.2] xl:flex-1 xl:text-start">{c.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+</div>
+
+<script>
+  import { fill, formatCount } from "../../i18n/format";
+  import { $live } from "../../stores/live";
+  import { type ClientNodes, parseClientNodes } from "../../live/types";
+  import {
+    percent,
+    sharesOf,
+    stageClients,
+    stageCounts,
+    stageLayouts,
+    type StageLayoutName,
+    stagePaths,
+    totalOf,
+  } from "../../pqai/stages";
+
+  const root = document.querySelector<HTMLElement>("[data-stages]");
+  if (root) {
+    const read = (json: string | undefined): ClientNodes["counts"] => JSON.parse(json ?? "{}");
+    const before = stageCounts(read(root.dataset.start));
+    let now = stageCounts(read(root.dataset.today));
+    const links = [...root.querySelectorAll<HTMLElement>("[data-light]")];
+    const lines = [...root.querySelectorAll<SVGPathElement>("[data-path]")];
+
+    let held: readonly string[] = [];
+    const show = (nodes: readonly string[]) => {
+      const lit = (node = "") => nodes.length === 0 || nodes.includes(node);
+      for (const line of lines)
+        line.toggleAttribute("data-off", !lit(line.dataset.to));
+    };
+    for (const link of links) {
+      const own = [link.dataset.light ?? ""];
+      for (const on of ["pointerenter", "focus"]) link.addEventListener(on, () => show(own));
+      for (const off of ["pointerleave", "blur"]) link.addEventListener(off, () => show(held));
+    }
+    // The draw opens a client with a synthetic click. This listener must run after
+    // Draw.astro's listener on the names, which clears the answer and lights every band.
+    root.addEventListener("click", (event) => {
+      const node = (event.target as Element).closest<HTMLElement>("[data-light]")?.dataset.light;
+      if (!node || !event.isTrusted) return;
+      held = [node];
+      show(held);
+    });
+    root.addEventListener("light", (event) => {
+      held = (event as CustomEvent<readonly string[]>).detail;
+      show(held);
+      for (const link of links) {
+        const on = held.includes(link.dataset.light ?? "");
+        link.toggleAttribute("data-on", on);
+        link.toggleAttribute("data-off", held.length > 0 && !on);
+      }
+    });
+
+    $live.subscribe((doc) => {
+      const newer = parseClientNodes(doc?.clientNodes);
+      if (!newer || newer.checkedAt <= (root.dataset.checked ?? "")) return;
+      root.dataset.checked = newer.checkedAt;
+      now = stageCounts(newer.counts);
+      for (const name of Object.keys(stageLayouts) as StageLayoutName[]) {
+        const drawn = new Map(stagePaths(before, now, name).map((p) => [p.key, p.d]));
+        for (const line of root.querySelectorAll<SVGPathElement>(`[data-drawing="${name}"] [data-path]`))
+          line.setAttribute("d", drawn.get(line.dataset.path ?? "") ?? "");
+      }
+      const total = root.querySelector("[data-total='1']");
+      if (total)
+        total.textContent = fill(root.dataset.nodes ?? "", { count: formatCount(totalOf(now), root.dataset.locale ?? "en") });
+      const share = root.querySelector<HTMLElement>("[data-share]");
+      if (share)
+        share.textContent = fill(share.dataset.share ?? "", {
+          name: share.dataset.name ?? "",
+          share: percent(sharesOf(stageClients[0], before, now)[1] ?? 0),
+        });
+    });
+  }
+</script>

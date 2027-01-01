@@ -1,0 +1,12 @@
+---
+title: Nastaje ETCDEV
+summary: Tim dugogodišnjih suradnika na ETC-u koji je predvodio Igor Artamonov organizirao se 2017-02-20 kao ETCDEV, koji je zatim radio na ETC Gethu, novčaniku Emerald, monetarnoj politici ECIP-1017 i SputnikVM-u.
+caption: Dugogodišnji suradnici na ETC-u preimenuju se u ETCDEV Team.
+translation: machine
+---
+
+Vremenska crta na ethereumclassic.org tu promjenu datira na 2017-02-20, kada se „tim dugogodišnjih suradnika i volontera na ETC-u preimenuje u tim ETCDEV” ([vremenska crta](https://github.com/ethereumclassic/ethereumclassic.github.io/blob/master/content/knowledge/history/timeline.yaml)). Mastering Ethereum navodi isti dan i piše da „nastaje ETCDEVTeam, pod vodstvom ranog razvojnog programera ETC-a Igora Artamonova” ([Mastering Ethereum](https://github.com/ethereumbook/ethereumbook/blob/first_edition_first_print/appdx-forks-history.asciidoc)). U prosincu 2016. [[igor-artamonov|Igor Artamonov]] bio je najavljen kao govornik na događaju o monetarnoj politici u Londonu, u svojstvu tehničkog direktora tvrtke Classic Development Labs ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-12-04-monetary-policy-event)).
+
+Web stranica tima na etcdevteam.com bila je aktivna već 2017-02-23. Classic Ether naveo je Artamonova kao tehničkog direktora, Pascala de Kloea kao programera za Go, Dmitrija Ulanova i Stewarta Mackenzieja kao programere za Rust, a [[matthew-mazur|Matthewa Mazura]], autora prijedloga monetarne politike [[ecip-1017|ECIP-1017]], kao strateškog analitičara. Savjetnici su bili Avtar Sehra, Elaine Ou, [[arvicco|Arvicco]] i [[cody-burns|Cody Burns]]. Stranica je opisivala novi Ethereum Virtual Machine napisan u Rustu, desktop novčanik i SDK radnog naziva Emerald koji je postao [[emerald-wallet|novčanik Emerald]], testiranje ECIP-a 1017 i ETC Geth ([Classic Ether](https://medium.com/@classicether/etcdev-team-launches-homepage-at-etcdevteam-com-c6d4ef80469a), [bilten](https://ethereumclassic.org/blog/2017-03-02-newsletter)). [[wei-tang|Wei Tang]] i [[meowsbits|meowsbits]] pridružili su se u travnju 2017., što bilježi tjedni izvještaj koji se bavio i SputnikVM-om ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-04-19-newsletter)).
+
+ETCDEV je devet dana nakon datuma iz vremenske crte objavio [[monetary-policy-statement|izjavu o monetarnoj politici]]. Ugašen je 2018-12-03, kada je Artamonov napisao da „ETCDEV ne može nastaviti raditi u trenutačnoj situaciji” ([Crypto Briefing](https://cryptobriefing.com/etcdev-ethereum-classic/), [[etcdev-shutdown|gašenje ETCDEV-a]]).

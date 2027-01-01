@@ -1,0 +1,144 @@
+---
+
+import { Atlas } from "../../../components/graph/Atlas";
+import { kindLabels } from "../../../components/graph/strings";
+import { exploreDoors } from "../../../components/landing/landing.config";
+import { doorsData } from "../../../components/landing/landing-data";
+import { Doors } from "../../../components/landing/Sections";
+import { ExploreSearch, exploreStrings } from "../../../components/search/ExploreSearch";
+import { searchStrings } from "../../../components/search/strings";
+import DataTable from "../../../components/ui/DataTable.astro";
+import { PulseIcon } from "../../../components/ui/Icons";
+import { MoreLink } from "../../../components/ui/MoreLink";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import {
+  blackGround,
+  cx,
+  focusRing,
+  linkQuiet,
+  ultraBreakout,
+} from "../../../components/ui/primitives";
+import Categories from "../../../components/wiki/Categories.astro";
+import { PortalHead, PortalRows } from "../../../components/wiki/Portal";
+import { portalData } from "../../../components/wiki/portal-data";
+import { fill, formatCount } from "../../../i18n/format";
+import { landingUi } from "../../../i18n/landing";
+import { localizePath } from "../../../i18n/paths";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiNews } from "../../../i18n/ui-news";
+import { uiPages } from "../../../i18n/ui-pages";
+import { uiWiki } from "../../../i18n/ui-wiki";
+import { categoryBlocks } from "../../../layouts/categories";
+import Page from "../../../layouts/Page.astro";
+import { commitHistoryUrl, recentChanges } from "../../../layouts/recent-changes";
+import { listedTree, siteTree } from "../../../layouts/site-tree";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+const p = w.portal;
+const landing = landingUi(locale);
+const doors = await doorsData(locale, landing, exploreDoors);
+const data = await portalData(locale);
+const recent = await recentChanges(locale, 10);
+const n = (count: number) => formatCount(count, locale);
+const types = t.types as Record<string, [string, string]>;
+const tree = listedTree(await siteTree(locale));
+const categories = tree ? categoryBlocks(tree) : [];
+const section = "mt-section";
+const faqIcons = new Map(
+  categories
+    .flatMap((block) => [block, ...block.children])
+    .flatMap((c) => (c.href ? [[c.href, c.icon] as const] : [])),
+);
+const {
+  title: _title,
+  description: _description,
+  intro: _intro,
+  count: _count,
+  ...atlasStrings
+} = t.atlas;
+---
+
+<Page shape="wide" title={pageTitle(t.nav.explore, t)} description={p.description} locale={locale} hooks={{ "data-portal": "" }} trail={false}>
+  <div slot="header" class="pt-v-8 pb-section">
+    <div class="text-center [&_p]:mx-auto">
+      <PageHeader title={p.title} dek={fill(p.dek, { n: n(data.total) })} locale={locale} />
+    </div>
+    <ExploreSearch
+      client:load
+      headingLevel={false}
+      action={localizePath("/search/", locale)}
+      explorers={localizePath("/explorers/", locale)}
+      strings={searchStrings(t)}
+      explore={exploreStrings(landing)}
+      className="mb-section"
+    />
+    <div class={blackGround}>
+      <Doors heading={landing.doors.heading} doors={doors} />
+    </div>
+  </div>
+
+  <section data-section="portal" data-portal-group="questions" aria-labelledby="questions" >
+    <PortalHead id="questions" title={p.questions} kind="faq" href={data.faqs.href} count={data.faqs.total} shown={n(data.faqs.total)} />
+    <p class="-mt-v-1 mb-v-4 text-copy" data-questions-lead>{p.questionsLead}</p>
+    <PortalRows
+      grid
+      rows={data.faqs.hubs.map((f) => ({
+        href: f.href,
+        name: f.title,
+        count: f.count,
+        shown: n(f.count),
+        line: p.faqs[f.id],
+        icon: faqIcons.get(f.href),
+        hooks: { "data-faq": f.id },
+      }))}
+    />
+  </section>
+  <nav data-section="portal" data-portal-group="categories" aria-label={p.topics} class={section}>
+    <Categories items={categories} locale={locale} top />
+  </nav>
+
+  {
+    recent.length > 0 && (
+      <section data-section="recent" id="recent-changes" aria-labelledby="recent" class={section}>
+        <PortalHead id="recent" title={p.recent} icon={PulseIcon} className="flex-wrap gap-y-1">
+          <a data-commit-history href={commitHistoryUrl()} rel="noopener" class={cx("arrow-after flex-none text-meta", linkQuiet, focusRing)}>{p.commitHistory}</a>
+        </PortalHead>
+        <DataTable
+          columns={[
+            { key: "type", label: uiPages(locale).stats.type, nowrap: true },
+            { key: "entity", label: p.entity },
+            { key: "commit", label: p.commit },
+            { key: "created", label: t.infobox.created, nowrap: true },
+            { key: "updated", label: `${uiNews(locale).post.updated} (UTC)`, nowrap: true },
+          ]}
+          rows={recent.map((r) => ({
+            type: types[r.item.kind]?.[0],
+            entity: { text: r.item.title, href: r.item.url, hooks: { "data-kind": r.item.kind } },
+            commit: { text: r.commit.subject, href: r.commit.url, external: true },
+            created: { text: r.created, mono: true },
+            updated: { text: r.updated, mono: true },
+          }))}
+          locale={locale}
+          class="mb-0 max-sm:[&_:is(th,td:nth-child(5),td:nth-child(5)_*)]:whitespace-normal max-sm:[&_td:nth-child(5)]:min-w-27 max-sm:[&_td_a]:line-clamp-3 max-sm:[&_:is(th,td):is(:nth-child(1),:nth-child(4))]:hidden"
+        />
+      </section>
+    )
+  }
+
+  <section data-section="atlas" aria-labelledby="atlas" class={section}>
+    <PortalHead id="atlas" title={t.atlas.title} kind="network" href={localizePath("/atlas/", locale)} />
+    <p class="mt-0 mb-v-4 max-w-measure text-copy">{uiPages(locale).atlas.dek}</p>
+    <div data-width="ultra" class={ultraBreakout}>
+      <Atlas client:visible={{ rootMargin: "800px 0px" }} src="/atlas.json" exploreIndex={localizePath("/explore/", locale)} strings={{ ...atlasStrings, stubs: w.stubs.title, all: t.search.tabAll, kinds: kindLabels(t) }} />
+    </div>
+  </section>
+
+  <p data-portal-all class="mt-v-8 mb-0"><MoreLink href={localizePath("/sitemap/a-z/", locale)}>{p.everyPage}</MoreLink></p>
+</Page>

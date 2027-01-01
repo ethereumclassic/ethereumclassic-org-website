@@ -1,0 +1,12 @@
+{
+  "series": "nodeVersions",
+  "sources": [{"name":"etcnodes.org peer list, Wayback Machine copies","url":"https://web.archive.org/web/*/https://api.etcnodes.org/peers"}],
+  "note": "The releases of the known ETC clients running on the nodes the present etcnodes.org crawler had seen, builds that report no release left out, read from copies of its public peer list the Wayback Machine saved. A day has a value only when a copy was saved that day, so the days are far apart.",
+  "updated": "2026-11-28T09:25:06.905Z",
+  "days": [
+    ["2024-07-15",5],
+    ["2024-08-15",6],
+    ["2025-01-28",8],
+    ["2026-11-06",19]
+  ]
+}

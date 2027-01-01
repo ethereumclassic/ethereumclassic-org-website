@@ -1,0 +1,28 @@
+---
+import type { IconImage } from "../ui/primitives";
+import { cx, IconTile, Square } from "../ui/primitives";
+
+interface Props {
+  name: string;
+  node: string;
+  icon?: IconImage;
+  size?: "md" | "xl" | "2xl";
+}
+
+const { name, node, icon, size = "xl" } = Astro.props;
+---
+
+{
+  icon ? (
+    <IconTile image={icon} size={size} />
+  ) : (
+    <Square
+      size={size}
+      aria-hidden="true"
+      className={cx("border border-(--client) font-serif text-(--client)", size === "md" ? "text-dek" : "text-h4")}
+      style={{ "--client": `var(--client-${node})` }}
+    >
+      {name.slice(0, 1)}
+    </Square>
+  )
+}

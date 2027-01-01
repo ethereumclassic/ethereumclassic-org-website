@@ -1,0 +1,89 @@
+---
+
+import type { PqaiUi } from "../../i18n/pqai";
+import { HomeIcon, PickaxeIcon } from "../ui/Icons";
+import { Button, Heading } from "../ui/primitives";
+
+interface Props {
+  t: PqaiUi["draw"];
+}
+
+const { t } = Astro.props;
+const roles = [
+  { ...t.roles.solo, run: 1, Icon: HomeIcon },
+  { ...t.roles.pool, run: 3, Icon: PickaxeIcon },
+];
+---
+
+<div data-draw>
+  <Heading level={2} look="h3" className="m-0 text-center">{t.heading}</Heading>
+  <noscript><p class="mt-v-3 mb-0 text-center text-ui text-copy">{t.plain}</p></noscript>
+  <div data-roles class="mt-v-8 grid grid-cols-1 gap-6 md:grid-cols-2 noscript:hidden">
+    {roles.map(({ Icon, ...role }) => (
+        <Button data-run={String(role.run)} aria-pressed="false" className="group h-auto! items-start! justify-start! gap-x-5! border-transparent! bg-[color-mix(in_oklab,var(--head)_7%,transparent)] px-6! py-v-6 text-start whitespace-normal! hover:bg-[color-mix(in_oklab,var(--head)_12%,transparent)] aria-pressed:bg-head aria-pressed:text-ink">
+          <Icon className="mt-[0.1em] self-start! text-h4" />
+          <span class="min-w-0">
+            <span class="block font-serif text-dek/[1.25] font-medium">{role.name}</span>
+            <span class="mt-v-1 block text-small/[1.5] font-normal text-pretty text-copy group-aria-pressed:text-ink">{role.about}</span>
+            <span class="block text-small/[1.5] font-normal text-pretty text-dim group-aria-pressed:text-ink">{role.why}</span>
+          </span>
+        </Button>
+    ))}
+  </div>
+  <p data-answer aria-live="polite" class="sr-only"></p>
+</div>
+
+<script>
+  import { draw } from "../../pqai/draw";
+
+  const root = document.querySelector<HTMLElement>("[data-draw]");
+  if (root) {
+    const list = new Intl.ListFormat(document.documentElement.lang);
+    const answer = root.querySelector<HTMLElement>("[data-answer]") as HTMLElement;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-run]")];
+    const names = document.querySelector<HTMLElement>("#clients");
+    const tab = (node: string) => names?.querySelector<HTMLElement>(`[data-light="${node}"]`);
+    const light = (nodes: readonly string[]) =>
+      document
+        .querySelector("[data-stages]")
+        ?.dispatchEvent(new CustomEvent("light", { detail: nodes }));
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let turn = 0;
+    let picks: string[] = [];
+
+    const clear = () => {
+      turn++;
+      picks = [];
+      for (const b of buttons) b.setAttribute("aria-pressed", "false");
+      answer.textContent = "";
+      light([]);
+    };
+    names?.addEventListener("click", (event) => {
+      const chosen = (event.target as Element).closest<HTMLElement>("[data-light]")?.dataset.light;
+      if (turn > 0 && chosen && !picks.includes(chosen)) clear();
+    });
+
+    const start = async (run: number) => {
+      const mine = ++turn;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(Number(b.dataset.run) === run));
+      picks = [];
+      answer.textContent = "";
+      names?.scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" });
+      let last = "";
+      for (let step = 0; step < (still.matches ? 0 : 14); step++) {
+        let next = draw(run);
+        while ([...next].sort().join() === last) next = draw(run);
+        last = [...next].sort().join();
+        light(next);
+        await new Promise((done) => setTimeout(done, 60 + step * step * 1.6));
+        if (mine !== turn) return;
+      }
+      picks = draw(run);
+      light(picks);
+      tab(picks[0] ?? "")?.click();
+      answer.textContent = list.format(picks.map((p) => tab(p)?.dataset.name ?? ""));
+    };
+    for (const button of buttons)
+      button.addEventListener("click", () => void start(Number(button.dataset.run)));
+  }
+</script>

@@ -1,0 +1,287 @@
+/* Canvas code and build scripts read these raw token names, so keep them stable. */
+
+:root {
+  --dark-ink: oklch(17.6% 0.009 169);
+  --dark-deep: oklch(22.3% 0.012 167);
+  --dark-alt: oklch(14.1% 0.006 175);
+  --dark-green: oklch(85.8% 0.092 165);
+  --dark-head: oklch(100% 0 0);
+  --dark-body: oklch(100% 0 0 / 0.76);
+  --dark-dim: oklch(100% 0 0 / 0.5);
+  --dark-line: oklch(100% 0 0 / 0.14);
+  --dark-line-strong: oklch(100% 0 0 / 0.42);
+  --dark-on-green: oklch(0% 0 0);
+  --dark-amber: oklch(83% 0.11 78);
+  --dark-eth: #a48af0;
+  --dark-info: oklch(76% 0.11 240);
+  --dark-fault: #ff6b4a;
+  --dark-graph-node: oklch(62% 0.006 169);
+  /* Any two of the five client colours must stay apart for a colour-blind reader. */
+  --dark-client-core-geth: #2b8fbd;
+  --dark-client-fukuii: #d29bfa;
+  --dark-client-getc: #5fdcab;
+  --dark-client-nethermind: #e8b04a;
+  --dark-client-retc: #e0605a;
+  --dark-statue-ink: #c9f3e2;
+  --dark-statue-dot: #95e5c2;
+  --dark-statue-bg: #0d1210;
+  --dark-statue-lit: #ffffff;
+
+  --light-ink: oklch(98% 0.003 160);
+  --light-deep: oklch(93% 0.008 160);
+  --light-alt: oklch(99% 0.002 160);
+  --light-green: oklch(50% 0.115 157.6);
+  --light-head: oklch(8% 0.012 160);
+  --light-body: oklch(15% 0.01 160 / 0.86);
+  --light-dim: oklch(24% 0.008 160 / 0.7);
+  --light-line: oklch(14% 0.02 160 / 0.22);
+  --light-line-strong: oklch(14% 0.02 160 / 0.55);
+  --light-on-green: oklch(100% 0 0);
+  --light-amber: oklch(50% 0.11 62);
+  --light-eth: #5b3fc4;
+  --light-info: oklch(48% 0.14 250);
+  --light-fault: #8c3b29;
+  --light-graph-node: oklch(52% 0.02 125);
+  --light-client-core-geth: #1f6c9e;
+  --light-client-fukuii: #a35fd3;
+  --light-client-getc: #0f9f74;
+  --light-client-nethermind: #b57b00;
+  --light-client-retc: #b62c3f;
+  --light-statue-ink: #063c28;
+  --light-statue-dot: #168453;
+  --light-statue-bg: #f7f9f8;
+  --light-statue-lit: #000000;
+
+  --white: #fff;
+  --black: #000;
+  color-scheme: dark;
+  --ink: var(--dark-ink);
+  --deep: var(--dark-deep);
+  --alt: var(--dark-alt);
+  --field: var(--dark-alt);
+  --green: var(--dark-green);
+  --head: var(--dark-head);
+  --body: var(--dark-body);
+  --dim: var(--dark-dim);
+  --line: var(--dark-line);
+  --inset: var(--black);
+  --inset-line: var(--line);
+  --line-strong: var(--dark-line-strong);
+  --on-green: var(--dark-on-green);
+  --amber: var(--dark-amber);
+  --code-ground: var(--inset);
+  --code-text: var(--head);
+  --code-comment: var(--dim);
+  --code-name: var(--green);
+  --code-value: var(--info);
+  --code-string: var(--amber);
+  --code-keyword: var(--eth);
+  --eth: var(--dark-eth);
+  --info: var(--dark-info);
+  --fault: var(--dark-fault);
+  --h1: var(--statue-dot);
+  --hero-title: var(--head);
+  --logo: var(--green);
+  /* Opaque stand-ins for canvas drawing, which cannot mix colours itself. */
+  --graph-node: var(--dark-graph-node);
+  --client-core-geth: var(--dark-client-core-geth);
+  --client-fukuii: var(--dark-client-fukuii);
+  --client-getc: var(--dark-client-getc);
+  --client-nethermind: var(--dark-client-nethermind);
+  --client-retc: var(--dark-client-retc);
+  --client-grey: var(--graph-node);
+  /* Read by three.js and filled into the placeholder SVG, so these must be hex. */
+  --statue-ink: var(--dark-statue-ink);
+  --statue-dot: var(--dark-statue-dot);
+  --statue-bg: var(--dark-statue-bg);
+  --statue-lit: var(--dark-statue-lit);
+  --icon-plate-light: #f4f6f5;
+  --icon-plate-dark: #1b1f1d;
+  --shadow: 0 12px 32px oklch(0% 0 0 / 0.25);
+
+  --serif: var(--font-newsreader), Georgia, var(--script-serif, serif);
+  --sans: var(--font-red-hat-text), var(--script-sans, system-ui), sans-serif;
+  --mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --wordmark: var(--font-poppins), var(--sans);
+  --leading-body: 1.7;
+
+  --gutter: 16px;
+  --band: 4.5rem;
+  --edge: max(var(--gutter), calc((100% - var(--container-page)) / 2 + var(--gutter)));
+}
+
+@media (min-width: 760px) {
+  :root {
+    --gutter: 32px;
+    --band: 7rem;
+    --text-dek: 1.25rem;
+    --text-body: 1.0625rem;
+    --text-essay: 1.1875rem;
+    --text-door: min(2.125rem, 2.6vw);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: var(--light-ink);
+  --deep: var(--light-deep);
+  --alt: var(--light-alt);
+  --field: var(--light-deep);
+  --green: var(--light-green);
+  --head: var(--light-head);
+  --body: var(--light-body);
+  --dim: var(--light-dim);
+  --line: var(--light-line);
+  --inset: var(--white);
+  --line-strong: var(--light-line-strong);
+  --on-green: var(--light-on-green);
+  --amber: var(--light-amber);
+  --eth: var(--light-eth);
+  --info: var(--light-info);
+  --fault: var(--light-fault);
+  --hero-title: var(--h1);
+  --logo: var(--light-statue-dot);
+  --graph-node: var(--light-graph-node);
+  --client-core-geth: var(--light-client-core-geth);
+  --client-fukuii: var(--light-client-fukuii);
+  --client-getc: var(--light-client-getc);
+  --client-nethermind: var(--light-client-nethermind);
+  --client-retc: var(--light-client-retc);
+  --statue-ink: var(--light-statue-ink);
+  --statue-dot: var(--light-statue-dot);
+  --statue-bg: var(--light-statue-bg);
+  --statue-lit: var(--light-statue-lit);
+  --shadow: 0 12px 32px oklch(0% 0 0 / 0.12);
+}
+
+:root:lang(ar) {
+  --script-sans: "Noto Sans Arabic", "Segoe UI", Tahoma;
+  --script-serif: "Noto Naskh Arabic", "Times New Roman";
+  --serif:
+    var(--font-noto-naskh-arabic), var(--font-newsreader), Georgia, var(--script-serif), serif;
+  --sans: var(--font-noto-sans-arabic), var(--font-red-hat-text), var(--script-sans), sans-serif;
+  --mono: var(--font-noto-sans-arabic), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root:lang(he) {
+  --script-sans: "Noto Sans Hebrew", "Segoe UI", Arial;
+  --script-serif: "Noto Serif Hebrew", "Times New Roman";
+  --serif:
+    var(--font-frank-ruhl-libre), var(--font-newsreader), Georgia, var(--script-serif), serif;
+  --sans: var(--font-heebo), var(--font-red-hat-text), var(--script-sans), sans-serif;
+  --mono: var(--font-heebo), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root:lang(hi) {
+  --script-sans: "Noto Sans Devanagari", "Nirmala UI", Mangal;
+  --script-serif: "Noto Serif Devanagari", "Nirmala UI";
+  --serif:
+    var(--font-noto-serif-devanagari), var(--font-newsreader), Georgia, var(--script-serif), serif;
+  --sans:
+    var(--font-noto-sans-devanagari), var(--font-red-hat-text), var(--script-sans), sans-serif;
+  --mono: var(--font-noto-sans-devanagari), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root:lang(th) {
+  --script-sans: "Noto Sans Thai", Leelawadee, Tahoma;
+  --script-serif: "Noto Serif Thai", Tahoma;
+  --serif: var(--font-noto-serif-thai), var(--font-newsreader), Georgia, var(--script-serif), serif;
+  --sans: var(--font-noto-sans-thai), var(--font-red-hat-text), var(--script-sans), sans-serif;
+  --mono: var(--font-noto-sans-thai), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root:lang(ru),
+:root:lang(el) {
+  --script-sans: "Noto Sans", "Segoe UI", Arial;
+  --script-serif: "Noto Serif", Georgia;
+  --serif: var(--font-newsreader), var(--font-noto-serif), Georgia, serif;
+  --sans: var(--font-red-hat-text), var(--font-noto-sans), var(--script-sans), sans-serif;
+}
+:root:lang(ru) {
+  --serif: var(--font-newsreader), var(--font-lora), var(--font-noto-serif), Georgia, serif;
+}
+:root:lang(vi) {
+  --sans: var(--font-noto-sans), system-ui, sans-serif;
+}
+
+:root[data-page="landing"]:lang(ja) {
+  --script-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo;
+  --script-serif: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho";
+  --serif: var(--font-shippori-mincho), var(--font-newsreader), Georgia, var(--script-serif, serif);
+  --sans:
+    var(--font-zen-kaku-gothic-new), var(--font-red-hat-text), var(--script-sans, system-ui),
+    sans-serif;
+  --mono: var(--font-zen-kaku-gothic-new), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root[data-page="landing"]:lang(zh-Hans) {
+  --script-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei";
+  --script-serif: "Songti SC", "Noto Serif SC", SimSun;
+  --serif: var(--font-noto-serif-sc), var(--font-newsreader), Georgia, var(--script-serif, serif);
+  --sans:
+    var(--font-noto-sans-sc), var(--font-red-hat-text), var(--script-sans, system-ui), sans-serif;
+  --mono: var(--font-noto-sans-sc), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root[data-page="landing"]:lang(zh-HK) {
+  --script-sans: "PingFang HK", "Noto Sans HK", "Microsoft JhengHei";
+  --script-serif: "Songti TC", "Noto Serif HK", PMingLiU;
+  --serif: var(--font-noto-serif-hk), var(--font-newsreader), Georgia, var(--script-serif, serif);
+  --sans:
+    var(--font-noto-sans-hk), var(--font-red-hat-text), var(--script-sans, system-ui), sans-serif;
+  --mono: var(--font-noto-sans-hk), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root[data-page="landing"]:lang(ko) {
+  --script-sans: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic";
+  --script-serif: "AppleMyungjo", "Noto Serif KR", Batang;
+  --serif: var(--font-noto-serif-kr), var(--font-newsreader), Georgia, var(--script-serif, serif);
+  --sans:
+    var(--font-noto-sans-kr), var(--font-red-hat-text), var(--script-sans, system-ui), sans-serif;
+  --mono: var(--font-noto-sans-kr), var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+:root:not([data-page="landing"]):lang(ja),
+:root:not([data-page="landing"]) [lang]:lang(ja) {
+  --script-sans:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP",
+    Meiryo;
+  --script-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP";
+}
+:root:not([data-page="landing"]):lang(zh-Hans),
+:root:not([data-page="landing"]) [lang]:lang(zh-Hans) {
+  --script-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC";
+  --script-serif: "Songti SC", SimSun, "Noto Serif CJK SC", "Noto Serif SC";
+}
+:root:not([data-page="landing"]):lang(zh-HK),
+:root:not([data-page="landing"]) [lang]:lang(zh-HK) {
+  --script-sans: "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans HK";
+  --script-serif: "Songti TC", PMingLiU, "Noto Serif CJK HK", "Noto Serif HK";
+}
+:root:not([data-page="landing"]):lang(ko),
+:root:not([data-page="landing"]) [lang]:lang(ko) {
+  --script-sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR";
+  --script-serif: "AppleMyungjo", Batang, "Noto Serif CJK KR", "Noto Serif KR";
+}
+:root:not([data-page="landing"]):is(:lang(ja), :lang(zh-Hans), :lang(zh-HK), :lang(ko)),
+:root:not([data-page="landing"]) [lang]:is(:lang(ja), :lang(zh-Hans), :lang(zh-HK), :lang(ko)) {
+  --sans: var(--font-red-hat-text), var(--script-sans), sans-serif;
+  --serif: var(--script-serif), serif;
+  --leading-body: 1.85;
+}
+/* Face and leading sit in the base layer so a heading's own font and size utilities still win. */
+:root:not([data-page="landing"]) [lang]:lang(en) {
+  --sans: var(--font-red-hat-text), system-ui, sans-serif;
+  --serif: var(--font-newsreader), Georgia, serif;
+  --leading-body: 1.7;
+}
+@layer base {
+  :root:not([data-page="landing"]) [lang]:lang(en) {
+    font-family: var(--sans);
+    line-height: var(--leading-body);
+  }
+}
+
+@layer utilities {
+  :root:lang(ar) :not([lang="en"], [lang="en"] *) {
+    letter-spacing: 0;
+  }
+}

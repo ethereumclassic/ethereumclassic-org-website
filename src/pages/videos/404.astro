@@ -1,0 +1,45 @@
+---
+
+import { ForkMark } from "../../components/brand/ForkMark";
+import { videoCardProps } from "../../components/news/video-cards";
+import { Card } from "../../components/ui/Card";
+import NotFound from "../../components/ui/NotFound.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import { buttonClass, Collection, Kicker } from "../../components/ui/primitives";
+import { defaultLocale, enabledLocales } from "../../i18n/locales";
+import { pageTitle, ui } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import { newsHref, videoRecords } from "../../layouts/news-data";
+import Page from "../../layouts/Page.astro";
+
+const t = ui("en");
+const n = uiPages("en").notFound;
+const p = n.videos;
+const latest = (await videoRecords("en")).filter((e) => e.item.url).slice(0, 4);
+const codes = enabledLocales.map((l) => l.code).filter((code) => code !== defaultLocale);
+const localize = `try{var c=location.pathname.split("/")[1],a=document.querySelector("[data-videos-index]");if(a&&${JSON.stringify(codes)}.indexOf(c)>=0)a.setAttribute("href","/"+c+a.getAttribute("href"))}catch(x){}`;
+---
+
+<Page shape="narrow" title={pageTitle(p.title, t)} description={p.description} noindex>
+  <Fragment slot="header">
+    <ForkMark label={n.logo} text={n.split} />
+    <PageHeader title={p.title} locale="en" />
+  </Fragment>
+  <NotFound>
+    {p.text}
+    <p slot="lead" class="mt-0 mb-v-6">
+      <a data-videos-index href={newsHref("videos", "en")} class={buttonClass("primary", "md")}>{p.all}</a>
+      <script is:inline set:html={localize} />
+    </p>
+    {
+      latest.length > 0 && (
+        <section slot="more" data-not-found-videos aria-labelledby="latest-videos" class="mt-section-sm">
+          <Kicker as="h2" id="latest-videos" tone="dim" className="mt-0 mb-v-3">{p.latest}</Kicker>
+          <Collection count={latest.length} layout="grid" breakout={false} maxCols={2}>
+            {latest.map((e) => <Card {...videoCardProps(e)} />)}
+          </Collection>
+        </section>
+      )
+    }
+  </NotFound>
+</Page>

@@ -1,0 +1,7 @@
+/* The build links this sheet ahead of global.css, so Tailwind's layer order (properties
+   included) is restated first or utilities could lose to the components layer. */
+@layer properties, theme, base, components, utilities;
+
+@import "../landing.css";
+@import "./story.css";
+@import "./circuit.css";

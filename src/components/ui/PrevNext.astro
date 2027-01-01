@@ -1,0 +1,102 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { ChevronRightIcon } from "./Icons";
+import { cx, groupMark, groupTitle, Kicker, tileClass, tileTitle } from "./primitives";
+
+interface Item {
+  title: string;
+  href: string;
+  image?: { src: string; srcset?: string; width: number; height: number };
+  date?: string;
+  series?: string;
+}
+
+interface Props {
+  label: string;
+  previous?: Item;
+  next?: Item;
+  previousLabel?: string;
+  nextLabel?: string;
+  locale?: string;
+  class?: string;
+}
+
+const p = Astro.props;
+const t = ui(p.locale ?? Astro.currentLocale ?? "en").chrome;
+const pictures = Boolean(p.previous?.image || p.next?.image);
+const link = cx("group flex items-center gap-4 no-underline", tileClass({ pad: "md" }));
+const chevron = cx("flex-none text-[2.75rem] leading-none", groupMark);
+const title = cx("block", tileTitle, pictures && "line-clamp-2", groupTitle);
+const thumb =
+  "aspect-video w-28 flex-none overflow-hidden rounded-sm bg-accent-wash sm:w-36 *:size-full *:rounded-none *:object-cover";
+const sides = [
+  { item: p.previous, rel: "prev", label: p.previousLabel ?? t.previous, end: false },
+  { item: p.next, rel: "next", label: p.nextLabel ?? t.next, end: true },
+] as const;
+---
+
+{
+  (p.previous || p.next) && (
+    <nav
+      aria-label={p.label}
+      data-prev-next
+      data-pagefind-ignore
+      class={cx(
+        "mt-section grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-x-4 gap-v-4 [[data-relations]+&]:mt-v-8",
+        p.class,
+      )}
+    >
+      {sides.map(
+        ({ item, rel, label, end }) =>
+          item && (
+            <a
+              href={item.href}
+              rel={rel}
+              data-prev={end ? undefined : ""}
+              data-next={end ? "" : undefined}
+              class={cx(link, end && "flex-row-reverse sm:text-end")}
+            >
+              <span data-prev-next-chevron aria-hidden="true" class={chevron}>
+                <ChevronRightIcon className={end ? undefined : "-scale-x-100 rtl:scale-x-100"} flip={end} />
+              </span>
+              {pictures && (
+                <span data-prev-next-thumb class={thumb}>
+                  {item.image && (
+                    <img
+                      src={item.image.src}
+                      srcset={item.image.srcset}
+                      sizes={item.image.srcset ? "9rem" : undefined}
+                      alt=""
+                      width={item.image.width}
+                      height={item.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </span>
+              )}
+              <span class="block min-w-0 flex-1">
+                <Kicker as="span" tone="dim" data-kicker="" className="mb-v-1 block">
+                  {label}
+                </Kicker>
+                {item.series && (
+                  <span class="mb-v-1 block text-meta text-head" data-prev-next-series>
+                    {item.series}
+                  </span>
+                )}
+                <span data-prev-next-title class={title}>
+                  {item.title}
+                </span>
+                {item.date && (
+                  <time datetime={item.date} class="mt-stack block font-mono text-meta text-dim">
+                    {item.date}
+                  </time>
+                )}
+              </span>
+            </a>
+          ),
+      )}
+    </nav>
+  )
+}

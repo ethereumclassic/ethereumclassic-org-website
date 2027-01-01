@@ -1,0 +1,33 @@
+---
+
+import { getLocale } from "../../i18n/locales";
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import { type SubmitKind, submitUrl } from "../../links/repo";
+import { cx, linkQuiet, linkTitle, Notice } from "../ui/primitives";
+
+interface Props {
+  kind: SubmitKind;
+  locale: string;
+  class?: string;
+}
+
+const { kind, locale } = Astro.props;
+// The tile is in the page's language even inside an English fallback body, so it carries its
+// own lang and dir.
+const dir = getLocale(locale).dir;
+const s = ui(locale).submit;
+const policy = `${localizePath("/legal/", locale)}#listings`;
+const href = submitUrl({
+  ...s.issue[kind],
+  rules: { label: s.issue.rules, url: new URL(policy, Astro.site ?? Astro.url).href },
+});
+---
+
+<div data-submit-tile={kind} lang={locale} dir={dir} class={Astro.props.class}>
+  <Notice variant="note" spacing="none">
+    <a href={href} rel="noopener" data-submit-link class={cx("font-semibold", linkTitle)}>{s[kind]}</a>{" "}
+    {s.hint}{" "}
+    <a href={policy} data-submit-policy class={linkQuiet}>{s.policy}</a>
+  </Notice>
+</div>

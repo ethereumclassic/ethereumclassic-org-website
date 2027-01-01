@@ -1,0 +1,10 @@
+---
+title: Kraken, Bittrex, Bitfinex, Yunbi και Coincheck καταχωρίζουν το ETC
+summary: Μεταξύ 2016-07-26 και 2016-07-28 τα Kraken, Bittrex, Bitfinex, Yunbi και Coincheck άνοιξαν αγορές ETC, και τα περισσότερα πίστωσαν στους χρήστες ETC για το ETH που κατείχαν κατά το fork.
+caption: Άλλα πέντε ανταλλακτήρια καταχωρίζουν το ETC την εβδομάδα μετά το Poloniex.
+translation: machine
+---
+
+Το [[kraken]] δημοσίευσε στις 18:48 UTC στις 2016-07-26 ότι «οι πελάτες που κατείχαν $ETH κατά το fork θα λάβουν $ETC» ([X](https://x.com/krakenfx/status/758011228304257024)). Λίγα λεπτά αργότερα άνοιξε τις αγορές ETC/XBT, ETC/ETH, ETC/USD και ETC/EUR και πίστωσε σε κάθε λογαριασμό το ETH που κατείχε στο μπλοκ 1920000. Οι καταθέσεις και αναλήψεις αναμένονταν «24-48 ώρες μετά το άνοιγμα των αγορών ETC» ([Kraken](http://blog.kraken.com/post/147999952772/kraken-opens-classic-ether-etc-markets-and)). Το [[bittrex]] άνοιξε συναλλαγές ETC στις 2016-07-26 με πιστωμένα τα υπόλοιπα του fork, κάτι που ο Barry Silbert δημοσίευσε την ίδια ημέρα. Το [[coinbase]] δήλωσε ότι δεν θα υποστήριζε το ETC ([NewsBTC](http://www.newsbtc.com/2016/07/27/major-exchanges-add-support-ethereum-classic/)).
+
+Το [[bitfinex]] ανακοίνωσε στις 2016-07-27 ότι οι καταθέσεις ETC θα άνοιγαν μέσα σε τρεις ώρες, με τα υπόλοιπα ETH από τις 13:20:40 UTC στις 2016-07-20 να πιστώνονται ως ETC ([Bitfinex](https://blog.bitfinex.com/announcements/ethereum-classic-launch/)). Στις 2016-07-28 ενεργοποίησε τις συναλλαγές με margin για τα ETCBTC και ETCUSD ([Bitfinex](https://blog.bitfinex.com/announcements/etc-margin-trading/)). Την ίδια ημέρα το [[coincheck]] άνοιξε συναλλαγές ETC στην Ιαπωνία, πιστώνοντας σε κάθε πελάτη ETC ίσα με το ETH που είχε πριν από το fork, και το Yunbi ξεκίνησε το ETC/CNY μετά από καθυστέρηση 24 ωρών που την απέδωσε σε επιθέσεις επανάληψης ([Coincheck](https://coincheck.blog/1730), [Coincheck](https://coincheck.blog/1735), [Steemit](https://steemit.com/ethereum/@alexander1/chinese-yunbi-exchange-launched-trading-ethereum-classic)).

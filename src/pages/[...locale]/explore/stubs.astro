@@ -1,0 +1,35 @@
+---
+
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { Notice } from "../../../components/ui/primitives";
+import AToZ from "../../../components/wiki/AToZ.astro";
+import { getGraph } from "../../../graph/index";
+import { listed } from "../../../graph/select";
+import { fill, formatCount } from "../../../i18n/format";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiWiki } from "../../../i18n/ui-wiki";
+import Page from "../../../layouts/Page.astro";
+import { entityTypes } from "../../../schemas/entity-types";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+const graph = await getGraph();
+const count = [...graph.nodes.values()].filter(
+  (n) => (entityTypes as readonly string[]).includes(n.kind) && listed(n) && n.stub,
+).length;
+---
+
+<Page shape="wide" title={pageTitle(w.stubs.title, t)} description={w.stubs.description} locale={locale} hooks={{ "data-stub-dotted": "", "data-az": "" }}>
+  <PageHeader slot="header" title={w.stubs.title} dek={fill(w.stubs.dek, { n: formatCount(count, locale) })} locale={locale}>
+    <Notice variant="note" lead={w.stubs.lead} data-stub-howto="">
+      {w.stubs.invite}
+    </Notice>
+  </PageHeader>
+  <AToZ locale={locale} stubs />
+</Page>

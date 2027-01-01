@@ -1,0 +1,12 @@
+---
+title: Se desbloquean los fondos de la DAO en ETC
+summary: Del 2016-08-30 al 2016-09-06 el ether de la DAO que el White Hat Group tenía en la cadena sin fork pasó al contrato de retirada de Bity para los titulares de tokens, y el atacante tomó el control del ETC de su DAO hija.
+caption: Se abren los reembolsos a los titulares de tokens de la DAO, y se desbloquea el ETC del atacante.
+translation: machine
+---
+
+La cadena ETC nunca revirtió el hackeo de la DAO ([[dao-hack]]), así que el ether que el atacante y el [[white-hat-group]] habían sacado de The DAO seguía allí en forma de ETC ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)). Bity, que gestionó el reembolso del White Hat Group, dijo el 2016-08-26 que su contrato de retirada se desplegaría el 2016-08-30 ([Bity](https://blog.bity.com/2016/08/26/whitehat-withdrawal-contract-update-and-next-steps/)). A los titulares de tokens se les pagó según su saldo de la DAO en el momento del hard fork ([GitHub](https://github.com/BitySA/whetcwithdraw)). BitMEX Research contó unos 4.2 millones de ETC trasladados al contrato ese día y unos 0.6 millones reclamados ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Parte del ETC del grupo seguía congelado en exchanges tras el intento de venta ([[whitehat-dump]]). Poloniex tenía el 28 por ciento de los fondos de la White Hat DAO y Kraken el 16 por ciento ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). Poloniex dijo el 2016-09-01 a las 03:34 UTC que había «liberado el ETC de los whitehats al contrato de retirada» ([Poloniex](https://x.com/poloniex/status/771189384708104192)). El 2016-09-06 entraron unos 4.3 millones de ETC más desde cuentas de exchanges y la multisig del grupo ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Bitcoin Magazine esperaba que el atacante tuviera el control total de su DAO hija, alrededor del 5 por ciento de todo el ETC, el 2016-09-02. Arvicco, en nombre del proyecto ETC, dijo: «No veo mucho potencial de una venta masiva» ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). El atacante sacó de ella unos 3.6 millones de ETC el 2016-09-06 ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)) y empezó a vender en octubre ([[dao-attacker-cashout]]).

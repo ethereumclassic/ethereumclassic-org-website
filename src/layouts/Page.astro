@@ -1,0 +1,181 @@
+---
+
+import type { ComponentProps } from "astro/types";
+import FallbackNotice from "../components/banners/FallbackNotice.astro";
+import RailLinks from "../components/layout/RailLinks.astro";
+import Trail from "../components/layout/Trail.astro";
+import { containerClass, cx } from "../components/ui/primitives";
+import { getLocale } from "../i18n/locales";
+import { showsEnglish, unlocalizePath } from "../i18n/paths";
+// biome-ignore lint/style/useImportType: the template renders Base
+import Base from "./Base.astro";
+import { siteTree } from "./site-tree";
+import { railLinks, routeOfPath, treeNav } from "./tree-nav";
+
+type BaseProps = Omit<ComponentProps<typeof Base>, "shape" | "crumbs">;
+
+type Props = BaseProps & {
+  shape: "doc" | "essay" | "wide" | "narrow" | "ultra";
+  article?: boolean;
+  hooks?: Record<string, string | undefined>;
+  measureHead?: boolean;
+  trail?: boolean;
+  childRow?: boolean;
+  trailOf?: string;
+  siblingRail?: boolean;
+  /** Needed because Astro counts a slot the page left out behind a condition. */
+  wideRail?: boolean;
+};
+
+const {
+  shape,
+  hooks = {},
+  article = false,
+  measureHead = false,
+  trail = true,
+  childRow = true,
+  trailOf,
+  siblingRail = false,
+  wideRail = false,
+  ...base
+} = Astro.props;
+const Grid = article ? "article" : "div";
+const locale = getLocale(base.locale ?? Astro.currentLocale);
+const fallback = showsEnglish({
+  locale: locale.code,
+  fallback: base.fallback === true,
+  pathname: Astro.url.pathname,
+});
+const tree = await siteTree(locale.code);
+const route = trailOf ?? routeOfPath(Astro.url.pathname, unlocalizePath);
+const nav = treeNav(tree, route);
+const hasRail =
+  Astro.slots.has("rail") &&
+  (shape === "doc" || shape === "essay" || (shape === "wide" && wideRail));
+const low =
+  siblingRail && !hasRail && (shape === "doc" || shape === "essay" || shape === "wide")
+    ? railLinks(tree, route)
+    : undefined;
+const mainClass = cx("pt-v-8 pb-v-16", containerClass(shape === "ultra" ? "ultra" : "page"));
+
+// Keep one utility per property and width, since two for one property follow Tailwind's sort
+// order, not the order that should win.
+type Frame = "doc" | "narrow" | "essay" | "none";
+const frame: Frame = shape === "doc" || shape === "narrow" || shape === "essay" ? shape : "none";
+const width: Record<Frame, string> = {
+  doc: "rail:max-w-measure",
+  narrow: "max-w-measure mx-auto",
+  essay: "rail:max-w-essay",
+  none: "",
+};
+const ownWidth = hasRail ? "" : width[frame];
+const railFrame: Frame = shape === "wide" ? "doc" : frame;
+const column = "rail:col-[1]";
+const railColumn = "rail:col-[3] rail:row-[1/span_2] rail:self-stretch";
+const footColumn = "rail:col-[1/-1]";
+const railRows = "rail:grid rail:grid-rows-[auto_1fr_auto] rail:items-start";
+const railGrid: Record<Frame, string> = {
+  doc: cx(
+    railRows,
+    "rail:grid-cols-[minmax(0,var(--container-measure))_minmax(var(--spacing-rail-gap),1fr)_var(--container-rail)]",
+  ),
+  essay: cx(
+    railRows,
+    "rail:grid-cols-[minmax(0,var(--container-essay))_minmax(var(--spacing-rail-gap),1fr)_var(--container-rail)]",
+  ),
+  narrow: "",
+  none: "",
+};
+const lowRows = "rail-low:grid rail-low:grid-rows-[auto_1fr] rail-low:items-start";
+const lowGrid = cx(
+  lowRows,
+  shape === "essay"
+    ? "rail-low:grid-cols-[minmax(0,var(--container-essay))_minmax(var(--spacing-rail-gap),1fr)_var(--container-rail)]"
+    : "rail-low:grid-cols-[minmax(0,var(--container-measure))_minmax(var(--spacing-rail-gap),1fr)_var(--container-rail)]",
+);
+const lowColumn = "rail-low:col-[1]";
+const lowRailClass =
+  "hidden rail-low:col-[3] rail-low:row-[1/span_2] rail-low:block rail-low:self-stretch";
+const lowSpan = "rail-low:col-[1/-1]";
+const gridClass = cx("*:min-w-0", hasRail && railGrid[railFrame], low && lowGrid);
+const headWidth = ownWidth || (measureHead ? "max-w-measure" : "");
+const headClass = cx("*:last:mb-0", headWidth, hasRail && column, low && lowColumn);
+const bodyClass = cx(
+  "pt-v-8 *:first:mt-0 [&>.prose:first-child>:first-child]:mt-0",
+  shape === "essay" ? "text-essay" : "text-body",
+  ownWidth,
+  hasRail && column,
+  low && lowColumn,
+);
+const belowClass = cx(
+  shape === "essay" ? "text-essay" : "text-body",
+  ownWidth,
+  hasRail && (shape === "wide" ? footColumn : column),
+  low && lowSpan,
+);
+const railClass = cx(
+  "pt-v-8 rail:pt-0 max-rail:not-has-[:is([data-toc],[data-infobox])]:hidden",
+  railColumn,
+);
+const stick =
+  "wrap-anywhere text-pretty rail:data-rail-height:sticky rail:top-[min(calc(var(--spacing-header)+1.5rem),calc(100vh-var(--rail-height,0px)-1.5rem))]";
+const railScript =
+  'for(const r of document.querySelectorAll("[data-rail-stick]")){const m=()=>{r.style.setProperty("--rail-height",r.offsetHeight+"px");r.dataset.railHeight=""};m();new ResizeObserver(m).observe(r)}';
+const footClass = cx(
+  ownWidth,
+  hasRail && footColumn,
+  low && (shape === "wide" ? lowSpan : lowColumn),
+);
+---
+
+<Base {...base} shape={shape} crumbs={trailOf ? [] : nav?.head}>
+  <slot name="head" slot="head" />
+  <main data-shape={shape} class:list={[mainClass]}>
+    {nav && trail && <Trail nav={nav} row={childRow} locale={locale.code} />}
+    <slot name="bar" />
+    <Grid data-page-grid {...hooks} class={gridClass}>
+    <div data-page-head class={headClass}>
+      <slot name="header" />
+      {fallback && <FallbackNotice locale={locale.code} />}
+      <slot name="notes" />
+    </div>
+    {
+      hasRail && (
+        <aside data-page-rail class={railClass}>
+          <div data-rail-stick class={stick}>
+            <slot name="rail" />
+          </div>
+          <script is:inline set:html={railScript} />
+        </aside>
+      )
+    }
+    {
+      low && (
+        <aside data-page-rail-low class={lowRailClass}>
+          <div data-rail-stick class={stick}>
+            <RailLinks links={low} locale={locale.code} />
+          </div>
+          <script is:inline set:html={railScript} />
+        </aside>
+      )
+    }
+    <div data-page-body lang={fallback ? "en" : undefined} dir={fallback && locale.dir === "rtl" ? "ltr" : undefined} class={bodyClass}>
+      <slot />
+    </div>
+    {
+      Astro.slots.has("below") && (
+        <div data-page-below lang={fallback ? "en" : undefined} dir={fallback && locale.dir === "rtl" ? "ltr" : undefined} class={belowClass}>
+          <slot name="below" />
+        </div>
+      )
+    }
+    {
+      Astro.slots.has("foot") && (
+        <div data-page-foot class={footClass || undefined}>
+          <slot name="foot" />
+        </div>
+      )
+    }
+    </Grid>
+  </main>
+</Base>

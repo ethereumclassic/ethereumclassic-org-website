@@ -1,0 +1,5 @@
+title: Parity Ethereum releases
+kind: github-releases
+repo: openethereum/parity-ethereum
+trusted: true
+enabled: false

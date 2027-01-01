@@ -1,0 +1,120 @@
+---
+
+import { thin } from "../../../components/data/Chart";
+import { chartSources, sourceNames } from "../../../components/data/figure-sources";
+import { HistoryChart } from "../../../components/data/HistoryChart";
+import { statGlyphs } from "../../../components/data/stat-glyphs";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import Toc from "../../../components/ui/Toc.astro";
+import { PortalHead } from "../../../components/wiki/Portal";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiPages } from "../../../i18n/ui-pages";
+import Page from "../../../layouts/Page.astro";
+import { packPoints } from "../../../live/chart-points";
+import {
+  type ChartId,
+  chartGroups,
+  chartPoints,
+  chartsPath,
+  readBackfill,
+} from "../../../live/history-view";
+import { buildSnapshot } from "../../../live/snapshot";
+import type { LiveFigure } from "../../../live/types";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const stats = uiPages(locale).stats;
+const p = stats.history;
+const { heading, stale } = stats.attribution;
+const words = { heading, stale };
+const names = sourceNames(stats.sourceNames, locale);
+const notes: Partial<Record<ChartId, string>> = p.notes;
+
+const RECENT_DAYS = 90;
+const OLDER_POINTS = 200;
+
+const live = await buildSnapshot();
+
+const groups = await Promise.all(
+  chartGroups.map(async (group) => ({
+    ...group,
+    title: p.groups[group.id],
+    charts: await Promise.all(
+      group.charts.map(async (spec) => {
+        const file = spec.liveOnly ? undefined : await readBackfill(spec.file ?? spec.series);
+        const all = chartPoints(spec, file);
+        const shown = [
+          ...thin(all.slice(0, -RECENT_DAYS), OLDER_POINTS),
+          ...all.slice(-RECENT_DAYS),
+        ];
+        return {
+          spec,
+          title: p.titles[spec.id],
+          data: packPoints(shown),
+          full: shown.length < all.length ? `${chartsPath}${spec.id}.txt` : undefined,
+          about: {
+            sources: chartSources(
+              file?.sources,
+              (live.figures as Record<string, LiveFigure | undefined>)[spec.series],
+              names,
+            ),
+            note: notes[spec.id],
+            words,
+          },
+        };
+      }),
+    ),
+  })),
+);
+
+const tocHeadings = groups.flatMap((group) => [
+  { depth: 2, slug: group.id, text: group.title },
+  ...group.charts.map((c) => ({ depth: 3, slug: c.spec.id, text: c.title })),
+]);
+---
+
+<Page shape="doc" title={pageTitle(p.page, t)} description={p.pageDescription} locale={locale}>
+  <PageHeader slot="header" title={p.page} dek={p.dek} locale={locale} />
+  <Fragment slot="rail">
+    <Toc headings={tocHeadings} locale={locale} />
+  </Fragment>
+  {
+    groups.map((group, g) => (
+        <section data-chart-group={group.id} class:list={[g > 0 && "mt-section"]}>
+          <PortalHead id={group.id} title={group.title} icon={statGlyphs[group.id]} />
+          {group.charts.map(({ spec, title, data, full, about }, i) => (
+            <section data-chart-section={spec.id} class:list={[i > 0 && "mt-v-10"]}>
+              <h3 id={spec.id} class="mt-0 mb-v-3">
+                {title}
+              </h3>
+              <HistoryChart
+                client:visible
+                id={spec.id}
+                series={spec.series}
+                live={!spec.backfillOnly}
+                label={title}
+                data={data}
+                full={full}
+                words={p.chart}
+                about={about}
+                format={spec.format}
+                stat={spec.stat}
+                delta={spec.delta}
+                daily={spec.daily}
+                locale={locale}
+              />
+            </section>
+          ))}
+        </section>
+      ))
+    }
+</Page>
+
+<script>
+  import "../../../components/ui/attribution-hover";
+</script>

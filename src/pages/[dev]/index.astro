@@ -1,0 +1,25 @@
+---
+
+import DevPage from "../../components/dev/DevPage.astro";
+import { devPaths, labs } from "../../components/dev/paths";
+import { linkTitle } from "../../components/ui/primitives";
+
+export function getStaticPaths() {
+  return devPaths(import.meta.env.DEV);
+}
+
+const listed = labs.filter((lab) => lab.id !== "index");
+---
+
+<DevPage current="index" title="Dev" dek="The labs of the dev server, none of them in a build." shape="doc">
+  <ul class="m-0 flex list-none flex-col gap-v-4 p-0">
+    {
+      listed.map((lab) => (
+        <li class="m-0">
+          <a href={lab.path} class:list={["text-ui font-medium", linkTitle]}>{lab.label}</a>
+          <p class="m-0 text-meta text-dim">{lab.about}</p>
+        </li>
+      ))
+    }
+  </ul>
+</DevPage>

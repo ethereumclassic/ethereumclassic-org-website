@@ -1,0 +1,117 @@
+---
+// Keep the story section's markup here in step with index.astro.
+
+import { Font } from "astro:assets";
+import { heroFramePaths } from "../components/dev/hero/paths";
+import { DecadeLine } from "../components/landing/DecadeLine";
+import { marquee } from "../components/landing/landing.config";
+import { decadeHistory, numbersData, principlesData } from "../components/landing/landing-data";
+import { HeroCopy, PrincipleStep } from "../components/landing/Sections";
+import { StatsMarquee } from "../components/landing/StatsMarquee";
+import { ArrowDownIcon } from "../components/ui/Icons";
+import { moreLinkClass } from "../components/ui/MoreLink";
+import { cx } from "../components/ui/primitives";
+import { landingUi } from "../i18n/landing";
+import Base from "../layouts/Base.astro";
+import { buildSnapshot } from "../live/snapshot";
+import type { FigureKey } from "../live/types";
+import "../styles/landing/index.css";
+
+export function getStaticPaths() {
+  return heroFramePaths(import.meta.env.DEV);
+}
+
+const locale = "en";
+const l = landingUi(locale);
+const snapshot = await buildSnapshot();
+const today = new Date().toISOString().slice(0, 10);
+const [principles, numbers, historyHref] = await Promise.all([
+  principlesData(locale, l),
+  numbersData(locale),
+  decadeHistory(locale),
+]);
+const withTemplates: Partial<Record<FigureKey, string>> = {
+  daysToNextEra: l.marquee.daysToNext,
+  supplyCapShare: l.marquee.capShare,
+};
+const marqueeItems = marquee.map((item) => ({
+  key: item.key,
+  label: l.figures[item.key],
+  ...(item.with ? { with: { key: item.with, template: withTemplates[item.with] ?? "{n}" } } : {}),
+  ...(item.cap ? { cap: { value: item.cap, template: l.marquee.ofCap } } : {}),
+}));
+const genesis = numbers.genesis ?? "2015-07-30";
+const years = Math.floor((Date.parse(today) - Date.parse(genesis)) / (365.25 * 864e5));
+const oneScreen = [
+  "html, body, #site-content { height: 100%; overflow: hidden; scrollbar-width: none }",
+  "body > footer { display: none }",
+  ".step, .step > * { transition: none !important; animation: none !important }",
+].join("\n");
+---
+
+<Base title={l.wordmark} description={l.description} locale={locale} page="landing" noindex>
+  <Fragment slot="head">
+    <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-red-hat-text" />
+    <Font cssVariable="--font-poppins" />
+    <Font cssVariable="--font-jetbrains-mono" />
+    <style is:inline set:html={oneScreen} />
+  </Fragment>
+  <main class="landing">
+    <section class="story relative z-2" data-story-section aria-label={l.title}>
+      <div class="stage" data-story-stage>
+        <div class="statue-frame" data-statue-frame>
+          <div class="statue-box" data-statue-box></div>
+          <canvas class="statue-canvas" data-statue-canvas data-ready role="img" aria-label={l.statueLabel}></canvas>
+        </div>
+      </div>
+      <div class="steps pointer-events-none relative z-4 -mt-[100svh]">
+        <HeroCopy home="/" wordmark={l.wordmark} title={l.title} />
+        <h2 class="sr-only">{l.principles.heading}</h2>
+        {principles.map((principle) => <PrincipleStep principle={principle} />)}
+        <div class="step" data-story-step>
+          <article class="card whole sticky top-21 md:top-26" data-avoid>
+            <h2>{l.principles.decade}</h2>
+            <DecadeLine
+              snapshot={snapshot}
+              template={l.principles.decadeLine}
+              short={l.principles.decadeShort}
+              genesis={{ text: l.principles.genesis, href: historyHref ?? "/" }}
+              years={years}
+              locale={locale}
+            />
+          </article>
+        </div>
+      </div>
+      <a
+        href="#"
+        data-scroll-cue
+        class={cx(
+          moreLinkClass("md"),
+          "group fixed bottom-[calc(var(--marquee-height)+1rem)] end-gutter z-5 min-h-9 duration-300 max-md:bottom-[calc(var(--marquee-height)+0.375rem)]",
+          "transition!",
+          "data-[gone]:pointer-events-none data-[gone]:opacity-0",
+        )}
+      >
+        {l.start}
+        <ArrowDownIcon className="motion-safe:group-hover:animate-bounce motion-safe:group-focus-visible:animate-bounce" />
+      </a>
+      <StatsMarquee
+        snapshot={snapshot}
+        items={marqueeItems}
+        label={l.marquee.label}
+        locale={locale}
+        titles={l.figureTitle}
+        change={l.marquee.change}
+      />
+    </section>
+  </main>
+  <script>
+    import { watchLayout } from "../components/dev/hero/layout";
+
+    watchLayout();
+    if (parent === window || new URLSearchParams(location.search).has("nested")) {
+      void import("../components/dev/hero/single").then(({ startView }) => startView());
+    }
+  </script>
+</Base>

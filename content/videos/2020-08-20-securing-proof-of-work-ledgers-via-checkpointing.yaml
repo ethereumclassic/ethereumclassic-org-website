@@ -1,0 +1,11 @@
+provider: youtube
+id: aasUIB1W81E
+title: Securing Proof of Work Ledgers via Checkpointing
+date: 2020-08-20
+channel: Input Output Global
+tags: [development]
+legacySlug: 2020-08-20-securing-proof-of-work-ledgers-via-checkpointing
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: account-closed

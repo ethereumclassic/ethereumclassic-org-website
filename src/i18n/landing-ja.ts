@@ -1,0 +1,201 @@
+import type { LandingStrings } from "./landing";
+
+export const landingJa: LandingStrings = {
+  title: "Code is Law",
+  wordmark: "Ethereum Classic",
+  start: "先へ進む",
+  description:
+    "Ethereum Classic は、Ethereum の元のチェーンです。プルーフ・オブ・ワーク、スマートコントラクト、決まった供給量、そして勝者を選ばないプロトコル。",
+  statueLabel:
+    "緑の点で描いた正義の女神。最初は像の全体が見え、スクロールするたびに一か所ずつ近づいていきます。",
+  statueCredit: "像のモデルは SR_STUDIO の Lady Justice (CC BY 4.0) にもとづきます",
+  statueCreditUrl:
+    "https://sketchfab.com/3d-models/lady-justice-with-scales-and-sword-3845e08853de4572960763b59f37890f",
+  marquee: {
+    label: "ネットワークの数字",
+    daysToNext: "次の削減まで推定 {n} 日",
+    ofCap: "{n} / {cap} ETC",
+    capShare: "{n}",
+    change: {
+      up: "24時間で {pct}% 上昇",
+      down: "24時間で {pct}% 下落",
+      flat: "24時間で変化なし",
+      basis: "{time} の値 ({source}) からの24時間の変化",
+    },
+  },
+  figures: {
+    pendingTransactions: "保留中のトランザクション (24時間平均)",
+    accounts: "トランザクションを送信したことのあるアカウント",
+    blockTimeMax: "最長のブロック時間 (24時間)",
+    priceUsd: "価格 (USD)",
+    priceChange24h: "価格の変動 (24時間)",
+    marketCapUsd: "時価総額 (USD)",
+    height: "ブロック高",
+    difficulty: "難易度",
+    totalDifficulty: "累積の仕事量",
+    blockTime: "ブロック時間",
+    gasPrice: "推奨ガス価格",
+    blockFullness: "ブロック使用率（24時間）",
+    hashrate: "ハッシュレート",
+    era: "報酬期",
+    blocksToNextEra: "次の削減までのブロック数",
+    daysToNextEra: "次の削減までの日数 (推定)",
+    blockReward: "ブロック報酬",
+    supply: "供給量",
+    supplyCapShare: "上限に対する発行済みの割合",
+    workShareOfEthFreeze: "Ethereum が止まった 58.75 ZH に対する仕事量",
+    transactions24h: "トランザクション (24時間)",
+    transactionsTotal: "トランザクション総数",
+    addresses: "アドレス",
+    nodes: "ノード",
+    daysSinceGenesis: "ジェネシスからの日数",
+    nodeCountries: "ノードのある国",
+    nodeVersions: "稼働中のクライアントのリリース",
+  },
+  figureTitle: {
+    fetched: "{source}、{time} に取得",
+    stale: "。取得できた最後の値で、それ以降ソースから応答がありません",
+  },
+  listSeparator: "、",
+  search: {
+    heading: "Classic を探索する",
+    examples: [
+      "core-geth",
+      "Thanos",
+      "コードは法",
+      "マイニング",
+      "ハッシュレート",
+      "ハードフォーク",
+      "分散化",
+    ],
+    example: "「core-geth」や「コードは法」で検索",
+    more: [
+      "プルーフ・オブ・ワーク",
+      "Constantinople",
+      "Tangerine Whistle",
+      "MESS",
+      "攻撃",
+      "51%",
+      "Ethereum Classic",
+      "日本語",
+    ],
+    chipsLabel: "検索の例",
+  },
+  doors: {
+    heading: "はじめに",
+    setup: {
+      title: "ウォレットを用意する",
+      text: "ETC を保管できる、ウェブ、モバイル、ハードウェアのウォレット。",
+    },
+    get: { title: "ETC を手に入れる", text: "ETC を扱う取引所とスワップ。" },
+    node: {
+      title: "ノードを動かす",
+      text: "Core-Geth、Besu などのクライアントと、それぞれの同期モード。",
+    },
+    build: {
+      title: "開発する",
+      text: "同じ EVM、同じツール。Hardhat や Foundry でデプロイできます。",
+    },
+    mine: {
+      title: "ETC をマイニングする",
+      text: "Etchash でマイニングするためのプール、ソフトウェア、ハードウェア。",
+    },
+    faqs: {
+      title: "よくある質問を読む",
+      text: "ユーザー、投資家、マイナー、開発者のための答え。",
+    },
+    why: {
+      title: "なぜ ETC なのかを知る",
+      text: "ETC の始まり、分散化の目的、そして Code is Law の理由。",
+    },
+    timeline: {
+      title: "年表を見る",
+      text: "2014 年以降のアップグレードと主な出来事、そしてこれからのフォーク。",
+    },
+    community: {
+      title: "コミュニティに参加する",
+      text: "話せるチャンネル、活動中のチーム、参加できるイベント。",
+    },
+  },
+  principles: {
+    heading: "Ethereum Classic が大切にすること",
+    plinth: {
+      title: "プルーフ・オブ・ワーク",
+      text: "プルーフ・オブ・ワークは、Ethereum Classic を物理的な現実に結びつけます。マイナーはブロックを追加するたびにエネルギーを費やし、そのハッシュレートは EVM ブロックチェーンの中で[[最大]]です。",
+    },
+    sword: {
+      title: "スマートコントラクト",
+      text: "スマートコントラクトは、みずからの条件をみずから執行します。書かれたとおりに動き、停止も検閲も第三者の介入もありません。[[Ethereum 向けに書かれたコード、ウォレット、ツール]]のほとんどと互換性があります。",
+    },
+    scales: {
+      title: "健全な通貨",
+      text: "Bitcoin と同じく、Ethereum Classic は決まったスケジュールで新しいコインを量り出します。ブロック報酬は500万ブロックごとに20%ずつ減るので、[[供給量が約2億1,070万 ETC を超えることはありません]]。",
+    },
+    blindfold: {
+      title: "プロトコルの中立性",
+      text: "サイファーパンクの原則の上に立つプロトコルは、あなたが誰であるかを見ません。[[誰にでも同じルールが適用されます]]。2016年に Ethereum が The DAO の返金のために状態を変更したときも、Ethereum Classic はそのルールを守りました。Code is Law。",
+    },
+    decade: "10年を超えて",
+    decadeLine:
+      "{genesis}の{years}年間で、マイナーは {hashes} 回のハッシュによって、{blocks} 個のブロックに入った {tx} 件のトランザクションを守ってきました。",
+    decadeShort:
+      "{genesis}の{years}年間で、マイナーは {hashes} 回のハッシュによって {blocks} 個のブロックを守ってきました。",
+    genesis: "ジェネシス以降",
+  },
+  circuit: {
+    heading: "タイムライン",
+    sub: "ジェネシスから現在まで、Ethereum Classic の主な出来事。",
+    more: "Classic をもっと知る",
+    intro:
+      "Ethereum Classic を回路基板として描きました。Ethereum はブロック 1,920,000 で離れていき、51%攻撃はそのたびに枝分かれして線にぶつかり、Ethereum から取り込んだアップグレードはジャンパー線として渡ってきます。",
+    hashrateUnit: "TH/s",
+    hashrateAlt:
+      "ハッシュレートは{fromYear}年の約 {from} {unit} から{toYear}年の {to} {unit} まで。ピークは{peakMonth}の {peak} {unit} です。",
+    hashratePeak: "ピーク {value} {unit}",
+    hashrateStart: "ハッシュレート {value} {unit}",
+    block: (n: string) => `ブロック ${n}`,
+    range: (from: string, to: string) => `${from}〜${to}`,
+    secondWave: "51%攻撃の第2波",
+    era: (n: number) => `第${n - 1}回の報酬削減`,
+    reward: (reward: string) => `${reward} ETC`,
+    expected: (date: string) => `${date}ごろの見込み`,
+    head: "ブロック {n}",
+    headLine: "今も描かれ続けています。約{seconds}秒に1ブロック",
+    now: "現在",
+  },
+  numbers: {
+    heading: "数字で見るチェーン",
+    trend: "{days} 日間で {change}",
+    more: "その他の統計",
+    mapLink: "ネットワークが動いている場所を統計ページで見る",
+  },
+  network: {
+    heading: "ネットワークが動いている場所",
+    lead: "{countries} か国に {nodes} 個のノード。",
+    mapLabel:
+      "点で描いた世界地図で、国ごとに円が一つあり、その面積はその国のノード数に比例します。ノードが最も多い国は {list} です。",
+    country: "{name} {n}",
+    countriesLabel: "ノードが多い国",
+    regionsLabel: "大陸別のノード",
+    regions: {
+      europe: "ヨーロッパ",
+      asia: "アジア",
+      northAmerica: "北アメリカ",
+      southAmerica: "南アメリカ",
+      africa: "アフリカ",
+      oceania: "オセアニア",
+    },
+    clientsHeading: "クライアントの多様性",
+    otherClients: "その他のソフトウェア",
+    clientsLink: "クライアントを比べる",
+    releasesHeading: "{client} のリリース",
+    releasesText:
+      "{client} のノードが報告するリリース。名前付きビルドは、バージョンの代わりに運営者の名前を名乗っています。",
+    otherReleases: "その他のリリース",
+    namedBuilds: "名前付きビルド",
+  },
+  activity: {
+    heading: "最新の動き",
+    all: "すべてのニュース",
+  },
+};

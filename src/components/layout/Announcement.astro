@@ -1,0 +1,68 @@
+---
+
+import type { Announcement } from "../../layouts/announcement";
+import { CloseIcon } from "../ui/Icons";
+import { containerClass, cx, IconButton } from "../ui/primitives";
+
+interface Props {
+  announcement: Announcement;
+  label: string;
+  dismiss: string;
+  landing?: boolean;
+}
+
+const { announcement: a, label, dismiss, landing = false } = Astro.props;
+---
+
+<aside
+  data-announcement=""
+  data-announcement-id={a.id}
+  data-tone={a.tone}
+  aria-label={label}
+  data-pagefind-ignore=""
+  class:list={[
+    "border-b border-line bg-deep [[data-announcement-closed]_&]:hidden",
+    landing && "mt-header",
+  ]}
+>
+  <div class={cx(containerClass(), "flex items-center gap-3 py-v-2.5")}>
+    <p
+      class:list={[
+        "m-0 max-w-measure flex-1 border-s-strong ps-3 text-ui text-copy forced-colors:border-s-[CanvasText]",
+        a.tone === "caution" ? "border-amber" : "border-accent",
+      ]}
+    >
+      {a.lead && <strong class="font-semibold text-head">{a.lead}</strong>}
+      {a.lead && " "}
+      {a.text}
+      {
+        a.link && (
+          <>
+            {" "}
+            <a href={a.link.href} class="font-medium whitespace-nowrap text-head">
+              {a.link.label}
+            </a>
+          </>
+        )
+      }
+    </p>
+    <IconButton size="sm" label={dismiss} data-announcement-dismiss="" hidden className="ms-auto">
+      <CloseIcon weight="tool" size="glyph" />
+    </IconButton>
+  </div>
+</aside>
+<script is:inline>
+  (() => {
+    const bar = document.currentScript?.previousElementSibling;
+    const close = bar?.querySelector("[data-announcement-dismiss]");
+    if (!bar || !close) return;
+    close.hidden = false;
+    close.addEventListener("click", () => {
+      // The key must match dismissedKey in src/layouts/announcement.ts.
+      try {
+        localStorage.setItem("announcement-dismissed", bar.dataset.announcementId ?? "");
+      } catch {}
+      document.documentElement.dataset.announcementClosed = "";
+    });
+  })();
+</script>

@@ -1,0 +1,141 @@
+---
+
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import { uiNews } from "../../i18n/ui-news";
+import { editUrl as editFor, reportUrl as reportFor } from "../../links/repo";
+import {
+  CheckIcon,
+  EditIcon,
+  FeedIcon,
+  FlagIcon,
+  LinkIcon,
+  MarkdownIcon,
+  ShareIcon,
+} from "./Icons";
+import { IconButton } from "./primitives";
+
+interface Props {
+  place: "rail" | "foot";
+  railed?: boolean;
+  title: string;
+  source?: string;
+  markdown?: string;
+  feeds?: boolean;
+  locale?: string;
+}
+
+const { place, railed = false, title, source, markdown, feeds = false } = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const t = ui(locale).chrome;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? "https://ethereumclassic.org").href;
+const editUrl = source ? editFor(source) : undefined;
+const reportUrl = source ? reportFor({ title, url: pageUrl, source }) : undefined;
+const where =
+  place === "rail"
+    ? "mt-v-8 hidden first:mt-0 rail:flex"
+    : railed
+      ? "mt-v-4 flex rail:hidden"
+      : "mt-v-4 flex";
+const row = "-ms-1.5 flex-wrap items-center gap-x-0.5 gap-y-0 text-meta text-dim";
+const icon = { weight: "tool", size: "glyph" } as const;
+const shown = "group-data-done:hidden";
+const done = "hidden text-accent group-data-done:block";
+---
+
+<div
+  role="group"
+  aria-label={t.pageActions}
+  data-page-actions={place}
+  data-pagefind-ignore
+  data-title={title}
+  data-copied={t.linkCopied}
+  data-failed={t.copyFailed}
+  class:list={[where, row]}
+>
+  <IconButton size="sm" variant="bare" label={t.share} title={t.share} data-action="share" hidden className="group">
+    <ShareIcon {...icon} className={shown} />
+    <CheckIcon {...icon} className={done} />
+  </IconButton>
+  <IconButton size="sm" variant="bare" label={t.copyLink} title={t.copyLink} data-action="copy" hidden className="group">
+    <LinkIcon {...icon} className={shown} />
+    <CheckIcon {...icon} className={done} />
+  </IconButton>
+  {
+    markdown && (
+      <IconButton as="a" size="sm" variant="bare" href={markdown} type="text/markdown" label={t.viewMarkdown} title={t.viewMarkdown} data-action="markdown">
+        <MarkdownIcon {...icon} />
+      </IconButton>
+    )
+  }
+  {
+    editUrl && (
+      <IconButton as="a" size="sm" variant="bare" href={editUrl} rel="noopener" label={t.editOnGitHub} title={t.editOnGitHub} data-action="edit">
+        <EditIcon {...icon} />
+      </IconButton>
+    )
+  }
+  {
+    reportUrl && (
+      <IconButton as="a" size="sm" variant="bare" href={reportUrl} rel="noopener" label={t.reportProblem} title={t.reportProblem} data-action="report">
+        <FlagIcon {...icon} />
+      </IconButton>
+    )
+  }
+  {
+    feeds && (
+      <IconButton as="a" size="sm" variant="bare" href={localizePath("/feeds/", locale)} label={uiNews(locale).feed.label} title={uiNews(locale).feed.label} data-action="feeds">
+        <FeedIcon {...icon} />
+      </IconButton>
+    )
+  }
+  <span role="status" data-actions-status class="ms-1.5 empty:hidden"></span>
+</div>
+
+<script>
+  const address = () =>
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href.split("#")[0] ?? "";
+  const canShare = typeof navigator.share === "function";
+  const canCopy = typeof navigator.clipboard?.writeText === "function";
+
+  for (const row of document.querySelectorAll<HTMLElement>("[data-page-actions]")) {
+    const status = row.querySelector<HTMLElement>("[data-actions-status]");
+    const share = row.querySelector<HTMLButtonElement>('[data-action="share"]');
+    const copy = row.querySelector<HTMLButtonElement>('[data-action="copy"]');
+    let timer = 0;
+    const say = (button: HTMLElement, text: string | undefined, ok: boolean) => {
+      window.clearTimeout(timer);
+      for (const b of [share, copy]) delete b?.dataset.done;
+      if (ok) button.dataset.done = "";
+      if (status) status.textContent = text ?? "";
+      timer = window.setTimeout(() => {
+        delete button.dataset.done;
+        if (status) status.textContent = "";
+      }, 2000);
+    };
+    const copyLink = async (button: HTMLElement) => {
+      try {
+        await navigator.clipboard.writeText(address());
+        say(button, row.dataset.copied, true);
+      } catch {
+        say(button, row.dataset.failed, false);
+      }
+    };
+    if (share && (canShare || canCopy)) {
+      share.hidden = false;
+      share.addEventListener("click", async () => {
+        if (!canShare) return copyLink(share);
+        try {
+          await navigator.share({ title: row.dataset.title ?? document.title, url: address() });
+        } catch (error) {
+          // Closing the share sheet is not a failure. Anything else falls back to the copy.
+          if ((error as DOMException).name !== "AbortError" && canCopy) await copyLink(share);
+        }
+      });
+    }
+    if (copy && canShare && canCopy) {
+      copy.hidden = false;
+      copy.addEventListener("click", () => copyLink(copy));
+    }
+  }
+</script>

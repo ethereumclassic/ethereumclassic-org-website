@@ -1,0 +1,10 @@
+---
+title: Chandler Guo और 51Pool की ETC पर 51% हमले की धमकी
+summary: 2016-07-24 को माइनर Chandler Guo ने कहा कि वे 98 GH/s से ETC पर 51% हमला करेंगे, और 2016-07-31 तक वे उसकी रक्षा करने लगे, जबकि गुमनाम 51Pool हमले के लिए पर्याप्त हैशरेट नहीं जुटा पाया।
+caption: ETC पर 51% हमले की दो धमकियाँ बेनतीजा रहती हैं।
+translation: machine
+---
+
+Poloniex के ETC सूचीबद्ध करने ([[etc-trading]]) के कुछ घंटों बाद, Chandler Guo ने 2016-07-24 को 12:33 UTC पर पोस्ट किया, "मैं Chandler Guo हूँ, मेरे 98G हैशरेट के साथ Ethereum Classic (ETC) पर 51% हमला आ रहा है" ([X](https://x.com/ChandlerGuo/status/757191880740184064))। उन्होंने CoinDesk को बताया कि वे अन्य माइनरों को साथ लाने की कोशिश कर रहे हैं। Bitbank ने, जो उनके प्रतिनिधित्व वाले BW.com पूल को चलाता था, कहा कि उनकी टिप्पणियाँ "Bitbank या BW का प्रतिनिधित्व नहीं करतीं" ([CoinDesk](http://www.coindesk.com/ethereum-hard-fork-creates-competing-currencies-support-ethereum-classic-rises/))। 2016-07-26 को उन्होंने लिखा, "ETC पर हमला करना आसान है, पर इसका असर निर्दोष ETC धारकों पर ज़रूर पड़ेगा। मेरा सिद्धांत है बुराई मत करो" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/))।
+
+दूसरी धमकी 51Pool से आई, जिसकी घोषणा Ethereum फ़ोरम पर "blckeagls" ने की, जिसका लक्ष्य था "ETC की सहमति पर 51% कब्ज़ा करने के लिए पर्याप्त हैशरेट जुटाना" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/))। यह पर्याप्त हैशरेट होने तक ETH माइन करता ([NewsBTC](http://www.newsbtc.com/2016/07/31/51pool-attack-plans-51-network-attack-ethereum-classic/))। 2016-07-31 को Guo ने कहा कि वे "उस चेन को किसी भी 51% हमले से बचाने के लिए" 1200 GH/s को ETC पर ले जाएँगे, और 2016-08-01 को 51Pool पर DDoS हमले हुए ([Live Bitcoin News](https://www.livebitcoinnews.com/ethereum-classic-attack-pool-under-ddos-attacks/))। तब तक 667 GH/s के ETC नेटवर्क के मुकाबले 51Pool के पास 432 MH/s था ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/))। Guo ने बाद में कहा कि उन्होंने BW और [[f2pool]] से ETC माइन करने को कहा था ([CoinJournal](https://coinjournal.net/news/guo-and-ethereum-classic/))।

@@ -1,0 +1,299 @@
+---
+import { Font } from "astro:assets";
+import { hexToOklch } from "../../brand/colour";
+import {
+  colours,
+  designNote,
+  firstLogo,
+  historySections,
+  historySources,
+  lalPullRequest,
+  logos,
+  mediaKit,
+  neoVariants,
+  swatches,
+  typefaces,
+} from "../../brand/data";
+import { NeoLogoVariants } from "../../components/brand/NeoLogoVariants";
+import { downloadLink, logoTileClass, tileLogo, tilesClass } from "../../components/brand/tiles";
+import { SearchMeta } from "../../components/search/SearchMeta";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import { Button, tileClass } from "../../components/ui/primitives";
+import Toc from "../../components/ui/Toc.astro";
+import { brandUi } from "../../i18n/brand";
+import { fill } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import Page from "../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const b = brandUi(locale);
+
+const split = (text: string, key: string) => {
+  const [before = "", after = ""] = text.split(`{${key}}`);
+  return { before, after };
+};
+const lalText = split(b.logos.lalLogo.text, "pr");
+const legal = `${localizePath("/legal/", locale)}#licences`;
+const usageTerms = split(b.usage.terms, "legal");
+const typeText = split(b.type.text, "legal");
+const kitText = split(b.mediaKit.text, "repo");
+
+const inline = (text: string) =>
+  text
+    .split(/(\[[^\]]+\]\([^)]+\))/)
+    .filter(Boolean)
+    .map((part) => {
+      const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (!m) return { text: part };
+      const href = historySources[m[2] ?? ""];
+      if (!href) throw new Error(`brand history (${locale}): no source "${m[2]}"`);
+      return { text: m[1], href };
+    });
+
+const tocHeadings = [
+  { slug: "logos", text: b.logos.heading },
+  { slug: "history", text: b.history.heading },
+  { slug: "variants", text: b.variants.heading },
+  { slug: "usage", text: b.usage.heading },
+  { slug: "colours", text: b.colours.heading },
+  { slug: "typography", text: b.type.heading },
+  { slug: "media-kit", text: b.mediaKit.heading },
+].map((h) => ({ ...h, depth: 2 }));
+
+const colourRows = colours.map((c) => {
+  const [name, role] = b.colours.names[c.id];
+  return {
+    id: c.id,
+    name,
+    role,
+    values: [
+      { scheme: "dark", hex: c.dark, oklch: hexToOklch(c.dark) },
+      { scheme: "light", hex: c.light, oklch: hexToOklch(c.light) },
+    ],
+  };
+});
+
+const variantProps = {
+  swatches: swatches.map((s) => ({ ...s, label: b.variants.swatches[s.id] })),
+  variants: neoVariants.map((v) => ({ ...v, label: b.variants.modes[v.mode] })),
+  strings: {
+    colour: b.variants.colour,
+    custom: b.variants.custom,
+    customName: b.variants.swatches.custom,
+    showing: b.variants.showing,
+    noScript: b.variants.noScript,
+    onLight: b.logos.onLight,
+    onDark: b.logos.onDark,
+    svg: b.downloads.svg,
+  },
+};
+
+const logoGrid =
+  "not-prose my-v-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-x-8 gap-v-8";
+const credit = "text-small text-dim";
+const downloads = "m-0 flex list-none flex-wrap gap-x-2 gap-v-2 p-0 *:m-0";
+---
+
+<Page shape="doc" title={pageTitle(b.title, t)} description={b.description} locale={locale} hooks={{ "data-pagefind-body": "" }}>
+  <Fragment slot="head">
+    {typefaces.map((f) => <Font cssVariable={f.cssVariable} />)}
+  </Fragment>
+  <PageHeader slot="header" title={b.title} dek={b.lede} locale={locale} />
+  <Fragment slot="rail">
+    <Toc headings={tocHeadings} locale={locale} />
+  </Fragment>
+  <div class="prose" data-brand>
+    <SearchMeta type="page" locale={locale} />
+
+    <h2 id="logos">{b.logos.heading}</h2>
+    <div class={logoGrid}>
+      {
+        logos.map((logo) => {
+          const s = b.logos[logo.id];
+          return (
+            <section data-logo={logo.base} aria-labelledby={`logo-${logo.base}`}>
+              <div class={tilesClass()}>
+                <div class={logoTileClass("light")}>
+                  <img class={tileLogo} src={logo.tiles.light} alt={`${s.name}, ${b.logos.onLight}`} width="124" height="200" />
+                </div>
+                <div class={logoTileClass("dark")}>
+                  <img class={tileLogo} src={logo.tiles.dark} alt={`${s.name}, ${b.logos.onDark}`} width="124" height="200" />
+                </div>
+              </div>
+              <h3 id={`logo-${logo.base}`}>{s.name}</h3>
+              <p class={credit}>{s.credit}</p>
+              {
+                logo.id === "lalLogo" ? (
+                  <p>
+                    {lalText.before}<a href={lalPullRequest} rel="noopener">{b.logos.lalLogo.pr}</a>{lalText.after}
+                  </p>
+                ) : (
+                  <p>{s.text}</p>
+                )
+              }
+              <ul class={downloads} aria-label={`${b.downloads.label}, ${s.name}`}>
+                {logo.downloads.map((d) => (
+                  <li>
+                    <a class={downloadLink} href={d.href} download data-download={d.kind}>
+                      {b.downloads[d.kind]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      }
+    </div>
+
+    <h2 id="history">{b.history.heading}</h2>
+    <p>{inline(b.history.intro).map((part) => ("href" in part ? <a href={part.href} rel="noopener">{part.text}</a> : part.text))}</p>
+    <figure class="not-prose my-v-6" data-first-logo>
+      <div class={tilesClass()}>
+        <div class={logoTileClass("light")}>
+          <img class={tileLogo} src={firstLogo} alt={`${b.history.firstLogo.alt}, ${b.logos.onLight}`} width="127" height="200" loading="lazy" />
+        </div>
+        <div class={logoTileClass("dark")}>
+          <img class={tileLogo} src={firstLogo} alt={`${b.history.firstLogo.alt}, ${b.logos.onDark}`} width="127" height="200" loading="lazy" />
+        </div>
+      </div>
+      <figcaption class:list={[credit, "mt-v-2 text-center"]}>{b.history.firstLogo.caption}</figcaption>
+    </figure>
+    {
+      historySections.map((section) => {
+        const s = b.history[section.logo];
+        const words: Record<string, unknown> = s;
+        return (
+          <>
+            <h3 id={section.id}>{s.heading}</h3>
+            {section.blocks.map((block) =>
+              block === "picture" ? (
+                <figure class="not-prose my-v-6">
+                  <a href={section.picture.src} class:list={["block overflow-hidden bg-white", tileClass({ link: false })]}>
+                    <img class="m-0 mx-auto block h-auto max-w-full" src={section.picture.src} alt={s.picture.alt} width={section.picture.width} height={section.picture.height} loading="lazy" />
+                  </a>
+                  <figcaption class:list={[credit, "mt-v-2 text-center"]}>{s.picture.caption}</figcaption>
+                </figure>
+              ) : block === "quote" ? (
+                <blockquote cite={designNote.cite} lang="en" dir="ltr">
+                  <p>{designNote.text}</p>
+                </blockquote>
+              ) : (
+                <p>{inline(String(words[block])).map((part) => ("href" in part ? <a href={part.href} rel="noopener">{part.text}</a> : part.text))}</p>
+              ),
+            )}
+          </>
+        );
+      })
+    }
+
+    <h2 id="variants">{b.variants.heading}</h2>
+    <p>{b.variants.text}</p>
+    <div class="not-prose">
+      <NeoLogoVariants client:visible {...variantProps} />
+    </div>
+
+    <h2 id="usage">{b.usage.heading}</h2>
+    <p>{b.usage.text}</p>
+    <ul>
+      {b.usage.rules.map((rule) => <li>{rule}</li>)}
+    </ul>
+    <p data-legal-pointer>{usageTerms.before}<a href={legal}>{b.usage.legal}</a>{usageTerms.after}</p>
+
+    <h2 id="colours">{b.colours.heading}</h2>
+    <p>{b.colours.text}</p>
+    <div class="scroll-shade max-w-measure overflow-x-auto">
+      <table class="[&_td]:align-top">
+        <thead>
+          <tr>
+            <th scope="col">{b.colours.token}</th>
+            <th scope="col">{b.colours.dark}</th>
+            <th scope="col">{b.colours.light}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            colourRows.map((row) => (
+              <tr data-colour={row.id}>
+                <th scope="row" class="min-w-40">
+                  {row.name}
+                  <span class="block text-meta font-normal text-dim">{row.role}</span>
+                </th>
+                {row.values.map((v) => (
+                  <td>
+                    <span class="mb-v-1.5 block h-5 w-8 rounded-sm border border-line" style={`background:${v.hex}`} aria-hidden="true" />
+                    <span class="grid gap-x-1 gap-v-1">
+                      {[v.oklch, v.hex].map((value) => (
+                        <span class="flex items-center gap-1.5 whitespace-nowrap">
+                          <code>{value}</code>
+                          <Button variant="quiet" size="sm" data-copy={value} data-copied={b.colours.copied} aria-label={fill(b.colours.copyLabel, { value })} hidden>
+                            {b.colours.copy}
+                          </Button>
+                        </span>
+                      ))}
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="typography">{b.type.heading}</h2>
+    <p>{typeText.before}<a href={legal}>{b.type.legal}</a>{typeText.after}</p>
+    <ul class="not-prose grid list-none gap-x-5 gap-v-5 p-0">
+      {
+        typefaces.map((f) => {
+          const role = split(b.type.roles[f.id], "family");
+          return (
+          <li data-typeface={f.id}>
+            <p lang="en" class:list={["text-door leading-tight", f.id === "wordmark" && "font-light tracking-wordmark lowercase"]} style={`font-family: var(${f.cssVariable})`}>
+              {f.specimen}
+            </p>
+            <p class="text-small text-dim">
+              {role.before}<strong>{f.family}</strong>{role.after}
+            </p>
+          </li>
+          );
+        })
+      }
+    </ul>
+
+    <h2 id="media-kit">{b.mediaKit.heading}</h2>
+    <p>{kitText.before}<a href={mediaKit.repo} rel="noopener">{b.mediaKit.repo}</a>{kitText.after}</p>
+    <ul>
+      {
+        mediaKit.folders.map((f) => (
+          <li>
+            <a href={f.href} rel="noopener">{b.folders[f.id]}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Page>
+
+<script>
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+      const label = button.textContent ?? "";
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = button.dataset.copied ?? label;
+        setTimeout(() => {
+          button.textContent = label;
+        }, 1500);
+      });
+    }
+  }
+</script>

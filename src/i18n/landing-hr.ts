@@ -1,0 +1,198 @@
+import type { LandingStrings } from "./landing";
+
+export const landing: LandingStrings = {
+  title: "Code is Law",
+  wordmark: "Ethereum Classic",
+  start: "Dalje",
+  description:
+    "Ethereum Classic, izvorni lanac Ethereuma. Dokaz rada, pametni ugovori, ograničena ponuda i protokol koji ne bira pobjednike.",
+  statueLabel:
+    "Pravda nacrtana zelenim točkama. Isprva se vidi cijeli kip, a pomicanjem stranice približavate se jednom njezinom dijelu za drugim.",
+  statueCredit: "Model kipa prema djelu Lady Justice autora SR_STUDIO, CC BY 4.0",
+  statueCreditUrl:
+    "https://sketchfab.com/3d-models/lady-justice-with-scales-and-sword-3845e08853de4572960763b59f37890f",
+  marquee: {
+    label: "Podaci o mreži",
+    daysToNext: "procjena: {n} dana do sljedećeg smanjenja",
+    ofCap: "{n} / {cap} ETC",
+    capShare: "{n}",
+    change: {
+      up: "porast od {pct} posto u 24 sata",
+      down: "pad od {pct} posto u 24 sata",
+      flat: "bez promjene u 24 sata",
+      basis: "promjena u 24 sata prema stanju u {time}, {source}",
+    },
+  },
+  figures: {
+    pendingTransactions: "Transakcije na čekanju (prosjek 24 h)",
+    accounts: "Računi koji su poslali transakciju",
+    blockTimeMax: "Najdulje vrijeme bloka (24 h)",
+    priceUsd: "Cijena (USD)",
+    priceChange24h: "Promjena cijene (24 h)",
+    marketCapUsd: "Tržišna kapitalizacija (USD)",
+    height: "Visina bloka",
+    difficulty: "Težina",
+    totalDifficulty: "Ukupni rad",
+    blockTime: "Vrijeme bloka",
+    gasPrice: "Preporučena cijena gasa",
+    blockFullness: "Popunjenost blokova (24 h)",
+    hashrate: "Hashrate",
+    era: "Era",
+    blocksToNextEra: "Blokova do sljedećeg smanjenja",
+    daysToNextEra: "Dana do sljedećeg smanjenja (procjena)",
+    blockReward: "Nagrada za blok",
+    supply: "Ponuda",
+    supplyCapShare: "Izdani udio najveće ponude",
+    workShareOfEthFreeze: "Rad prema 58,75 ZH na kojima je Ethereum stao",
+    transactions24h: "Transakcije (24 h)",
+    transactionsTotal: "Ukupno transakcija",
+    addresses: "Adrese",
+    nodes: "Čvorovi",
+    daysSinceGenesis: "Dana od genesisa",
+    nodeCountries: "Zemlje s čvorovima",
+    nodeVersions: "Pokrenuta izdanja klijenata",
+  },
+  figureTitle: {
+    fetched: "{source}, dohvaćeno {time}",
+    stale: ", zadnja ispravna vrijednost, izvor se od tada nije javio",
+  },
+  listSeparator: ", ",
+  search: {
+    heading: "Istražite Classic",
+    examples: [
+      "core-geth",
+      "koliko potvrda",
+      "novčanici",
+      "rudarski poolovi",
+      "code is law",
+      "dokaz rada",
+      "MetaMask",
+    ],
+    example: "Pokušajte „core-geth” ili „koliko potvrda”",
+    more: [
+      "ECIP-1017",
+      "Etchash",
+      "hard fork",
+      "monetarna politika",
+      "testne mreže",
+      "napad 51%",
+      "preglednici blokova",
+      "hardverski novčanik",
+    ],
+    chipsLabel: "Primjeri pretraživanja",
+  },
+  doors: {
+    heading: "Počnite ovdje",
+    setup: {
+      title: "Postavite novčanik",
+      text: "Web, mobilni i hardverski novčanici koji čuvaju ETC.",
+    },
+    get: { title: "Nabavite ETC", text: "Mjenjačnice i usluge zamjene koje nude ETC." },
+    node: {
+      title: "Pokrenite čvor",
+      text: "Core-Geth, Besu i drugi klijenti s njihovim načinima sinkronizacije.",
+    },
+    build: {
+      title: "Gradite",
+      text: "Isti EVM i isti alati. Postavite ugovore pomoću Hardhata ili Foundryja.",
+    },
+    mine: { title: "Rudarite ETC", text: "Poolovi, softver i hardver za rudarenje s Etchashom." },
+    faqs: {
+      title: "Pročitajte česta pitanja",
+      text: "Odgovori za korisnike, ulagače, rudare i programere.",
+    },
+    why: {
+      title: "Saznajte zašto ETC",
+      text: "Odakle dolazi, čemu služi decentralizacija i zašto Code is Law.",
+    },
+    timeline: {
+      title: "Pogledajte vremensku crtu",
+      text: "Nadogradnje i veliki događaji od 2014. te forkovi koji tek dolaze.",
+    },
+    community: {
+      title: "Pridružite se zajednici",
+      text: "Kanali za razgovor, timovi koji rade i događaji na koje možete otići.",
+    },
+  },
+  activity: {
+    heading: "Najnovije aktivnosti",
+    all: "Sve vijesti",
+  },
+  principles: {
+    heading: "Za što se Ethereum Classic zalaže",
+    plinth: {
+      title: "Dokaz rada",
+      text: "Proof of Work veže Ethereum Classic uz fizičku stvarnost. Rudari troše energiju da dodaju svaki blok, uz [[najveći hashrate]] od svih EVM blockchaina.",
+    },
+    sword: {
+      title: "Pametni ugovori",
+      text: "Pametni ugovori sami provode svoje uvjete. Izvršavaju se točno onako kako su programirani, bez zastoja, cenzure ili uplitanja trećih strana. [[Kod, novčanici i alati napisani za Ethereum]] većinom su kompatibilni.",
+    },
+    scales: {
+      title: "Zdrav novac",
+      text: "Kao i Bitcoin, Ethereum Classic odmjerava nove kovanice po fiksnom rasporedu. Nagrada po bloku pada za 20% svakih pet milijuna blokova, pa [[ponuda nikad neće prijeći oko 210,7 milijuna ETC]].",
+    },
+    blindfold: {
+      title: "Neutralnost protokola",
+      text: "Izgrađen na cypherpunk načelima, protokol je slijep na to tko ste. [[Ista pravila vrijede za sve]], a Ethereum Classic ih se držao i 2016., kad je Ethereum promijenio stanje da vrati sredstva iz The DAO. Code is Law.",
+    },
+    decade: "Više od desetljeća",
+    decadeLine:
+      "U {years} godina {genesis} rudari su s {hashes} hasheva osigurali {tx} transakcija u {blocks} blokova.",
+    decadeShort:
+      "U {years} godina {genesis} rudari su s {hashes} hasheva osigurali {blocks} blokova.",
+    genesis: "od genesisa",
+  },
+  circuit: {
+    heading: "Vremenska crta",
+    sub: "Glavni događaji u povijesti Ethereum Classica, od genesisa do danas.",
+    more: "Više o Classicu",
+    hashrateUnit: "TH/s",
+    intro:
+      "Ethereum Classic nacrtan kao tiskana pločica. Ethereum odlazi na bloku 1.920.000, svaki napad od 51% odvaja se i udara u trag, a nadogradnje koje je Ethereum Classic preuzeo od Ethereuma prelaze preko kao kratkospojnici.",
+    hashrateAlt:
+      "Hashrate od oko {from} {unit} u {fromYear}. do {to} {unit} u {toYear}., s vrhuncem od {peak} {unit} u razdoblju {peakMonth}.",
+    hashratePeak: "Vrhunac {value} {unit}",
+    hashrateStart: "Hashrate {value} {unit}",
+    block: (n: string) => `blok ${n}`,
+    range: (from: string, to: string) => `od ${from} do ${to}`,
+    secondWave: "Drugi val napada od 51%",
+    era: (n: number) => `${n - 1}. smanjenje nagrade`,
+    reward: (reward: string) => `${reward} ETC`,
+    expected: (date: string) => `očekuje se oko ${date}`,
+    head: "Blok {n}",
+    headLine: "još se crta, jedan blok otprilike svakih {seconds} sekundi",
+    now: "sada",
+  },
+  numbers: {
+    heading: "Lanac u brojkama",
+    trend: "{change} u {days} dana",
+    more: "Više statistike",
+    mapLink: "Gdje mreža radi, na stranici statistike",
+  },
+  network: {
+    heading: "Gdje mreža radi",
+    lead: "Čvorova: {nodes}, zemalja: {countries}.",
+    mapLabel:
+      "Karta svijeta u točkama s jednim krugom po zemlji, čija je površina razmjerna broju čvorova u njoj. Najviše čvorova radi u ovim zemljama: {list}.",
+    country: "{name} {n}",
+    countriesLabel: "Zemlje s najviše čvorova",
+    regionsLabel: "Čvorovi po kontinentima",
+    regions: {
+      europe: "Europa",
+      asia: "Azija",
+      northAmerica: "Sjeverna Amerika",
+      southAmerica: "Južna Amerika",
+      africa: "Afrika",
+      oceania: "Oceanija",
+    },
+    clientsHeading: "Raznolikost klijenata",
+    otherClients: "Drugi softver",
+    clientsLink: "Usporedite klijente",
+    releasesHeading: "Izdanja klijenta {client}",
+    releasesText:
+      "Izdanja koja prijavljuju čvorovi klijenta {client}. Imenovane inačice umjesto broja verzije nose ime svog operatera.",
+    otherReleases: "Druga izdanja",
+    namedBuilds: "Imenovane inačice",
+  },
+};

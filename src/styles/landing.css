@@ -1,0 +1,24 @@
+:root[data-page="landing"] {
+  --page-max-xl: 1920px;
+  --gutter-base: 16px;
+  --gutter: max(var(--gutter-base), calc((100vw - var(--page-max-xl)) / 2));
+  --hold: 70svh;
+  --hero-logo-top: 32px;
+  --hero-logo-size: min(21px, 4.6vw);
+  --marquee-height: 44px;
+  --marquee-clear: calc(var(--marquee-height) + 5.25rem);
+}
+
+@media (min-width: 760px) {
+  :root[data-page="landing"] {
+    --gutter-base: 32px;
+    --hold: 40svh;
+    --hero-logo-top: min(48px, 8svh);
+    --hero-logo-size: min(40px, 7svh);
+  }
+}
+@media (min-width: 1200px) {
+  :root[data-page="landing"] {
+    --gutter-base: 64px;
+  }
+}

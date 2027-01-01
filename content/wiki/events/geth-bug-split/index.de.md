@@ -1,0 +1,11 @@
+---
+title: Geth-Bug spaltet die ETC-Chain
+summary: Am 2021-09-03 spaltete der Konsensfehler in go-ethereum, der eine Woche zuvor Ethereum gespalten hatte, auch Ethereum Classic, wodurch ungepatchte Nodes mit Core-Geth v1.12.0 und etwa 20 % der Hashrate auf der falschen Chain landeten.
+aliases: [CVE-2021-39137]
+caption: Der Geth-Exploit lässt ungepatchte Core-Geth-Nodes auf einer Minderheitschain zurück.
+translation: machine
+---
+
+Ein Speicherfehler (Memory Corruption) in der EVM von Geth, CVE-2021-39137, führte dazu, dass verwundbare Nodes für eine speziell konstruierte Transaktion eine andere State Root berechneten. Er wurde am 2021-08-27 ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)) bei Ethereum in Block 13107518 ausgenutzt, wobei sich eine Minderheitschain abspaltete ([GitHub-Sicherheitshinweis](https://github.com/advisories/GHSA-9856-9gg9-qcmq)). [[core-geth]] lieferte den Fix noch am selben Tag in v1.12.1 aus, das „eine kritische Sicherheitslücke für alle unterstützten Netzwerke behebt“ ([Core-Geth](https://github.com/etclabscore/core-geth/releases/tag/v1.12.1)). Im zugehörigen Pull Request hieß es, die Änderung „behebt das EVM-Problem, das den Split im Mainnet verursacht hat“ ([Core-Geth](https://github.com/etclabscore/core-geth/pull/407)).
+
+Am 2021-09-03 erreichte der Exploit Ethereum Classic. [[stevan-lohja]] schrieb, dass „~20 % der Hashrate des ETC-Mainnets weggefallen“ seien, was er auf Miner und Pools mit dem ungepatchten Core-Geth v1.12.0 zurückführte. Betreiber von Core-Geth mussten auf v1.12.1 oder neuer wechseln. Betreiber von Hyperledger Besu nicht, da „die Schwachstelle spezifisch für Go-Ethereum-Distributionen ist“. [[blockscout]], Ethercluster und [[expedition-explorer]] blieben auf der richtigen Chain, und in einem Nachtrag zum Beitrag hieß es, das Netzwerk habe sich „innerhalb von 48 Stunden seit dem Einsatz des Geth-Exploits erholt“ ([Stevan Lohja](https://medium.com/@stevanlohja/ethereum-classic-chain-split-announcement-sept-03-2021-e5168e752305)). Die tägliche Ausgabe neuer Coins fiel auf 20.300 ETC, den niedrigsten Stand seit zwei Monaten ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)).

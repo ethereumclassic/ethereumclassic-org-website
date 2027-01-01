@@ -1,0 +1,70 @@
+---
+// Without JS the search function fills data-search-server and finds its end by the first
+// </div>, so the block must hold no other. It replaces the block whole, so spacing is on the
+// wrapper.
+
+import { ExploreSearch, exploreStrings } from "../../components/search/ExploreSearch";
+import { duckDuckGoUrl } from "../../components/search/search-model";
+import { startLink, startList } from "../../components/search/start-links";
+import { searchStrings } from "../../components/search/strings";
+import { getGraph } from "../../graph/index";
+import { landingUi } from "../../i18n/landing";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import Page from "../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const s = uiPages(locale).search.start;
+const everyPage = Object.keys(import.meta.glob("./sitemap/a-z.astro")).length > 0;
+const graph = await getGraph();
+const hub = (id: string, label: string) => {
+  const node = graph.node(id);
+  return node ? [{ href: graph.url(node, locale), label }] : [];
+};
+const start = [
+  { href: localizePath("/explore/", locale), label: s.wiki },
+  ...hub("ecips", s.ecips),
+  { href: localizePath("/news/", locale), label: s.news },
+  ...hub("faqs", s.faqs),
+  ...(everyPage ? [{ href: localizePath("/sitemap/a-z/", locale), label: s.all }] : []),
+];
+---
+
+<Page shape="narrow" title={pageTitle(t.search.title, t)} description={t.search.description} locale={locale} headerSearch={false}>
+  <div data-search-page class="group/search pt-v-6 md:pt-v-10">
+    <ExploreSearch
+      client:load
+      variant="page"
+      headingLevel={1}
+      action={localizePath("/search/", locale)}
+      explorers={localizePath("/explorers/", locale)}
+      strings={searchStrings(t)}
+      explore={exploreStrings(landingUi(locale))}
+      slashKey
+    />
+    <div class="mx-auto mt-v-5 max-w-panel">
+      <div data-search-server>
+        <noscript>
+          <p class="mt-0 mb-v-2 text-copy">{t.search.noScript}</p>
+          <ul>
+            <li><a href={localizePath("/explore/", locale)}>{t.nav.explore}</a></li>
+            <li><a href={localizePath("/news/", locale)}>{t.nav.news}</a></li>
+            <li><a href={duckDuckGoUrl("")}>{t.search.duckDuckGo}</a></li>
+          </ul>
+        </noscript>
+      </div>
+    </div>
+    <nav aria-label={uiPages(locale).search.startLabel} data-search-start class="mx-auto mt-v-6 max-w-panel group-has-[[data-search-status]:not([data-search-status=empty])]/search:hidden group-has-[[data-explorer-hint]]/search:hidden">
+      <ul class={startList}>
+        {start.map((l) => <li class="m-0"><a href={l.href} class={startLink}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</Page>

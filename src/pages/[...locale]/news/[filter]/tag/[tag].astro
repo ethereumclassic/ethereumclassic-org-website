@@ -1,0 +1,19 @@
+---
+
+import NewsPage from "../../../../../components/news/NewsPage.astro";
+import { localeItemPaths } from "../../../../../i18n/static-paths";
+import { newsPageKey } from "../../../../../layouts/cache-key";
+import { newsTagPages } from "../../../../../layouts/news-data";
+
+export async function getStaticPaths() {
+  return localeItemPaths(
+    newsTagPages,
+    (page) => ({ filter: page.view, tag: page.tag }),
+    (page, locale) => newsPageKey(locale, { view: page.view, tag: page.tag }),
+  );
+}
+
+const { locale, item } = Astro.props;
+---
+
+<NewsPage locale={locale} view={item.view} tag={item.tag} />

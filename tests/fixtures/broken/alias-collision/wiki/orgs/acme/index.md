@@ -1,0 +1,4 @@
+---
+title: Acme
+aliases: [Widget]
+---

@@ -1,0 +1,30 @@
+---
+
+import { sitemapViews } from "../../../components/sitemap/views";
+import FilterTabs from "../../../components/ui/FilterTabs.astro";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { linkQuiet } from "../../../components/ui/primitives";
+import AToZ from "../../../components/wiki/AToZ.astro";
+import { fill, formatCount } from "../../../i18n/format";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiWiki } from "../../../i18n/ui-wiki";
+import Page from "../../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+const { entities, types, tabs } = await sitemapViews(locale, "az");
+---
+
+<Page shape="wide" title={pageTitle(w.all.title, t)} description={w.all.description} locale={locale} hooks={{ "data-sitemap": "az", "data-stub-dotted": "", "data-az": "" }} childRow={false}>
+  <PageHeader slot="header" title={t.footer.sitemap} dek={fill(w.all.dek, { n: formatCount(entities, locale), types })} locale={locale}>
+    <a slot="meta" href="/sitemap-index.xml" class={linkQuiet} data-sitemap-xml>{t.sitemap.xml}</a>
+  </PageHeader>
+  <FilterTabs tabs={tabs} label={t.sitemap.views.label} locale={locale} class="mt-0 mb-v-6" />
+  <AToZ locale={locale} />
+</Page>

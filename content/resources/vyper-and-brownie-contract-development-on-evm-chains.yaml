@@ -1,0 +1,6 @@
+title: Vyper and Brownie Contract Development on EVM Chains
+url: https://medium.com/ethereum-classic/vyper-and-brownie-contract-development-on-evm-chains-85ba7fa2feef
+kind: article
+summary: To celebrate integration of ETC with Vyper, we decided to build a smart contract for Vyper to deploy to ETC.
+about: [development-guides]
+tags: [getting-started]

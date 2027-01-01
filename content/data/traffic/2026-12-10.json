@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-10",
+  "pageViews": 104745,
+  "visitors": 13234,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 66454
+    },
+    {
+      "path": "/",
+      "count": 4786
+    },
+    {
+      "path": "/news/",
+      "count": 511
+    },
+    {
+      "path": "/blog/2026-10-28-run-your-own-etc-node-part-2-run-core-geth-with-docker/",
+      "count": 448
+    },
+    {
+      "path": "/blog/2026-11-18-run-your-own-etc-node-part-3-download-the-core-geth-binary/",
+      "count": 442
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 352
+    },
+    {
+      "path": "/services/",
+      "count": 336
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 313
+    },
+    {
+      "path": "/community/events/",
+      "count": 306
+    },
+    {
+      "path": "/blog/2026-12-05-security-advisory-website-build-pipeline-incident/",
+      "count": 200
+    },
+    {
+      "path": "/development/",
+      "count": 159
+    },
+    {
+      "path": "/services/apps/",
+      "count": 116
+    },
+    {
+      "path": "/community/channels/",
+      "count": 99
+    },
+    {
+      "path": "/zh/",
+      "count": 95
+    },
+    {
+      "path": "/knowledge/history/",
+      "count": 87
+    },
+    {
+      "path": "/ar/services/apps/",
+      "count": 84
+    },
+    {
+      "path": "/el/services/apps/",
+      "count": 80
+    },
+    {
+      "path": "/knowledge/foundation/",
+      "count": 79
+    },
+    {
+      "path": "/tr/services/apps/",
+      "count": 78
+    },
+    {
+      "path": "/es/",
+      "count": 77
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 98414
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 899
+    },
+    {
+      "referrer": "google.com",
+      "count": 107
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 17
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 17
+    },
+    {
+      "referrer": "codeislaw.us",
+      "count": 13
+    },
+    {
+      "referrer": "t.co",
+      "count": 12
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 12
+    },
+    {
+      "referrer": "ledgerbrain.io",
+      "count": 10
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 8
+    },
+    {
+      "referrer": "coingecko.com",
+      "count": 8
+    },
+    {
+      "referrer": "coinlore.com",
+      "count": 7
+    },
+    {
+      "referrer": "bing.com",
+      "count": 6
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 6
+    },
+    {
+      "referrer": "peer.yacy.space",
+      "count": 3
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 3
+    },
+    {
+      "referrer": "jb51.net",
+      "count": 2
+    },
+    {
+      "referrer": "gtpool.io",
+      "count": 2
+    },
+    {
+      "referrer": "12panelnow.com",
+      "count": 2
+    },
+    {
+      "referrer": "figment.io",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.vscode/sftp.json",
+      "count": 149
+    },
+    {
+      "path": "/page-data/rss.xml/page-data.json",
+      "count": 135
+    },
+    {
+      "path": "/.well-known/security.txt",
+      "count": 112
+    },
+    {
+      "path": "/bug-bounty",
+      "count": 103
+    },
+    {
+      "path": "/security.txt",
+      "count": 103
+    },
+    {
+      "path": "/bugbounty",
+      "count": 103
+    },
+    {
+      "path": "/security",
+      "count": 103
+    },
+    {
+      "path": "/vulnerability-disclosure",
+      "count": 102
+    },
+    {
+      "path": "/responsible-disclosure",
+      "count": 102
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 90
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 78
+    },
+    {
+      "path": "/robots.txt",
+      "count": 72
+    },
+    {
+      "path": "/Alvin9999/https/fanfan1.net/daohang/",
+      "count": 37
+    },
+    {
+      "path": "/manyvoices/zh",
+      "count": 37
+    },
+    {
+      "path": "/manyvoices",
+      "count": 37
+    },
+    {
+      "path": "/officialsite",
+      "count": 37
+    },
+    {
+      "path": "/assets/fire_admin/images/logo.png",
+      "count": 35
+    },
+    {
+      "path": "/assets/images/logo-cn-vpnweb.png",
+      "count": 35
+    },
+    {
+      "path": "/favicon.png",
+      "count": 35
+    },
+    {
+      "path": "/theme/Bob-Theme-Argon/favicon.ico",
+      "count": 34
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 34548
+    },
+    {
+      "country": "DE",
+      "count": 17331
+    },
+    {
+      "country": "GB",
+      "count": 10766
+    },
+    {
+      "country": "CN",
+      "count": 9545
+    },
+    {
+      "country": "CA",
+      "count": 8280
+    },
+    {
+      "country": "NL",
+      "count": 5029
+    },
+    {
+      "country": "SG",
+      "count": 3111
+    },
+    {
+      "country": "SC",
+      "count": 2946
+    },
+    {
+      "country": "JP",
+      "count": 2468
+    },
+    {
+      "country": "AT",
+      "count": 2281
+    },
+    {
+      "country": "FR",
+      "count": 1645
+    },
+    {
+      "country": "CZ",
+      "count": 1286
+    },
+    {
+      "country": "KR",
+      "count": 819
+    },
+    {
+      "country": "BR",
+      "count": 815
+    },
+    {
+      "country": "HK",
+      "count": 314
+    },
+    {
+      "country": "IR",
+      "count": 216
+    },
+    {
+      "country": "ID",
+      "count": 203
+    },
+    {
+      "country": "RU",
+      "count": 166
+    },
+    {
+      "country": "IN",
+      "count": 158
+    },
+    {
+      "country": "TR",
+      "count": 152
+    },
+    {
+      "country": "AR",
+      "count": 149
+    },
+    {
+      "country": "MX",
+      "count": 127
+    },
+    {
+      "country": "UA",
+      "count": 104
+    },
+    {
+      "country": "RO",
+      "count": 103
+    },
+    {
+      "country": "PK",
+      "count": 100
+    },
+    {
+      "country": "SA",
+      "count": 98
+    },
+    {
+      "country": "PH",
+      "count": 94
+    },
+    {
+      "country": "VN",
+      "count": 92
+    },
+    {
+      "country": "MY",
+      "count": 91
+    },
+    {
+      "country": "BD",
+      "count": 82
+    },
+    {
+      "country": "ES",
+      "count": 75
+    },
+    {
+      "country": "TH",
+      "count": 71
+    },
+    {
+      "country": "AU",
+      "count": 69
+    },
+    {
+      "country": "CO",
+      "count": 69
+    },
+    {
+      "country": "VE",
+      "count": 67
+    },
+    {
+      "country": "AE",
+      "count": 57
+    },
+    {
+      "country": "PL",
+      "count": 53
+    },
+    {
+      "country": "MA",
+      "count": 52
+    },
+    {
+      "country": "ZA",
+      "count": 50
+    },
+    {
+      "country": "IQ",
+      "count": 49
+    },
+    {
+      "country": "KZ",
+      "count": 48
+    },
+    {
+      "country": "PY",
+      "count": 46
+    },
+    {
+      "country": "XK",
+      "count": 41
+    },
+    {
+      "country": "UZ",
+      "count": 40
+    },
+    {
+      "country": "IT",
+      "count": 40
+    },
+    {
+      "country": "TW",
+      "count": 38
+    },
+    {
+      "country": "IE",
+      "count": 36
+    },
+    {
+      "country": "EC",
+      "count": 35
+    },
+    {
+      "country": "DZ",
+      "count": 32
+    },
+    {
+      "country": "IL",
+      "count": 32
+    }
+  ],
+  "bandwidth": 10728248706
+}

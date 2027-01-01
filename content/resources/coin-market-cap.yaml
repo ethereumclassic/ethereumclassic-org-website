@@ -1,0 +1,5 @@
+title: Coin Market Cap
+url: https://coinmarketcap.com/currencies/ethereum-classic/
+kind: tool
+about: [developer-tools, coinmarketcap-markets-list]
+tags: [price-sources]

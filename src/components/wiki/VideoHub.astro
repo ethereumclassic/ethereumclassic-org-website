@@ -1,0 +1,71 @@
+---
+
+import { contentRoot } from "../../content-root";
+import { getIndex } from "../../graph/index-scan";
+import { fill, formatCount } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import type { HubProps } from "../../layouts/hub-data";
+import { type NewsEntry, videoRecords } from "../../layouts/news-data";
+import { newsTagRoute, servedForm, shownTags } from "../../legacy/routes";
+import { videoCardProps } from "../news/video-cards";
+import { Card } from "../ui/Card";
+import { MoreLink } from "../ui/MoreLink";
+import { Collection, cx, linkTitle, rowRule } from "../ui/primitives";
+import { sectionHeading } from "./EntityParts";
+import { InlineMarkdown } from "./inline-markdown";
+
+interface Props {
+  hub: HubProps;
+  locale: string;
+}
+
+const { hub, locale } = Astro.props;
+const t = ui(locale);
+const stream = await videoRecords(locale);
+const byKey = new Map(stream.map((e) => [e.item.key, e]));
+const entries = (items: HubProps["featured"]): NewsEntry[] =>
+  items.flatMap((i) => byKey.get(i.key) ?? []);
+const featured = entries(hub.featured.filter((f) => f.kind === "video"));
+const tags = shownTags(await getIndex(contentRoot()), "videos");
+const href = (route: string) => localizePath(servedForm(route), locale);
+const categories = hub.sections.flatMap((s) =>
+  s.tag && tags.has(s.tag)
+    ? [{ ...s, href: href(newsTagRoute("videos", s.tag)), count: entries(s.items).length }]
+    : [],
+);
+---
+
+{
+  featured.length > 0 && (
+    <section data-section="featured-videos">
+      <h2 id="featured" class={sectionHeading}>{t.entity.featured}</h2>
+      <Collection count={featured.length} layout="grid" breakout={false} maxCols={3}>
+        {featured.map((e) => (
+          <Card {...videoCardProps(e, true)} />
+        ))}
+      </Collection>
+    </section>
+  )
+}
+<section data-section="hub" data-video-categories>
+  <h2 class={sectionHeading}>{t.entity.categories}</h2>
+  <ul class="m-0 list-none p-0">
+    {
+      categories.map((c) => (
+        <li id={c.id} class={cx("m-0 scroll-mt-[calc(var(--spacing-header)+1.5rem)] py-line-y", rowRule)}>
+          <a href={c.href} class={cx("text-ui font-medium", linkTitle)}>{c.title}</a>
+          <data value={c.count} class="ms-1.5 font-mono text-meta text-dim">{formatCount(c.count, locale)}</data>
+          {c.description && (
+            <p data-section-description class="m-0 max-w-measure text-small text-dim">
+              <InlineMarkdown text={c.description} />
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <MoreLink href={href("/news/videos")} className="mt-v-4">
+    {fill(t.entity.showAll, { n: formatCount(stream.length, locale) })}
+  </MoreLink>
+</section>

@@ -1,0 +1,9 @@
+---
+---
+
+<script>
+  import { $live } from "../../stores/live";
+  import { showReleases } from "../../pqai/releases";
+
+  $live.subscribe((doc) => showReleases(document, doc?.releases));
+</script>

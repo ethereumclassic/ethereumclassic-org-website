@@ -1,0 +1,4 @@
+- { person: meowsbits, role: author, origin: git, hash: 81655f }
+- { person: r0n1n, role: editor, from: 2020-10-28, to: 2020-10-28, edits: 1, origin: git, hash: 2ab239 }
+- { person: istora-mandiri, role: editor, from: 2022-03-03, to: 2022-03-03, edits: 1, origin: git, hash: 0eb731 }
+- { person: meowsbits, role: editor, origin: git, hash: 0001ba }

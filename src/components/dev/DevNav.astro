@@ -1,0 +1,14 @@
+---
+
+import FilterTabs from "../ui/FilterTabs.astro";
+import { type LabId, labs } from "./paths";
+
+interface Props {
+  current: LabId;
+}
+
+const { current } = Astro.props;
+const tabs = labs.map((lab) => ({ label: lab.label, href: lab.path, current: lab.id === current }));
+---
+
+<FilterTabs tabs={tabs} label="Dev" locale="en" class="mt-v-6 mb-v-10" />

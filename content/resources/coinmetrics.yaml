@@ -1,0 +1,5 @@
+title: CoinMetrics
+url: https://coinmetrics.io/charts/#assets=etc
+kind: tool
+summary: Detailed historical data covering a number of metrics such as price, hashrate, address count, transaction count, etc.
+about: [network-monitors]

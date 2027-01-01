@@ -1,0 +1,6 @@
+title: Sidekik
+url: https://sidekik.xyz/
+kind: tool
+summary: Debug, test, and grok smart contracts with a visual UI that lets you interact with local or deployed EVM-based smart contracts.
+about: [developer-tools]
+tags: [development-experience]

@@ -1,0 +1,17 @@
+---
+
+import { ui } from "../../i18n/ui";
+import type { SeriesProps } from "../../layouts/entity-data";
+import { linkAccent } from "./primitives";
+
+interface Props {
+  series: SeriesProps;
+  locale: string;
+}
+
+const { series, locale } = Astro.props;
+const intro = series.part === 0;
+const [before = "", after = ""] = intro ? ui(locale).entity.seriesIntro.split("{series}") : [];
+---
+
+<span data-series={series.id} data-series-part={series.part}>{before}<a href={series.href} data-series-link class={linkAccent}>{intro ? series.title : `${series.title} #${series.part}`}</a>{after}</span>

@@ -1,0 +1,6 @@
+title: Google News search for "Ethereum Classic"
+kind: google-news
+url: https://news.google.com/rss/search?q=%22Ethereum+Classic%22&hl=en-US&gl=US&ceid=US:en
+trusted: false
+since: 2026-10-01
+enabled: false

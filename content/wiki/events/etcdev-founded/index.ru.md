@@ -1,0 +1,12 @@
+---
+title: Образование ETCDEV
+summary: 2017-02-20 давние участники разработки ETC во главе с Игорем Артамоновым объединились в команду ETCDEV, которая затем работала над ETC Geth, кошельком Emerald, монетарной политикой ECIP-1017 и SputnikVM.
+caption: Давние участники ETC берут новое имя, ETCDEV Team.
+translation: machine
+---
+
+Хронология на ethereumclassic.org датирует это изменение 2017-02-20, когда «команда давних участников и волонтёров ETC проводит ребрендинг в команду ETCDEV» ([хронология](https://github.com/ethereumclassic/ethereumclassic.github.io/blob/master/content/knowledge/history/timeline.yaml)). В книге Mastering Ethereum указан тот же день и сказано, что «формируется ETCDEVTeam во главе с одним из первых разработчиков ETC Игорем Артамоновым» ([Mastering Ethereum](https://github.com/ethereumbook/ethereumbook/blob/first_edition_first_print/appdx-forks-history.asciidoc)). В декабре 2016 года [[igor-artamonov]] значился среди докладчиков лондонского мероприятия о монетарной политике как технический директор Classic Development Labs ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-12-04-monetary-policy-event)).
+
+Сайт команды etcdevteam.com заработал не позднее 2017-02-23. Classic Ether назвал Артамонова техническим директором, Паскаля де Клоэ программистом на Go, Дмитрия Уланова и Стюарта Маккензи программистами на Rust, а участника [[matthew-mazur]], автора предложения о монетарной политике [[ecip-1017]], стратегическим аналитиком. Советниками были Автар Сехра, Элейн Оу, [[arvicco]] и [[cody-burns]]. На сайте описывались новая Ethereum Virtual Machine на Rust, настольный кошелёк и SDK под кодовым названием Emerald, ставшие проектом [[emerald-wallet]], тестирование ECIP-1017 и ETC Geth ([Classic Ether](https://medium.com/@classicether/etcdev-team-launches-homepage-at-etcdevteam-com-c6d4ef80469a), [рассылка](https://ethereumclassic.org/blog/2017-03-02-newsletter)). [[wei-tang]] и [[meowsbits]] присоединились в апреле 2017 года, о чём сообщал еженедельный отчёт, где речь шла и о SputnikVM ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-04-19-newsletter)).
+
+Через девять дней после даты из хронологии ETCDEV опубликовала совместное заявление о монетарной политике ([[monetary-policy-statement]]). Команда закрылась 2018-12-03, когда Артамонов написал, что «ETCDEV не может продолжать работу в нынешней ситуации» ([Crypto Briefing](https://cryptobriefing.com/etcdev-ethereum-classic/), [[etcdev-shutdown]]).

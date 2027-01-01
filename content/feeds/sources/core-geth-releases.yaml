@@ -1,0 +1,6 @@
+title: Core-Geth releases
+kind: github-releases
+repo: etclabscore/core-geth
+trusted: true
+about: [core-geth]
+since: 2026-01-01

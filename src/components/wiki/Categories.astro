@@ -1,0 +1,37 @@
+---
+
+import { formatCount } from "../../i18n/format";
+import type { Category } from "../../layouts/categories";
+import { CategoryIcon } from "../ui/CategoryIcon";
+import { cx, focusRing, groupMark, groupTitle } from "../ui/primitives";
+
+interface Props {
+  items: Category[];
+  locale: string;
+  top?: boolean;
+}
+
+const { items, locale, top = false } = Astro.props;
+const line = "group flex items-baseline gap-2 no-underline";
+---
+
+<ul data-categories={top ? "" : undefined} class={cx("m-0 list-none p-0", top ? "columns-[15rem] gap-x-10" : "ps-6")}>
+  {
+    items.map((item) => {
+      const Line = item.href ? "a" : "span";
+      return (
+        <li data-category={item.key} class={cx("m-0", top && "break-inside-avoid pb-v-6")}>
+          <Line
+            href={item.href}
+            class={cx(line, item.href && focusRing, top ? "border-t border-line py-v-2 text-ui font-medium" : "py-v-1 text-small")}
+          >
+            <CategoryIcon name={item.icon} className={item.href ? groupMark : "text-dim"} />
+            <span class={cx("min-w-0 flex-1", item.href ? groupTitle : "text-head")}>{item.title}</span>
+            {item.pages > 0 && <data value={item.pages} class="font-mono text-meta font-normal text-dim">{formatCount(item.pages, locale)}</data>}
+          </Line>
+          {item.children.length > 0 && <Astro.self items={item.children} locale={locale} />}
+        </li>
+      );
+    })
+  }
+</ul>

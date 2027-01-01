@@ -1,0 +1,33 @@
+{
+  "apiVersion": 200,
+  "candidatesTotal": 8,
+  "hashrate": 67241693018869,
+  "immatureTotal": 37,
+  "luck": 0.26,
+  "maturedTotal": 2227797,
+  "minersTotal": 1604,
+  "nodes": [
+    {
+      "avgBlockTime": "13.03",
+      "dagSize": "4672451968",
+      "difficulty": "2321288914539412",
+      "epoch": "429",
+      "height": "25767670",
+      "height_eu4": "25767670",
+      "height_eu5": "25767670",
+      "lastBeat": "1795134703",
+      "name": "etc_pplns",
+      "networkhashps": "178183758552248"
+    }
+  ],
+  "now": 1795134706415,
+  "stats": {
+    "eu4_sessions": 8833,
+    "eu5_sessions": 7540,
+    "eu_sessions": 8181,
+    "lastBlockFound": 1795134699,
+    "nShares": 50000,
+    "roundShares": 6150393167872
+  },
+  "workersTotal": 7240
+}

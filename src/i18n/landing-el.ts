@@ -1,0 +1,205 @@
+import type { LandingStrings } from "./landing";
+
+const ordinals = ["Πρώτη", "Δεύτερη", "Τρίτη", "Τέταρτη", "Πέμπτη", "Έκτη", "Έβδομη", "Όγδοη"];
+
+export const landing: LandingStrings = {
+  title: "Code is Law",
+  wordmark: "Ethereum Classic",
+  start: "Συνέχεια",
+  description:
+    "Ethereum Classic, η αρχική αλυσίδα του Ethereum. Απόδειξη εργασίας, έξυπνα συμβόλαια, σταθερή προσφορά και ένα πρωτόκολλο που δεν διαλέγει νικητές.",
+  statueLabel:
+    "Η Θέμιδα σχεδιασμένη με πράσινες κουκκίδες. Στην αρχή φαίνεται ολόκληρο το άγαλμα, και η κύλιση πλησιάζει το ένα μέρος της μετά το άλλο.",
+  statueCredit: "Μοντέλο αγάλματος από το Lady Justice του SR_STUDIO, CC BY 4.0",
+  statueCreditUrl:
+    "https://sketchfab.com/3d-models/lady-justice-with-scales-and-sword-3845e08853de4572960763b59f37890f",
+  marquee: {
+    label: "Στοιχεία δικτύου",
+    daysToNext: "περίπου {n} ημέρες ως την επόμενη μείωση",
+    ofCap: "{n} / {cap} ETC",
+    capShare: "{n}",
+    change: {
+      up: "άνοδος {pct} τοις εκατό σε 24 ώρες",
+      down: "πτώση {pct} τοις εκατό σε 24 ώρες",
+      flat: "αμετάβλητο σε 24 ώρες",
+      basis: "μεταβολή 24 ωρών σε σχέση με {time}, {source}",
+    },
+  },
+  figures: {
+    pendingTransactions: "Συναλλαγές σε αναμονή (μέσος όρος 24 ωρών)",
+    accounts: "Λογαριασμοί που έχουν στείλει συναλλαγή",
+    blockTimeMax: "Μεγαλύτερος χρόνος μπλοκ (24 ώρες)",
+    priceUsd: "Τιμή (USD)",
+    priceChange24h: "Μεταβολή τιμής (24 ώρες)",
+    marketCapUsd: "Κεφαλαιοποίηση (USD)",
+    height: "Ύψος μπλοκ",
+    difficulty: "Δυσκολία",
+    totalDifficulty: "Σωρευτική εργασία",
+    blockTime: "Χρόνος μπλοκ",
+    gasPrice: "Προτεινόμενη τιμή gas",
+    blockFullness: "Πληρότητα μπλοκ (24 ώρες)",
+    hashrate: "Ρυθμός hash",
+    era: "Εποχή",
+    blocksToNextEra: "Μπλοκ ως την επόμενη μείωση",
+    daysToNextEra: "Ημέρες ως την επόμενη μείωση (εκτίμηση)",
+    blockReward: "Ανταμοιβή μπλοκ",
+    supply: "Προσφορά",
+    supplyCapShare: "Ποσοστό του ανώτατου ορίου που έχει εκδοθεί",
+    workShareOfEthFreeze: "Εργασία σε σχέση με το πάγωμα του Ethereum στα 58,75 ZH",
+    transactions24h: "Συναλλαγές (24 ώρες)",
+    transactionsTotal: "Συνολικές συναλλαγές",
+    addresses: "Διευθύνσεις",
+    nodes: "Κόμβοι",
+    nodeCountries: "Χώρες με κόμβους",
+    nodeVersions: "Εκδόσεις clients σε λειτουργία",
+    daysSinceGenesis: "Ημέρες από το genesis",
+  },
+  figureTitle: {
+    fetched: "{source}, λήψη {time}",
+    stale: ", τελευταία έγκυρη τιμή, η πηγή δεν έχει απαντήσει από τότε",
+  },
+  listSeparator: ", ",
+  search: {
+    heading: "Εξερευνήστε το Classic",
+    examples: [
+      "core-geth",
+      "Thanos",
+      "επιβεβαιώσεις",
+      "πορτοφόλια",
+      "mining pools",
+      "code is law",
+      "Spiral",
+      "απόδειξη εργασίας",
+    ],
+    example: "Δοκιμάστε «core-geth» ή «επιβεβαιώσεις»",
+    more: [
+      "ECIP-1017",
+      "Gotham",
+      "Atlantis",
+      "Agharta",
+      "Phoenix",
+      "Mystique",
+      "MetaMask",
+      "εξόρυξη",
+      "νομισματική πολιτική",
+      "επίθεση 51%",
+      "αποκέντρωση",
+      "DAO",
+    ],
+    chipsLabel: "Παραδείγματα αναζήτησης",
+  },
+  doors: {
+    heading: "Ξεκινήστε εδώ",
+    setup: {
+      title: "Φτιάξτε πορτοφόλι",
+      text: "Πορτοφόλια web, κινητού και υλικού που κρατούν ETC.",
+    },
+    get: { title: "Αποκτήστε ETC", text: "Ανταλλακτήρια και υπηρεσίες ανταλλαγής με ETC." },
+    node: {
+      title: "Τρέξτε κόμβο",
+      text: "Core-Geth, Besu και οι άλλοι clients, με τους τρόπους συγχρονισμού τους.",
+    },
+    build: {
+      title: "Χτίστε",
+      text: "Το ίδιο EVM και τα ίδια εργαλεία. Κάντε deploy με Hardhat ή Foundry.",
+    },
+    mine: { title: "Εξορύξτε ETC", text: "Pools, λογισμικό και υλικό για εξόρυξη με Etchash." },
+    faqs: {
+      title: "Διαβάστε τις συχνές ερωτήσεις",
+      text: "Απαντήσεις για χρήστες, επενδυτές, miners και developers.",
+    },
+    why: {
+      title: "Μάθετε γιατί ETC",
+      text: "Από πού προήλθε, σε τι χρησιμεύει η αποκέντρωση και γιατί Code is Law.",
+    },
+    timeline: {
+      title: "Δείτε το χρονολόγιο",
+      text: "Αναβαθμίσεις και σημαντικά γεγονότα από το 2014, και τα forks που έρχονται.",
+    },
+    community: {
+      title: "Μπείτε στην κοινότητα",
+      text: "Κανάλια για συζήτηση, ομάδες που εργάζονται και εκδηλώσεις για να πάτε.",
+    },
+  },
+  activity: {
+    heading: "Πρόσφατη δραστηριότητα",
+    all: "Όλα τα νέα",
+  },
+  principles: {
+    heading: "Τι πρεσβεύει το Ethereum Classic",
+    plinth: {
+      title: "Απόδειξη εργασίας",
+      text: "Το Proof of Work δένει το Ethereum Classic με τη φυσική πραγματικότητα. Οι miners ξοδεύουν ενέργεια για να προσθέσουν κάθε μπλοκ, με τον [[μεγαλύτερο ρυθμό hash]] από κάθε blockchain EVM.",
+    },
+    sword: {
+      title: "Έξυπνα συμβόλαια",
+      text: "Τα έξυπνα συμβόλαια επιβάλλουν μόνα τους τους όρους τους. Εκτελούνται ακριβώς όπως προγραμματίστηκαν, χωρίς διακοπές λειτουργίας, λογοκρισία ή παρέμβαση τρίτων. [[Ο κώδικας, τα πορτοφόλια και τα εργαλεία που γράφτηκαν για το Ethereum]] είναι στην πλειονότητά τους συμβατά.",
+    },
+    scales: {
+      title: "Υγιές χρήμα",
+      text: "Όπως το Bitcoin, το Ethereum Classic μοιράζει τα νέα νομίσματα με σταθερό πρόγραμμα. Η ανταμοιβή μπλοκ μειώνεται κατά 20% κάθε πέντε εκατομμύρια μπλοκ, οπότε [[η προσφορά δεν θα ξεπεράσει ποτέ τα 210,7 εκατομμύρια ETC περίπου]].",
+    },
+    blindfold: {
+      title: "Ουδετερότητα πρωτοκόλλου",
+      text: "Χτισμένο πάνω στις αρχές των Cypherpunk, το πρωτόκολλο δεν βλέπει ποιος είστε. [[Οι ίδιοι κανόνες ισχύουν για όλους]], και το Ethereum Classic τους κράτησε το 2016, όταν το Ethereum άλλαξε την κατάσταση για να αποζημιώσει το The DAO. Code is Law.",
+    },
+    decade: "Πάνω από μια δεκαετία",
+    decadeLine:
+      "Στα {years} χρόνια {genesis}, οι miners έχουν ασφαλίσει {tx} συναλλαγές σε {blocks} μπλοκ με {hashes} hashes.",
+    decadeShort:
+      "Στα {years} χρόνια {genesis}, οι miners έχουν ασφαλίσει {blocks} μπλοκ με {hashes} hashes.",
+    genesis: "από το Genesis",
+  },
+  circuit: {
+    heading: "Χρονολόγιο",
+    sub: "Τα σημαντικότερα γεγονότα του Ethereum Classic, από το genesis έως σήμερα.",
+    more: "Περισσότερα για το Classic",
+    intro:
+      "Το Ethereum Classic σχεδιασμένο ως πλακέτα κυκλώματος. Το Ethereum φεύγει στο μπλοκ 1.920.000, κάθε επίθεση 51% διακλαδώνεται και χτυπά τη γραμμή, και οι αναβαθμίσεις που πήρε το Ethereum Classic από το Ethereum περνούν απέναντι ως καλώδια γεφύρωσης.",
+    hashrateUnit: "TH/s",
+    hashrateAlt:
+      "Ρυθμός hash από περίπου {from} {unit} το {fromYear} έως {to} {unit} το {toYear}, με κορυφή {peak} {unit} ({peakMonth}).",
+    hashratePeak: "Κορυφή {value} {unit}",
+    hashrateStart: "Ρυθμός hash {value} {unit}",
+    block: (n: string) => `μπλοκ ${n}`,
+    range: (from: string, to: string) => `${from} έως ${to}`,
+    secondWave: "Δεύτερο κύμα επιθέσεων 51%",
+    era: (n: number) => `${ordinals[n - 2] ?? `${n - 1}η`} μείωση ανταμοιβής`,
+    reward: (reward: string) => `${reward} ETC`,
+    expected: (date: string) => `εκτίμηση: ${date}`,
+    head: "Μπλοκ {n}",
+    headLine: "σχεδιάζεται ακόμη, ένα μπλοκ περίπου κάθε {seconds} δευτερόλεπτα",
+    now: "τώρα",
+  },
+  numbers: {
+    heading: "Η αλυσίδα σε αριθμούς",
+    trend: "{change} σε {days} ημέρες",
+    more: "Περισσότερα στατιστικά",
+    mapLink: "Πού τρέχει το δίκτυο, στη σελίδα στατιστικών",
+  },
+  network: {
+    heading: "Πού τρέχει το δίκτυο",
+    lead: "{nodes} κόμβοι σε {countries} χώρες.",
+    mapLabel:
+      "Παγκόσμιος χάρτης από κουκκίδες με έναν κύκλο ανά χώρα, με εμβαδόν ανάλογο με τους κόμβους της. Οι περισσότεροι κόμβοι τρέχουν σε {list}.",
+    country: "{name} {n}",
+    countriesLabel: "Χώρες με τους περισσότερους κόμβους",
+    regionsLabel: "Κόμβοι ανά ήπειρο",
+    regions: {
+      europe: "Ευρώπη",
+      asia: "Ασία",
+      northAmerica: "Βόρεια Αμερική",
+      southAmerica: "Νότια Αμερική",
+      africa: "Αφρική",
+      oceania: "Ωκεανία",
+    },
+    clientsHeading: "Ποικιλία clients",
+    otherClients: "Άλλο λογισμικό",
+    clientsLink: "Συγκρίνετε τους clients",
+    releasesHeading: "Εκδόσεις του {client}",
+    releasesText:
+      "Οι εκδόσεις που δηλώνουν οι κόμβοι {client}. Τα επώνυμα builds φέρουν το όνομα του διαχειριστή τους στη θέση της έκδοσης.",
+    otherReleases: "Άλλες εκδόσεις",
+    namedBuilds: "Επώνυμα builds",
+  },
+};

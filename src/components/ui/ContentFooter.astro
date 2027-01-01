@@ -1,0 +1,126 @@
+---
+
+import { fill } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import { editUrl as editFor, reportUrl as reportFor } from "../../links/repo";
+import type { CreditProps } from "../wiki/items";
+import { commaList, cx, disclosureInline, footRule, linkQuiet, Notice } from "./primitives";
+
+interface Props {
+  credits?: readonly CreditProps[];
+  shown?: number;
+  source?: string;
+  title?: string;
+  editUrl?: string;
+  reportUrl?: string;
+  reviewed?: string;
+  locale?: string;
+  bare?: boolean;
+}
+
+const { credits = [], shown = 2, source, title, reviewed, bare } = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const t = ui(locale).chrome;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? "https://ethereumclassic.org").href;
+const editUrl = Astro.props.editUrl ?? (source ? editFor(source) : undefined);
+const reportUrl =
+  Astro.props.reportUrl ??
+  (source ? reportFor({ title: title ?? Astro.url.pathname, url: pageUrl, source }) : undefined);
+const people = credits.filter((c, i) => credits.findIndex((d) => d.name === c.name) === i);
+const first = people.length > shown + 1 ? people.slice(0, shown) : people;
+const rest = people.slice(first.length);
+const name = (c: CreditProps) => c.name;
+const contribute = Boolean(editUrl || reportUrl);
+const slotLinks: Record<string, { href?: string; label: string; external: boolean }> = {
+  edit: { href: editUrl, label: t.contributeEdit, external: true },
+  report: { href: reportUrl, label: t.contributeReport, external: true },
+  channels: {
+    href: localizePath("/channels/", locale),
+    label: t.contributeChannels,
+    external: false,
+  },
+};
+type Part = { text: string } | { slot: string; href?: string; label: string; external: boolean };
+const parts: Part[] = t.contribute.split(/(\{\w+\})/).map((part) => {
+  const slot = /^\{(\w+)\}$/.exec(part)?.[1];
+  return slot && slotLinks[slot] ? { ...slotLinks[slot], slot } : { text: part };
+});
+const names = cx("m-0 inline list-none p-0", commaList);
+const external = cx(linkQuiet, "arrow-after");
+const face = "me-1 inline-block size-sq-glyph rounded-full bg-deep align-[-0.3em]";
+---
+
+{
+  (people.length > 0 || contribute || reviewed) && (
+    <footer
+      data-content-footer
+      data-pagefind-ignore
+      class:list={[
+        bare ? "mt-v-6" : footRule,
+        "text-meta/[1.6] text-dim",
+      ]}
+    >
+      {people.length > 0 && (
+        <div data-section="credits" class="mt-0 mb-v-2">
+          <span data-credits-lead>{t.editedBy}</span>{" "}
+          <ul class={cx(names, "text-(length:--text-ui)")}>
+            {first.map((c) => (
+              <li class="m-0 inline">
+                {c.url ? (
+                  <a href={c.url} class={linkQuiet}>
+                    {c.avatar && <img src={c.avatar.src} srcset={c.avatar.srcset} sizes={`${c.avatar.width}px`} width={c.avatar.width} height={c.avatar.height} alt="" loading="lazy" decoding="async" class={face} />}
+                    {name(c)}
+                  </a>
+                ) : (
+                  name(c)
+                )}
+              </li>
+            ))}
+          </ul>
+          {rest.length > 0 && (
+            <details data-credits-more class="inline">
+              <summary class={cx(disclosureInline, "fold-open:hidden before:content-['_']")}>
+                {fill(t.andOthers, { n: rest.length })}
+              </summary>
+              <ul class={cx(names, "before:content-[',_']")}>
+                {rest.map((c) => (
+                  <li class="m-0 inline">
+                    {c.url ? (
+                      <a href={c.url} class={linkQuiet}>
+                        {c.avatar && <img src={c.avatar.src} srcset={c.avatar.srcset} sizes={`${c.avatar.width}px`} width={c.avatar.width} height={c.avatar.height} alt="" loading="lazy" decoding="async" class={face} />}
+                        {name(c)}
+                      </a>
+                    ) : (
+                      name(c)
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      )}
+      {reviewed && (
+        <p data-reviewed class="mt-0 mb-v-2">
+          {t.lastReviewed} <time datetime={reviewed}>{reviewed}</time>
+        </p>
+      )}
+      {contribute && (
+        <Notice variant="note" lead={t.lead.contribute} data-contribute="" spacing="none" className="my-v-4">
+          {parts.map((p) =>
+            "text" in p ? (
+              p.text
+            ) : p.href ? (
+              <a href={p.href} data-contribute-link={p.slot} rel={p.external ? "noopener" : undefined} class={p.external ? external : linkQuiet}>
+                {p.label}
+              </a>
+            ) : (
+              p.label
+            ),
+          )}
+        </Notice>
+      )}
+    </footer>
+  )
+}

@@ -1,0 +1,12 @@
+---
+title: Laura Shin berichtet über den mutmaßlichen DAO-Angreifer
+summary: Am 2022-02-22, dem Erscheinungstag ihres Buchs The Cryptopians, erklärte Laura Shin, sie und ihre Quellen hätten den mutmaßlichen DAO-Angreifer identifiziert, anhand einer Spur, die mit den ETC-Tauschgeschäften des Angreifers auf ShapeShift begann. Die von ihr benannte Person bestritt das.
+caption: Eine Spur von ETC über ShapeShift führt eine Journalistin zu einem mutmaßlichen DAO-Angreifer.
+translation: machine
+---
+
+Am 2022-02-22 twitterte Laura Shin: „Mit der heutigen Veröffentlichung meines Buchs kann ich endlich bekannt geben“, dass „meine Quellen und ich glauben, die Identität des DAO-Hackers von Ethereum aus dem Jahr 2016 aufgedeckt zu haben“. Das Buch war The Cryptopians ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Gemeinsam mit dem Analyseunternehmen Chainalysis verfolgte sie die Gelder, die nach dem DAO-Hack ([[dao-hack]]) auf Ethereum Classic zurückgeblieben waren. Der Angreifer hatte ETC auf ShapeShift in Bitcoin getauscht, diese mit Wasabi gemischt und als Privacy-Coin Grin abgehoben ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Crypto Briefing bezeichnete ihre Beweise als Indizien ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)).
+
+Sie nannte eine Person, die dies bestritt. Crypto Briefing berichtete, er habe Forbes in einer E-Mail geschrieben: „Ihre Aussage und Schlussfolgerung ist sachlich falsch“ ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)). Shin sagte, er habe die versprochenen Einzelheiten nie nachgeliefert ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)).
+
+Die ShapeShift-Tauschgeschäfte waren die Auszahlung von 2016, siehe [[dao-attacker-cashout]]. Die Adresse, die CoinDesk 2016 als Aufbewahrungsort von ETC aus dem ursprünglichen DAO-Guthaben verlinkt hatte ([CoinDesk](https://www.coindesk.com/markets/2016/10/27/the-plot-thickens-as-dao-attacker-trades-stolen-funds-for-bitcoin)), hielt am 2026-11-30 noch rund 3.360.332 ETC ([Blockscout](https://etc.blockscout.com/address/0x5e8f0e63e7614c47079a41ad4c37be7def06df5a)).

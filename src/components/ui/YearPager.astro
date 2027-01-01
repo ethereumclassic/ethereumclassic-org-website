@@ -1,0 +1,47 @@
+---
+
+import { formatCount } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import { yearHeading } from "./listing";
+import { cx, linkNav } from "./primitives";
+
+interface Props {
+  years: readonly { year: string | number; href: string; current?: boolean; count?: number }[];
+  heading?: string;
+  label?: string;
+  locale?: string;
+  class?: string;
+}
+
+const { years, heading } = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const label = Astro.props.label ?? heading ?? ui(locale).chrome.years;
+const min = heading ? 1 : 2;
+---
+
+{
+  years.length >= min && (
+    <nav
+      aria-label={label}
+      data-year-pager
+      data-pagefind-ignore
+      class={cx("mt-v-10", Astro.props.class)}
+    >
+      {heading && <h2 class={cx("mt-0 mb-v-3 border-b border-line", yearHeading)}>{heading}</h2>}
+      <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-v-2 p-0">
+        {years.map((y) => (
+          <li class="m-0">
+            <a
+              href={y.href}
+              aria-current={y.current ? "page" : undefined}
+              class={cx("font-mono text-small", linkNav)}
+            >
+              {y.year}
+              {y.count !== undefined && <data value={y.count} class="ms-1.5 text-meta text-dim">{formatCount(y.count, locale)}</data>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

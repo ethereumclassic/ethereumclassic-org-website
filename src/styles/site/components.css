@@ -1,0 +1,296 @@
+@property --shade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-shade {
+  0% {
+    --shade-start: 0rem;
+    --shade-end: 2rem;
+  }
+  10%,
+  90% {
+    --shade-start: 2rem;
+    --shade-end: 2rem;
+  }
+  100% {
+    --shade-start: 2rem;
+    --shade-end: 0rem;
+  }
+}
+
+@keyframes scroll-shade-end {
+  0%,
+  90% {
+    --shade-end: 2rem;
+  }
+  100% {
+    --shade-end: 0rem;
+  }
+}
+
+@utility scroll-shade {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      var(--shade-angle, 90deg),
+      transparent 0,
+      black var(--shade-start),
+      black calc(100% - var(--shade-end)),
+      transparent 100%
+    );
+    /* Not the animation shorthand: the build's minifier folds the timeline into it, which no
+       browser reads, and the fade is gone. */
+    animation-name: scroll-shade;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self inline);
+
+    &:dir(rtl) {
+      --shade-angle: 270deg;
+    }
+  }
+}
+
+@utility scroll-shade-end {
+  @supports (animation-timeline: scroll()) {
+    animation-name: scroll-shade-end;
+  }
+}
+
+/* The arrow stays an inline ::after glued by a narrow no-break space so it never wraps alone
+   (inline-block would break that). The colour is behind the icon only, since Safari leaves the
+   rest unmasked. */
+@utility arrow-after {
+  &::after {
+    content: "\202F";
+    margin-inline-start: 0.1em;
+    padding-inline-end: 0.68em;
+    background:
+      linear-gradient(currentColor, currentColor) no-repeat right 0 top 56% / 0.68em 0.68em;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E")
+      no-repeat right 0 top 56% / 0.68em 0.68em;
+    opacity: var(--opacity-mark);
+    text-decoration: none;
+  }
+  &:dir(rtl)::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 17 7 7M16 7H7v9'/%3E%3C/svg%3E");
+    mask-position: left 0 top 56%;
+    background-position: left 0 top 56%;
+  }
+}
+
+[data-card] .arrow-after::after {
+  opacity: 1;
+  padding-inline-end: 0.9em;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0.9em 0.9em;
+  mask-size: 0.9em 0.9em;
+}
+
+@utility link-inline {
+  @apply text-head underline decoration-accent-underline decoration-hairline transition-colors;
+  @variant hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+@utility link-claim {
+  @apply rounded-xs text-head underline decoration-accent-underline decoration-hairline transition-[text-decoration-color,background-color];
+  @variant hover {
+    background-color: var(--color-accent-wash);
+    text-decoration-color: var(--color-accent);
+  }
+}
+
+@utility key-cap {
+  @apply rounded-sm border border-line px-1 font-mono text-dim shadow-none;
+}
+
+@utility inset-frame {
+  @apply rounded-md border border-inset-line bg-inset;
+}
+
+@utility cell-rule {
+  @apply border-t border-line bg-inset px-3 py-line-y align-top;
+}
+
+/* Must match kickerClass({ tone: "dim" }), a unit test holds it to that. */
+@utility kicker-dim {
+  @apply font-medium uppercase text-kicker font-sans tracking-kicker text-dim;
+}
+
+@utility cell-head {
+  @apply cell-rule border-t-0 align-bottom whitespace-nowrap kicker-dim;
+}
+
+/* Each must match the Heading primitive's look of that name, a unit test holds it to that. */
+@utility heading-h1 {
+  @apply font-serif font-normal text-h1 tracking-h1 text-title;
+}
+
+@utility heading-h2 {
+  @apply font-serif font-normal text-h2 tracking-tight text-head;
+}
+
+@utility heading-h3 {
+  @apply font-serif font-medium text-h3 text-head;
+}
+
+@utility code-inline {
+  @apply rounded-sm bg-deep px-[0.35em] py-[0.1em] font-mono text-[0.875em] text-head;
+}
+
+@utility quote-rule {
+  @apply border-s-strong border-accent ps-5 text-copy;
+}
+
+@utility section-hr {
+  @apply mx-0 my-section border-0 border-t border-line;
+}
+
+@utility foot-rule {
+  @apply mt-section border-t border-line pt-4;
+}
+
+@utility stroke-hairline {
+  stroke-width: var(--theme-border);
+  vector-effect: non-scaling-stroke;
+}
+
+@utility focus-ring {
+  @apply focus-visible:outline-focus focus-visible:outline-offset-focus focus-visible:outline-accent;
+}
+
+@utility disabled-look {
+  @apply disabled:cursor-not-allowed disabled:opacity-disabled;
+}
+
+@utility link-nav {
+  @apply text-dim no-underline transition-colors hover:text-head current:text-head;
+}
+
+@utility current-start {
+  @apply border-s-strong border-transparent forced-colors:border-[Canvas] current:border-accent current:text-head forced-colors:current:border-[Highlight];
+}
+
+@utility menu-link {
+  @apply block rounded-e-sm px-3 py-v-1.5 text-ui link-nav current-start hover:bg-deep;
+}
+
+@utility icon-button {
+  @apply inline-grid shrink-0 cursor-pointer list-none place-items-center border transition-colors focus-ring disabled-look [&::-webkit-details-marker]:hidden;
+}
+
+@utility icon-em {
+  @apply inline-block size-[0.9em] shrink-0 self-center align-[-0.1em];
+}
+
+@utility entity-row {
+  @apply relative m-0 grid list-none px-row-inset;
+  @apply after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-hairline after:bg-line after:content-[''];
+}
+
+@utility entity-row-link {
+  @apply content-start transition-colors hover:bg-deep;
+  @apply before:pointer-events-none before:absolute before:inset-y-2 before:start-0 before:w-strong before:rounded-pill before:bg-accent before:opacity-0 before:content-[''];
+  @apply has-[[data-row-title]:focus-visible]:bg-accent-wash has-[[data-row-title]:focus-visible]:before:opacity-100;
+  @apply data-popular:bg-accent-wash data-popular:after:bg-accent-line data-popular:hover:bg-deep;
+}
+
+@utility row-cover {
+  @apply before:absolute before:inset-0 before:content-[''];
+}
+
+/* outline-solid brings the focus ring back under forced colours, since outline-none sets the
+   style to none and outline-focus sets only a width. */
+@utility row-title {
+  @apply row-cover scroll-my-14 no-underline transition-colors group-hover/row:text-accent;
+  @apply focus-visible:outline-none forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-focus forced-colors:focus-visible:outline-offset-focus;
+}
+
+@utility row-part-links {
+  @apply [&_:is(a,button,summary,input,label,select)]:relative;
+}
+
+@utility meta-line {
+  @apply flex flex-wrap items-baseline text-meta text-dim;
+  @apply [&>*:not(:last-child)]:me-[0.5em] [&>*:not(:last-child)]:after:ps-[0.5em] [&>*:not(:last-child)]:after:content-['·'];
+  @apply [&>*:has(+[data-chip])]:after:content-none! [&>[data-chip]]:after:content-none!;
+  @apply [&>*]:after:text-dim [&>.inline-flex.gap-1]:after:-ms-1;
+}
+
+@utility meta-mono {
+  @apply [&_:is(time,data)]:font-mono [&>*]:after:font-sans;
+}
+
+@utility trail-sub {
+  @apply m-0 hidden list-none p-0 ps-4 group-data-open/sub:block;
+  @apply flyout:invisible flyout:fixed flyout:-my-v-2 flyout:block flyout:max-h-[calc(100dvh-1rem)] flyout:w-max flyout:max-w-[min(18rem,calc(100vw-2rem))] flyout:overflow-y-auto flyout:rounded-md flyout:border flyout:border-line flyout:bg-alt flyout:px-2 flyout:py-v-2 flyout:shadow-popover;
+  @apply flyout:[position-area:inline-end_span-block-end] flyout:[position-try-fallbacks:flip-inline,flip-block,flip-inline_flip-block,block-end_span-inline-start,block-end_span-inline-end];
+  @apply flyout:transition-[visibility] flyout:delay-200 flyout:duration-0 flyout:group-hover/sub:visible flyout:group-data-open/sub:visible flyout:group-data-open/sub:delay-0;
+}
+
+[data-timeline]:not(:has([data-timeline-order]:checked)) {
+  & [data-timeline-year]:nth-child(1 of :not([hidden])) > [data-timeline-head]::before,
+  &
+    [data-timeline-year]:nth-last-child(1 of :not([hidden]))
+    [data-timeline-entry]:nth-last-child(1 of :not([hidden]))::before {
+    display: none;
+  }
+
+  & [data-timeline-entry]:nth-last-child(1 of :not([hidden]))::before {
+    bottom: 0;
+  }
+}
+
+[data-timeline]:has([data-timeline-order]:checked) {
+  & [data-timeline-year]:nth-last-child(1 of :not([hidden])) > [data-timeline-head]::before,
+  &
+    [data-timeline-year]:nth-child(1 of :not([hidden]))
+    [data-timeline-entry]:nth-child(1 of :not([hidden]))::before {
+    display: none;
+  }
+
+  & [data-timeline-entry]:nth-child(1 of :not([hidden]))::before {
+    bottom: 0;
+  }
+}
+
+:root[data-theme="light"]
+  :is(
+    [data-header-bar] > nav a,
+    [data-header-tools] > astro-island > :is(a, button),
+    [data-header-tools] > button,
+    [data-header-tools] > [data-lang-menu] > summary
+  ) {
+  color: var(--head);
+}
+
+[data-news-load-more][aria-busy="true"] {
+  cursor: wait;
+  border: 0;
+  padding: 0;
+}
+.news-load-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 999px;
+  animation: news-load-spin 0.7s linear infinite;
+}
+@keyframes news-load-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

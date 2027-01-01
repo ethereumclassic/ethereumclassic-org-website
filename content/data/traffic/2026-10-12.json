@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-12",
+  "pageViews": 68272,
+  "visitors": 10663,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 21542
+    },
+    {
+      "path": "/",
+      "count": 11921
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 277
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 274
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 271
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 263
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 259
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 258
+    },
+    {
+      "path": "/news/",
+      "count": 249
+    },
+    {
+      "path": "/blog/2025-10-15-why-ethereum-classic-endures/",
+      "count": 244
+    },
+    {
+      "path": "/blog/2024-05-08-the-4-security-keys-of-etc-full-replication-proof-of-work-verification-the-coordination-problem/",
+      "count": 242
+    },
+    {
+      "path": "/blog/2025-11-05-discord-migration/",
+      "count": 240
+    },
+    {
+      "path": "/blog/2024-05-07-buying-and-trading-ethereum-classic-through-okx/",
+      "count": 236
+    },
+    {
+      "path": "/blog/2024-05-14-manage-your-etc-by-connecting-ledger-nano-s-plus-to-your-phone/",
+      "count": 233
+    },
+    {
+      "path": "/blog/2024-07-30-ethereum-classic-pathways-by-etc-cooperative-istora-and-donald-mcintyre/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2025-10-11-what-do-we-want-for-the-future-of-ethereum-classic/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-07-09-recover-your-etc-addresses-on-ledger-using-your-secret-passphrase/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2024-07-31-using-ethereum-classic-with-guarda-wallet/",
+      "count": 230
+    },
+    {
+      "path": "/blog/2024-05-22-ethereum-classic-is-bitcoin-but-with-smart-contracts/",
+      "count": 230
+    },
+    {
+      "path": "/blog/2024-07-10-why-you-should-build-on-ethereum-classic-etc-is-hard-money/",
+      "count": 230
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 60198
+    },
+    {
+      "referrer": "google.com",
+      "count": 3935
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 1893
+    },
+    {
+      "referrer": "btcvaults.blogspot.com",
+      "count": 186
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 135
+    },
+    {
+      "referrer": "ohear.ru",
+      "count": 134
+    },
+    {
+      "referrer": "mexc.co",
+      "count": 40
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 27
+    },
+    {
+      "referrer": "cryptowisser.com",
+      "count": 13
+    },
+    {
+      "referrer": "yahoo.org",
+      "count": 9
+    },
+    {
+      "referrer": "t.co",
+      "count": 8
+    },
+    {
+      "referrer": "duckduckgo.com",
+      "count": 8
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "bing.com",
+      "count": 6
+    },
+    {
+      "referrer": "uniuit.com",
+      "count": 6
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 6
+    },
+    {
+      "referrer": "helius.dev",
+      "count": 6
+    },
+    {
+      "referrer": "bing.org",
+      "count": 6
+    },
+    {
+      "referrer": "ethereumclassic.github.io",
+      "count": 4
+    },
+    {
+      "referrer": "yandex.org",
+      "count": 4
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/page-data/rss.xml/page-data.json",
+      "count": 202
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 88
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 77
+    },
+    {
+      "path": "/fb",
+      "count": 74
+    },
+    {
+      "path": "/1",
+      "count": 74
+    },
+    {
+      "path": "/fwc",
+      "count": 73
+    },
+    {
+      "path": "/fzh",
+      "count": 72
+    },
+    {
+      "path": "/aaabbbccc",
+      "count": 72
+    },
+    {
+      "path": "/robots.txt",
+      "count": 59
+    },
+    {
+      "path": "/.env.local",
+      "count": 57
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/logo-gold.png",
+      "count": 53
+    },
+    {
+      "path": "/news5c/assets/images/logo.svg",
+      "count": 51
+    },
+    {
+      "path": "/assets/GanjingAbout-Cb73sJYd.js",
+      "count": 50
+    },
+    {
+      "path": "/main.c6d13be3ea6fc9cb.js",
+      "count": 50
+    },
+    {
+      "path": "/res/favicon.ico",
+      "count": 48
+    },
+    {
+      "path": "/images/01.jpg",
+      "count": 48
+    },
+    {
+      "path": "/favicon-32x32.png",
+      "count": 48
+    },
+    {
+      "path": "/wp-content/uploads/2020/10/official-logo-512x512.png",
+      "count": 48
+    },
+    {
+      "path": "/icons/favicon.ico",
+      "count": 45
+    },
+    {
+      "path": "/assets/favicon-aOK6_042.ico",
+      "count": 44
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 18189
+    },
+    {
+      "country": "CN",
+      "count": 7316
+    },
+    {
+      "country": "HK",
+      "count": 7067
+    },
+    {
+      "country": "NL",
+      "count": 7044
+    },
+    {
+      "country": "DE",
+      "count": 5598
+    },
+    {
+      "country": "GB",
+      "count": 4257
+    },
+    {
+      "country": "SG",
+      "count": 3875
+    },
+    {
+      "country": "CA",
+      "count": 2727
+    },
+    {
+      "country": "JP",
+      "count": 2065
+    },
+    {
+      "country": "FR",
+      "count": 1412
+    },
+    {
+      "country": "CZ",
+      "count": 806
+    },
+    {
+      "country": "AT",
+      "count": 729
+    },
+    {
+      "country": "AU",
+      "count": 590
+    },
+    {
+      "country": "BR",
+      "count": 474
+    },
+    {
+      "country": "IE",
+      "count": 369
+    },
+    {
+      "country": "ZA",
+      "count": 360
+    },
+    {
+      "country": "ES",
+      "count": 352
+    },
+    {
+      "country": "IN",
+      "count": 351
+    },
+    {
+      "country": "FI",
+      "count": 347
+    },
+    {
+      "country": "PL",
+      "count": 330
+    },
+    {
+      "country": "IT",
+      "count": 277
+    },
+    {
+      "country": "IR",
+      "count": 244
+    },
+    {
+      "country": "KR",
+      "count": 243
+    },
+    {
+      "country": "CH",
+      "count": 209
+    },
+    {
+      "country": "SI",
+      "count": 179
+    },
+    {
+      "country": "CR",
+      "count": 152
+    },
+    {
+      "country": "RO",
+      "count": 151
+    },
+    {
+      "country": "RS",
+      "count": 123
+    },
+    {
+      "country": "TR",
+      "count": 120
+    },
+    {
+      "country": "AR",
+      "count": 117
+    },
+    {
+      "country": "SE",
+      "count": 116
+    },
+    {
+      "country": "RU",
+      "count": 114
+    },
+    {
+      "country": "BD",
+      "count": 94
+    },
+    {
+      "country": "HU",
+      "count": 92
+    },
+    {
+      "country": "TH",
+      "count": 89
+    },
+    {
+      "country": "BE",
+      "count": 86
+    },
+    {
+      "country": "MX",
+      "count": 85
+    },
+    {
+      "country": "DK",
+      "count": 81
+    },
+    {
+      "country": "UA",
+      "count": 73
+    },
+    {
+      "country": "VN",
+      "count": 69
+    },
+    {
+      "country": "GR",
+      "count": 68
+    },
+    {
+      "country": "ID",
+      "count": 67
+    },
+    {
+      "country": "SK",
+      "count": 65
+    },
+    {
+      "country": "EE",
+      "count": 58
+    },
+    {
+      "country": "LT",
+      "count": 52
+    },
+    {
+      "country": "PK",
+      "count": 47
+    },
+    {
+      "country": "PH",
+      "count": 47
+    },
+    {
+      "country": "CO",
+      "count": 42
+    },
+    {
+      "country": "LV",
+      "count": 39
+    },
+    {
+      "country": "AL",
+      "count": 39
+    }
+  ],
+  "bandwidth": 7188212291
+}

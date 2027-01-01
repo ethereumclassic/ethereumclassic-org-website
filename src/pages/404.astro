@@ -1,0 +1,24 @@
+---
+
+import { ForkMark } from "../components/brand/ForkMark";
+import NotFound from "../components/ui/NotFound.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
+import { pageTitle, ui } from "../i18n/ui";
+import { uiPages } from "../i18n/ui-pages";
+import Page from "../layouts/Page.astro";
+
+const t = ui("en");
+const p = uiPages("en").notFound;
+const fillPath = `try{var e=document.querySelector("[data-missing-path]");if(e){e.textContent=decodeURI(location.pathname);e.setAttribute("data-filled","")}}catch(x){}`;
+---
+
+<Page shape="narrow" title={pageTitle(p.title, t)} description={p.description} noindex>
+  <Fragment slot="header">
+    <ForkMark label={p.logo} text={p.split} />
+    <PageHeader title={p.title} locale="en" />
+  </Fragment>
+  <NotFound>
+    {p.before}{" "}<span data-missing-path class="data-[filled]:font-mono data-[filled]:text-ui data-[filled]:text-head data-[filled]:wrap-anywhere">{p.here}</span>{p.after}
+    <script is:inline set:html={fillPath} />
+  </NotFound>
+</Page>

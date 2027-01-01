@@ -1,0 +1,313 @@
+/* Unlayered, so these rules beat the typography plugin's in the utilities layer. */
+
+.prose {
+  --tw-prose-body: var(--body);
+  --tw-prose-headings: var(--head);
+  --tw-prose-lead: var(--body);
+  --tw-prose-links: var(--head);
+  --tw-prose-bold: var(--head);
+  --tw-prose-counters: var(--dim);
+  --tw-prose-bullets: var(--green);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--body);
+  --tw-prose-quote-borders: var(--green);
+  --tw-prose-captions: var(--dim);
+  --tw-prose-kbd: var(--head);
+  --tw-prose-code: var(--head);
+  --tw-prose-pre-code: var(--head);
+  --tw-prose-pre-bg: var(--deep);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  --tw-prose-kbd-shadows: var(--line);
+  max-width: none;
+  color: var(--body);
+  font-size: inherit;
+  line-height: var(--leading-body);
+}
+
+.prose:lang(ja) {
+  word-break: auto-phrase;
+}
+
+.prose:lang(ko) {
+  word-break: keep-all;
+}
+
+@scope (.prose) to (.not-prose) {
+  :is(code)::before,
+  :is(code)::after {
+    content: none;
+  }
+
+  :is(p, ul, ol, dl, blockquote, pre, table, figure) {
+    margin-block: 0 var(--spacing-flow);
+  }
+
+  h2 {
+    @apply mt-section mb-v-4 heading-h2;
+  }
+
+  h3 {
+    @apply mt-section-sm mb-v-2 heading-h3;
+  }
+
+  :is(h4, h5, h6) {
+    @apply mt-section-xs mb-v-2 font-serif text-h4 font-medium;
+  }
+
+  :is(h2, h3, h4, h5, h6) {
+    scroll-margin-top: calc(var(--spacing-header) + 1.5rem);
+  }
+
+  :scope > :first-child,
+  :scope > [hidden]:first-child + * {
+    margin-top: 0;
+  }
+
+  a {
+    font-weight: inherit;
+    @apply link-inline;
+  }
+
+  a[data-heading-anchor] {
+    @apply text-inherit no-underline hover:text-inherit;
+  }
+
+  a[data-heading-anchor]::after {
+    content: "#" / "";
+    @apply ms-[0.3em] font-sans font-normal text-accent opacity-0 transition-opacity;
+  }
+
+  :hover > a[data-heading-anchor]::after,
+  a[data-heading-anchor]:focus-visible::after {
+    opacity: 1;
+  }
+
+  a:is([rel~="noopener"], [href^="http"]:not([href*="://ethereumclassic.org"])):not(:has(img)) {
+    @apply arrow-after;
+  }
+
+  ul > li::marker {
+    color: var(--green);
+  }
+
+  ol > li::marker {
+    @apply font-mono text-[0.875em] text-dim;
+  }
+
+  li {
+    margin-block: var(--spacing-item);
+  }
+
+  blockquote {
+    font-weight: inherit;
+    @apply mx-0 quote-rule not-italic;
+    quotes: none;
+  }
+
+  blockquote p:first-of-type::before,
+  blockquote p:last-of-type::after {
+    content: none;
+  }
+
+  :is(blockquote.pull, .pull) {
+    @apply ps-6 font-serif text-[1.375em]/[1.35] font-light text-head;
+  }
+
+  :is(p, li, dt, dd, blockquote, figcaption, h2, h3, h4, h5, h6, :not(pre) > code) {
+    overflow-wrap: anywhere;
+  }
+
+  :not(pre) > code {
+    @apply code-inline font-normal;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  pre {
+    @apply scroll-shade overflow-x-auto inset-frame px-5 py-v-4 text-[0.85em]/[1.65];
+    color: var(--code-text);
+    direction: ltr;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+
+  pre:dir(rtl) {
+    --shade-angle: 90deg;
+  }
+
+  pre code {
+    font-size: inherit;
+  }
+
+  details:not([data-toc]) {
+    @apply mt-0 mb-flow inset-frame px-5;
+  }
+
+  details:not([data-toc]) > summary {
+    @apply -mx-5 flex cursor-pointer list-none items-center justify-between gap-4 rounded-md px-5 py-tile-y-sm font-serif text-dek/[1.25] font-medium text-head;
+  }
+
+  details:not([data-toc]) > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details:not([data-toc]) > summary::after {
+    @apply size-[1em] flex-none transition motion-reduce:transition-none;
+    content: "";
+    background-color: currentColor;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    opacity: var(--opacity-mark);
+  }
+
+  details:not([data-toc]) > summary:hover::after {
+    opacity: 1;
+  }
+
+  details[open]:not([data-toc]) {
+    @apply pb-tile-y;
+  }
+
+  details[open]:not([data-toc]) > summary {
+    @apply mb-v-2;
+  }
+
+  details[open]:not([data-toc]) > summary::after {
+    transform: rotate(180deg);
+  }
+
+  details:not([data-toc]) > :last-child:not(summary) {
+    margin-bottom: 0;
+  }
+
+  details:not([data-toc]):has(+ details) {
+    @apply mb-v-3;
+  }
+
+  hr {
+    @apply section-hr;
+  }
+
+  :is(img, video) {
+    @apply h-auto max-w-full rounded-md bg-deep;
+  }
+
+  figure {
+    margin-inline: 0;
+    text-align: center;
+  }
+
+  figure :is(img, video) {
+    @apply mx-auto;
+  }
+
+  figure[data-ground="white"] img {
+    @apply bg-white p-4;
+  }
+
+  figcaption {
+    @apply mt-v-2.5 text-meta text-dim;
+  }
+
+  table {
+    @apply block w-full border-separate border-spacing-0 overflow-x-auto inset-frame text-ui sm:table sm:overflow-hidden;
+  }
+
+  table > tbody:first-child > tr:first-child > :is(th, td) {
+    border-top: 0;
+  }
+
+  thead th {
+    @apply cell-head;
+  }
+
+  :is(th, td) {
+    @apply cell-rule;
+  }
+
+  :is(thead, tbody tr, tfoot) {
+    @apply border-0;
+  }
+
+  kbd {
+    @apply key-cap;
+  }
+
+  :is(sup a, .note-ref a, a[data-footnote-ref]) {
+    @apply px-[0.1em] font-mono text-[0.75em] text-accent no-underline after:content-none;
+  }
+
+  :is(section[data-footnotes], .footnotes, .post-notes) {
+    @apply foot-rule text-small text-dim;
+  }
+
+  :is(section[data-footnotes] h2, .footnotes h2) {
+    @apply mt-0 kicker-dim;
+  }
+
+  ol.steps {
+    padding-inline-start: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  ol.steps > li {
+    position: relative;
+    padding-inline-start: 2.5rem;
+    counter-increment: step;
+  }
+
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    top: -0.1em;
+    color: var(--green);
+    font-family: var(--serif);
+    font-size: 1.5em;
+    font-weight: 300;
+    line-height: 1;
+  }
+}
+
+[data-shape="essay"] .prose :is(figure[data-wide], .wide) {
+  @apply xl:-mx-30;
+}
+
+[data-shape="essay"] .prose {
+  & :is(p, ul, ol, dl, blockquote) {
+    margin-block-end: calc(var(--spacing-flow) * 1.2);
+  }
+
+  & :is(pre, table, figure) {
+    margin-block: calc(var(--spacing-flow) * 1.6);
+  }
+
+  & h2 {
+    margin-block: calc(var(--spacing-section) * 1.5) calc(1.25rem * var(--theme-air));
+    font-size: clamp(1.875rem, 3.4vw, 2.375rem);
+    line-height: 1.12;
+  }
+
+  & h3 {
+    margin-block: var(--spacing-section) calc(0.875rem * var(--theme-air));
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  & :is(h4, h5, h6) {
+    margin-block: calc(var(--spacing-section) * 0.75) calc(0.625rem * var(--theme-air));
+    font-size: 1.1875rem;
+  }
+
+  & :is(h2, h3, h4) + :is(h3, h4, h5) {
+    margin-block-start: var(--spacing-section-xs);
+  }
+
+  & > :first-child,
+  & > [hidden]:first-child + * {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,10 @@
+---
+title: Summerwill tritt zurück und die Cooperative verlässt die Grants DAO
+summary: Am 2024-12-05 kündigte Bob Summerwill an, die ETC Cooperative Ende 2024 zu verlassen, nachdem deren Rücklagen von 4,2 Mio. $ auf 2,25 Mio. $ gefallen waren, und die Cooperative verließ die ETC Grants DAO.
+caption: Summerwill geht, und die Cooperative steigt aus der Grants DAO aus.
+translation: machine
+---
+
+[[bob-summerwill]] gab am 2024-12-05 bekannt, das Amt als Geschäftsführer der [[etc-cooperative]], das er seit Januar 2019 innehatte, zum Jahresende niederzulegen. Zwischen März und August 2024 fielen die Rücklagen der Cooperative in USD und ETC von 4,2 Mio. $ auf 2,25 Mio. $. Die monatlichen Ausgaben sanken von 147.000 $ auf 99.000 $, dann auf 72.000 $ mit Blick auf 2025, und angesichts steigender ETC-Kurse im vierten Quartal schätzte er, dass die Mittel bis September 2027 reichen würden. Nach dem [[pow-summit-2024]] wurde Personal abgebaut, und Mitte November schrumpfte das Kernentwicklungsteam von drei Entwicklern auf zwei. [[ziogaschr]] und [[diego-ll]] blieben als Core-Entwickler ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+Im selben Beitrag hieß es, die Cooperative sei nicht mehr Teil der [[etc-grants-dao]]. Von den 10 Mio. $, die [[antpool]] und [[bitmain]] mehr als zwei Jahre zuvor zugesagt hatten, „haben nur etwa 500.000 $ dieser Mittel je die Projektteams erreicht“, und das offene Förderprogramm „war weitgehend wirkungslos, wobei sich manche Projekte als glatte Rug Pulls entpuppten“. Die nicht ausgegebenen Mittel blieben unter der alleinigen Kontrolle von Bitmain und beliefen sich auf über 11 Mio. $. Der Vorstand erklärte, er „prüfe die nächsten Schritte für die Ethereum Classic Cooperative, einschließlich Nachfolgeplänen“ ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). Der am 2025-03-14 veröffentlichte Rückblick der Cooperative auf 2024 nennt dieselben Zahlen und datiert den Ausstieg aus der Grants DAO mit „ab dem 5. Dezember“ ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

@@ -1,0 +1,64 @@
+---
+
+import { linkTitle } from "../ui/primitives";
+import { type OgPage, ogTags } from "./og";
+
+interface Props {
+  page: OgPage;
+}
+
+const { page } = Astro.props;
+const answer = await fetch(new URL(page.path, Astro.url.origin)).catch(() => undefined);
+const og = answer?.ok ? ogTags(await answer.text()) : undefined;
+const first = og?.images[0];
+const last = og?.images.at(-1);
+---
+
+<section class="min-w-0">
+  <h2 class="m-0 mb-v-3 heading-h3">
+    <a class={linkTitle} href={page.path}>{page.label}</a>
+  </h2>
+  {
+    og && first && last ? (
+      <>
+        <div class="overflow-hidden rounded-lg border border-line">
+          <a class="block" href={first.src}>
+            <img data-og-image={0} class="block aspect-[1200/630] h-auto w-full object-cover" src={first.src} alt={`The OG image of ${page.path}`} />
+          </a>
+          <div class="border-t border-line p-4">
+            <p class="m-0 truncate text-ui font-medium text-head">{og.title}</p>
+            <p class="m-0 line-clamp-2 text-meta text-dim">{og.description}</p>
+          </div>
+        </div>
+        <div class="mt-v-3 flex gap-x-3">
+          <figure class="m-0 min-w-0 flex-2">
+            <img class="block aspect-2/1 h-auto w-full rounded-lg border border-line object-cover" src={first.src} alt="" />
+            <figcaption class="mt-v-1 text-meta text-dim">X, 2:1</figcaption>
+          </figure>
+          <figure class="m-0 min-w-0 flex-1">
+            <img data-og-image={og.images.length - 1} class="block aspect-square h-auto w-full rounded-lg border border-line object-cover" src={last.src} alt="" />
+            <figcaption class="mt-v-1 text-meta text-dim">WhatsApp, 1:1</figcaption>
+          </figure>
+        </div>
+        {og.images.map((image, i) => (
+          <p class="m-0 mt-v-1 text-meta text-dim">
+            {image.src.startsWith("/og/") ? "The site card" : "Its own picture"}, given as {image.width}x{image.height}<span data-og-size={i} />
+          </p>
+        ))}
+      </>
+    ) : (
+      <p class="m-0 text-ui text-body">{answer ? `Answered ${answer.status} with no OG image.` : "No answer from the dev server."}</p>
+    )
+  }
+</section>
+
+<script>
+  for (const img of document.querySelectorAll<HTMLImageElement>("[data-og-image]")) {
+    const size = img.closest("section")?.querySelector(`[data-og-size="${img.dataset.ogImage}"]`);
+    const write = () => {
+      if (size) size.textContent = `, the file is ${img.naturalWidth}x${img.naturalHeight}`;
+    };
+    if (img.complete && img.naturalWidth) write();
+    else img.addEventListener("load", write, { once: true });
+  }
+</script>

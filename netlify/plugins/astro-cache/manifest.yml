@@ -1,0 +1,5 @@
+name: astro-cache
+inputs:
+  - name: path
+    description: Directory to keep between builds.
+    default: node_modules/.astro

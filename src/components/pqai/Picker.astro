@@ -1,0 +1,241 @@
+---
+
+import { fill } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import type { PqaiUi } from "../../i18n/pqai";
+import type { ClientRelease } from "../../live/types";
+import {
+  canFill,
+  type Method,
+  methodNames,
+  type PqaiClient,
+  releaseParts,
+} from "../../pqai/clients";
+import { SocialMark } from "../layout/SocialIcons";
+import { tabClass, tabItemClass, tabListClass } from "../ui/filter-tabs";
+import {
+  BookIcon,
+  CodeIcon,
+  DockerIcon,
+  DownloadIcon,
+  FeedIcon,
+  FlagIcon,
+  FlaskIcon,
+  LayersIcon,
+  LinkIcon,
+  MailIcon,
+  NixIcon,
+  PeopleIcon,
+  PickaxeIcon,
+} from "../ui/Icons";
+import { chipToggleClass, cx, Heading, type IconImage } from "../ui/primitives";
+import { InlineMarkdown } from "../wiki/inline-markdown";
+import ClientMark from "./ClientMark.astro";
+import Command from "./Command.astro";
+import ForkMark from "./ForkMark.astro";
+
+interface Props {
+  t: PqaiUi["pick"];
+  locale: string;
+  newTab: string;
+  feed: string;
+  open: string;
+  clients: readonly (PqaiClient & {
+    page: string;
+    icon?: IconImage;
+    release?: Partial<ClientRelease>;
+    maintainers: readonly { name: string; url: string }[];
+  })[];
+}
+
+const { t, locale, newTab, clients, open, feed } = Astro.props;
+type Client = (typeof clients)[number];
+const releaseUrl = (c: Client) => c.release?.url ?? `${c.repo}/releases`;
+const copy = { copy: t.copy, copied: t.copied };
+const options = [
+  { name: "mordor", label: t.options.mordor, Icon: FlaskIcon },
+  { name: "mine", label: t.options.mine, Icon: PickaxeIcon },
+  { name: "ports", label: t.options.ports, Icon: LayersIcon },
+] as const;
+const methodIcons = {
+  binary: DownloadIcon,
+  source: CodeIcon,
+  nix: NixIcon,
+  docker: DockerIcon,
+};
+const follow = "m-0 flex gap-x-3";
+const followIcon = "mt-[0.3em] self-start! text-(--client)";
+const followNote = "block text-small text-dim";
+const fact = "flex items-center gap-x-2 text-dim";
+const optionsOf = (m: Method) =>
+  options.filter((o) => `${m.get}${m.start ?? ""}`.includes(`{${o.name}:`));
+---
+
+<div data-picker>
+  {
+    clients.map((c) => {
+      const words = t.clients[c.id]!;
+      const parts = releaseParts(c.release);
+      return (
+        <article id={c.id} data-client={c.id} hidden={c.id !== open} class="scroll-mt-header" style={`--client:var(--client-${c.node});--green:var(--client)`}>
+          <div class="grid gap-x-12 gap-v-6 border-t-mark border-(--client) pt-v-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <div class="min-w-0 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-12">
+              <div class="min-w-0">
+              <div class="flex items-center gap-x-4">
+                <ClientMark name={c.name} node={c.node} icon={c.icon} size="2xl" />
+                <Heading level={3} className="m-0 min-w-0">{c.name}</Heading>
+              </div>
+              <p class="mt-v-4 mb-0 text-ui text-copy"><InlineMarkdown text={words.about} locale={locale} /></p>
+              <dl class="mt-v-4 mb-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-v-1.5 text-ui">
+                <dt class={fact}><FlagIcon />{t.release}</dt>
+                <dd class="m-0">
+                  <a data-release-tag={c.id} href={releaseUrl(c)} rel="noopener">{c.release?.tag ?? t.noRelease}</a>
+                  <time data-release-date={c.id} datetime={c.release?.date} class="ms-1 inline-block text-dim">{c.release?.date}</time>
+                </dd>
+                {c.maintainers.length > 0 && (
+                  <>
+                    <dt class={fact}><PeopleIcon />{t.maintainedBy}</dt>
+                    <dd class="m-0 flex flex-wrap gap-x-4">{c.maintainers.map((m) => <a href={m.url}>{m.name}</a>)}</dd>
+                  </>
+                )}
+                <dt class={fact}><ForkMark fork="wasp" />Wasp</dt>
+                <dd class="m-0 text-copy">{words.wasp}</dd>
+                <dt class={fact}><LinkIcon />{t.more}</dt>
+                <dd class="m-0 flex flex-wrap gap-x-4">
+                  <a href={c.page} aria-label={`${t.page}, ${c.name}`}>{t.page}</a>
+                  {c.docs && <a href={c.docs} rel="noopener" aria-label={`${t.docsSite}, ${c.name}`} class="inline-flex items-center gap-x-1.5"><BookIcon />{t.docsSite}</a>}
+                  <a href={c.repo} rel="noopener" aria-label={`${t.repo}, ${c.name}`} class="inline-flex items-center gap-x-1.5"><SocialMark network="github" className="size-[1em] flex-none" />{t.repo}</a>
+                </dd>
+              </dl>
+              </div>
+              <div class="mt-v-6 min-w-0 border-t border-line pt-v-4 md:max-lg:mt-0 md:max-lg:border-t-0 md:max-lg:pt-v-2">
+              <h4 class="m-0 font-serif text-dek/[1.25] font-medium text-head">{t.follow}</h4>
+              <ul class="m-0 mt-v-3 grid list-none gap-v-2.5 p-0 text-ui">
+                <li class={follow}><FeedIcon className={followIcon} /><span><a href={`${c.repo}/releases.atom`} rel="noopener">{fill(t.feed, { name: c.name })}</a>{words.feedNote && <span class={followNote}>{words.feedNote}</span>}</span></li>
+                <li class={follow}><MailIcon className={followIcon} /><span><a href={c.repo} rel="noopener" aria-label={`${t.email}, ${c.name}`}>{t.email}</a><span class={followNote}>{t.emailHow}</span></span></li>
+                <li class={follow}><LayersIcon className={followIcon} /><a href={feed}>{t.all}</a></li>
+              </ul>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <ul class={tabListClass} data-pagefind-ignore>
+                {methodNames.map((name, i) => {
+                  const Icon = methodIcons[name];
+                  return (
+                  <li class={tabItemClass}>
+                    {c.methods[name] ? (
+                      <a href={`#${c.id}-${name}`} data-method-tab={name} aria-current={i === 0 ? "true" : undefined} class={tabClass}><span class="flex items-center gap-x-2"><Icon />{t.methods[name]}</span></a>
+                    ) : (
+                      <span title={t.missing[name]} class="flex cursor-not-allowed items-center gap-x-2 px-1 py-v-2 text-ui whitespace-nowrap text-dim line-through"><Icon />{t.methods[name]}<span class="sr-only">, {t.missing[name]}</span></span>
+                    )}
+                  </li>
+                  );
+                  })}
+              </ul>
+              {methodNames.map((name, i) => {
+                const method = c.methods[name];
+                if (!method) return null;
+                const chips = optionsOf(method);
+                return (
+                  <section id={`${c.id}-${name}`} data-method={name} hidden={i > 0} class="scroll-mt-header pt-v-4">
+                    <h4 class="sr-only">{`${c.name}, ${t.methods[name]}`}</h4>
+                    {words.notes?.[name] && <p class="mt-0 mb-v-3 text-ui text-copy"><InlineMarkdown text={words.notes[name]!} locale={locale} /></p>}
+                    <p class="mt-0 mb-v-4 flex flex-wrap items-center gap-x-6 gap-v-1 text-ui">
+                      <a href={method.docs} target="_blank" rel="noopener" class="arrow-after">{fill(t.docs, { name: method.docsOf ?? c.name })}<span class="sr-only"> {newTab}</span></a>
+                      {method.guide && <a href={localizePath(method.guide, locale)} class="inline-flex items-center gap-x-1.5"><BookIcon />{t.guide}</a>}
+                    </p>
+                      <div data-release-get={c.id}>
+                        <div data-filled hidden={!canFill(`${method.get}${method.start ?? ""}`, parts)} class="flex flex-col gap-v-4">
+                          {chips.length > 0 && (
+                            <div data-options hidden class="flex flex-wrap gap-2">
+                              {chips.map((o) => <button type="button" data-option={o.name} aria-current="false" aria-pressed="false" class={cx(chipToggleClass, "inline-flex cursor-pointer items-center gap-x-1.5")}><o.Icon />{o.label}</button>)}
+                            </div>
+                          )}
+                          <Command label={method.start ? t.install : t.installStart} code={method.get} lang={name === "nix" ? "nix" : "shellscript"} parts={parts} {...copy} />
+                          {method.start && <Command label={t.start} code={method.start} parts={parts} {...copy} />}
+                          <div class="border-t border-line pt-v-3">
+                            {method.update ? (
+                              <Command label={t.update[name]} code={method.update} parts={parts} {...copy} />
+                            ) : (
+                              <p class="m-0 text-small text-copy">{t.update[name]}</p>
+                            )}
+                          </div>
+                        </div>
+                        <p data-manual data-name={c.name} data-words={t.manual} hidden={canFill(`${method.get}${method.start ?? ""}`, parts)} class="m-0 text-ui wrap-anywhere text-copy">
+                          {fill(t.manual, { tag: c.release?.tag ?? t.noRelease })} <a href={releaseUrl(c)} rel="noopener">{c.name} {c.release?.tag}</a>
+                        </p>
+                      </div>
+                    {chips.some((o) => o.name === "mine") && <p data-when="mine" hidden class="mt-v-3 mb-0 text-small text-copy"><InlineMarkdown text={words.mining ?? t.mining} locale={locale} /></p>}
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+<noscript><style is:inline>[data-client][hidden], [data-method][hidden] { display: block !important; }</style></noscript>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-picker]");
+  if (root) {
+    const all = (selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
+    const tabs = [...document.querySelectorAll<HTMLElement>("[data-client-tab]")];
+    const current = (tab: HTMLElement, on: boolean) =>
+      on ? tab.setAttribute("aria-current", "true") : tab.removeAttribute("aria-current");
+
+    const open = (hash: string): boolean => {
+      const target = document.getElementById(hash.replace(/^#/, ""));
+      const client = target?.closest<HTMLElement>("[data-client]")?.dataset.client;
+      if (!client || !root.contains(target)) return false;
+      for (const panel of all("[data-client]")) panel.hidden = panel.dataset.client !== client;
+      for (const tab of tabs) current(tab, tab.dataset.clientTab === client);
+      const method = target?.dataset.method;
+      if (method)
+        for (const client of all("[data-client]")) {
+          const panels = [...client.querySelectorAll<HTMLElement>("[data-method]")];
+          const shown = panels.find((p) => p.dataset.method === method) ?? panels[0];
+          for (const panel of panels) panel.hidden = panel !== shown;
+          for (const tab of client.querySelectorAll<HTMLElement>("[data-method-tab]"))
+            current(tab, tab.dataset.methodTab === shown?.dataset.method);
+        }
+      return true;
+    };
+    document.addEventListener("click", (event) => {
+      const tab = (event.target as Element).closest<HTMLAnchorElement>(
+        "[data-client-tab], [data-method-tab]",
+      );
+      if (!tab || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (open(tab.hash)) history.replaceState(history.state, "", tab.hash);
+    });
+    const arrive = () => {
+      if (location.hash && open(location.hash))
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    };
+    window.addEventListener("hashchange", arrive);
+    arrive();
+
+    const on = new Set<string>();
+    for (const row of all("[data-options]")) row.hidden = false;
+    for (const button of all("[data-option]"))
+      button.addEventListener("click", () => {
+        const name = button.dataset.option ?? "";
+        if (!on.delete(name)) on.add(name);
+        for (const same of all(`[data-option="${name}"]`))
+          for (const state of ["aria-current", "aria-pressed"])
+            same.setAttribute(state, String(on.has(name)));
+        const shown: Record<string, boolean> = {
+          mainnet: !on.has("mordor"),
+          mordor: on.has("mordor"),
+          mine: on.has("mine"),
+          ports: on.has("ports"),
+          portsMainnet: on.has("ports") && !on.has("mordor"),
+          portsMordor: on.has("ports") && on.has("mordor"),
+        };
+        for (const part of all("[data-when]")) part.hidden = !shown[part.dataset.when ?? ""];
+      });
+  }
+</script>

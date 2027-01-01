@@ -1,0 +1,121 @@
+---
+
+import { type GraphNode, getGraph } from "../../graph/index";
+import { titleIn } from "../../graph/index-scan";
+import { listed } from "../../graph/select";
+import { formatCount } from "../../i18n/format";
+import { intlLocale } from "../../i18n/locales";
+import { ui } from "../../i18n/ui";
+import { uiWiki } from "../../i18n/ui-wiki";
+import { entityTypes } from "../../schemas/entity-types";
+import { cx, linkNav, linkTitle, stubTitle } from "../ui/primitives";
+import { PortalHead } from "./Portal";
+
+interface Props {
+  locale: string;
+  stubs?: boolean;
+}
+
+const { locale, stubs = false } = Astro.props;
+const t = ui(locale);
+const w = uiWiki(locale);
+const graph = await getGraph();
+const types = t.types as Record<string, [string, string]>;
+const pages = [...graph.nodes.values()].filter(
+  (n) => (entityTypes as readonly string[]).includes(n.kind) && listed(n) && (!stubs || n.stub),
+);
+const ecipNumber = (n: GraphNode) => Number(n.id.match(/^ecip-(\d+)$/)?.[1] ?? Number.NaN);
+const collator = new Intl.Collator(intlLocale(locale), { sensitivity: "base", numeric: true });
+const letter = (title: string) => {
+  const c = [...title.trim()][0]?.toLocaleUpperCase(intlLocale(locale)) ?? "#";
+  return /[\p{L}]/u.test(c) ? (c.normalize("NFD")[0] ?? c) : "#";
+};
+const sections = entityTypes
+  .map((type) => {
+    const nodes = pages
+      .filter((n) => n.kind === type)
+      .map((n) => ({ node: n, title: titleIn(n, locale), url: graph.url(n, locale) }));
+    if (type === "ecip") nodes.sort((a, b) => ecipNumber(a.node) - ecipNumber(b.node));
+    else if (type === "event")
+      nodes.sort(
+        (a, b) =>
+          (a.node.date ?? "").localeCompare(b.node.date ?? "") ||
+          collator.compare(a.title, b.title),
+      );
+    else nodes.sort((a, b) => collator.compare(a.title, b.title));
+    const letters = new Map<string, typeof nodes>();
+    if (type !== "ecip" && type !== "event") {
+      for (const n of nodes) {
+        const l = letter(n.title);
+        letters.set(l, [...(letters.get(l) ?? []), n]);
+      }
+    }
+    return { type, label: types[type]?.[1] ?? type, nodes, letters };
+  })
+  .filter((s) => s.nodes.length > 0)
+  .sort((a, b) => b.nodes.length - a.nodes.length);
+const stub = (n: GraphNode) => (n.stub ? "" : undefined);
+const link = (n: GraphNode) => cx(linkTitle, n.stub && stubTitle);
+const dim = "font-mono text-meta/[1.85] text-dim";
+const numbered = "m-0 list-none columns-1 gap-x-8 p-0 pt-v-2 md:columns-2";
+const numberedRow = "m-0 grid break-inside-avoid-column gap-x-3 py-line-y-sm text-ui/[1.6]";
+---
+
+<nav aria-label={w.all.jump} data-az-jump data-pagefind-ignore class="mb-v-4 overflow-x-auto [scrollbar-width:none]">
+  <ul class="m-0 flex list-none gap-x-5 p-0 pb-v-2 whitespace-nowrap md:flex-wrap">
+    {
+      sections.map((s) => (
+        <li class="m-0">
+          <a href={`#${s.type}`} class={cx("text-small", linkNav)}>{s.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+{
+  sections.map((s) => (
+    <section data-section="az" data-az-type={s.type} aria-labelledby={s.type} class="mt-section scroll-mt-[calc(var(--spacing-header)+1rem)]">
+      <PortalHead id={s.type} title={s.label} count={s.nodes.length} shown={formatCount(s.nodes.length, locale)} className="border-b border-line pb-v-2" />
+      {s.type === "ecip" ? (
+        <ul data-az-numbered class={numbered}>
+          {s.nodes.map((n) => (
+            <li class={cx(numberedRow, "grid-cols-[3.5rem_minmax(0,1fr)]")}>
+              <data value={ecipNumber(n.node)} class={dim}>{ecipNumber(n.node)}</data>
+              <a href={n.url} data-stub={stub(n.node)} class={link(n.node)}>
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : s.type === "event" ? (
+        <ul data-az-numbered data-az-dated class={numbered}>
+          {s.nodes.map((n) => (
+            <li class={cx(numberedRow, "grid-cols-[6.5rem_minmax(0,1fr)]")}>
+              {n.node.date ? <time datetime={n.node.date} class={dim}>{n.node.date}</time> : <span />}
+              <a href={n.url} data-stub={stub(n.node)} class={link(n.node)}>
+                {n.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div data-az-columns class="columns-1 gap-x-8 md:columns-3">
+          {[...s.letters].map(([l, nodes]) => (
+            <div data-az-letter class="break-inside-avoid-column pb-v-3">
+              <h3 class="mt-0 mb-v-1 pt-v-3 font-mono text-meta font-medium text-dim">{l}</h3>
+              <ul class="m-0 list-none p-0">
+                {nodes.map((n) => (
+                  <li class="m-0 py-v-0.5 text-ui">
+                    <a href={n.url} data-stub={stub(n.node)} class={link(n.node)}>
+                      {n.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  ))
+}

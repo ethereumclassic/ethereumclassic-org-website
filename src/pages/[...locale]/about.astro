@@ -1,0 +1,50 @@
+---
+
+import { SearchMeta } from "../../components/search/SearchMeta";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import { Heading } from "../../components/ui/primitives";
+import { fill, formatCount } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import Page from "../../layouts/Page.astro";
+import { peopleCounts, peopleData, peopleHref } from "../../layouts/people-data";
+import { repoUrl } from "../../links/repo";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const p = uiPages(locale).about;
+const credited = peopleCounts(await peopleData(locale)).contributors;
+
+const split = (text: string, key: string) => {
+  const [before = "", after = ""] = text.split(`{${key}}`);
+  return { before, after };
+};
+const github = split(p.source, "github");
+const policy = split(github.after, "policy");
+const table = split(fill(p.wallDek, { n: formatCount(credited, locale) }), "table");
+---
+
+<Page shape="essay" siblingRail title={pageTitle(p.title, t)} description={p.description} locale={locale} hooks={{ "data-pagefind-body": "", "data-about": "" }}>
+  <PageHeader slot="header" title={p.title} locale={locale} essay />
+  <SearchMeta type="page" locale={locale} />
+  <div class="prose">
+    <p>{p.intro}</p>
+    <p>
+      {github.before}<a href={repoUrl} rel="noopener">GitHub</a>{policy.before}<a href={`${localizePath("/legal/", locale)}#policy`}>{p.policy}</a>{policy.after}
+    </p>
+  </div>
+  <section data-contributor-wall aria-labelledby="contributors" class="mt-section">
+    <Heading level={2} id="contributors" className="mt-0 mb-v-3">
+      {p.wallTitle}
+    </Heading>
+    <p class="mt-0 mb-0 text-copy">
+      {table.before}<a class="underline decoration-hairline" href={peopleHref("contributors", locale)}>{p.table}</a>{table.after}
+    </p>
+  </section>
+</Page>

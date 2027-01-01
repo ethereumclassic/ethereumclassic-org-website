@@ -1,0 +1,11 @@
+provider: youtube
+id: 1JeL4pAjmXM
+title: Securing Ethereum Classic via Checkpointing
+date: 2020-08-25
+channel: Input Output Global
+tags: [development]
+legacySlug: 2020-08-25-securing-ethereum-classic-via-checkpointing
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: account-closed

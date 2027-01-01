@@ -1,0 +1,5 @@
+title: Besu releases
+kind: github-releases
+repo: besu-eth/besu
+trusted: true
+since: 2026-01-01

@@ -1,0 +1,25 @@
+---
+
+import PageHeader from "../ui/PageHeader.astro";
+import { cx, linkQuiet } from "../ui/primitives";
+
+interface Props {
+  locale: string;
+  title: string;
+  fallback?: boolean;
+  date: string;
+  channel?: string;
+  channelUrl?: string;
+  watch?: { href: string; label: string };
+}
+
+const p = Astro.props;
+---
+
+<PageHeader title={p.title} fallback={p.fallback} essay locale={p.locale}>
+  <Fragment slot="meta">
+    <time datetime={p.date}>{p.date}</time>
+    {p.channel && (p.channelUrl ? <a href={p.channelUrl} rel="noopener" data-video-channel>{p.channel}</a> : <span>{p.channel}</span>)}
+    {p.watch && <a href={p.watch.href} rel="noopener" data-video-link-watch class={cx(linkQuiet, "arrow-after")}>{p.watch.label}</a>}
+  </Fragment>
+</PageHeader>

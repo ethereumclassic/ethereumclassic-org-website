@@ -1,0 +1,490 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { treeIconNames } from "../../layouts/tree-icons";
+import SubmitTile from "../banners/SubmitTile.astro";
+import { AtlasLegend } from "../graph/AtlasLegend";
+import { NextCall } from "../news/NextCall";
+import Relations from "../news/Relations.astro";
+import { Hit } from "../search/Hit";
+import { hitLook } from "../search/hit-look";
+import { Empty, Skeleton } from "../search/ResultStates";
+import { SearchIcon } from "../search/SearchIcon";
+import { searchStrings } from "../search/strings";
+import { Attribution } from "../ui/Attribution";
+import { Card } from "../ui/Card";
+import { CategoryIcon } from "../ui/CategoryIcon";
+import DataTable from "../ui/DataTable.astro";
+import { DotMap } from "../ui/DotMap";
+import EmptyState from "../ui/EmptyState.astro";
+import Figure from "../ui/Figure.astro";
+import FilterTabs from "../ui/FilterTabs.astro";
+import * as Icons from "../ui/Icons";
+import Listing from "../ui/Listing.astro";
+import * as MetaGlyphs from "../ui/MetaGlyphs";
+import PrevNext from "../ui/PrevNext.astro";
+import {
+  Button,
+  buttonVariants,
+  Chip,
+  Collection,
+  cx,
+  EntityRow,
+  Field,
+  glass,
+  Heading,
+  IconButton,
+  iconButtonVariants,
+  Kbd,
+  Kicker,
+  linkClaim,
+  linkInline,
+  linkNav,
+  linkQuiet,
+  linkTitle,
+  Meta,
+  menuLink,
+  Notice,
+  Panel,
+  RowList,
+  RuledGrid,
+  Square,
+  Stat,
+  squareFrames,
+  tileClass,
+} from "../ui/primitives";
+import YearPager from "../ui/YearPager.astro";
+import Categories from "../wiki/Categories.astro";
+import { InlineList } from "../wiki/InlineList";
+import { ItemLink } from "../wiki/ItemLink";
+import { ItemList } from "../wiki/ItemList";
+import type { LinkItem } from "../wiki/items";
+import { ProjectCard } from "../wiki/ProjectCard";
+import type { ProjectCardProps } from "../wiki/project-card";
+
+const locale = "en";
+const t = ui(locale);
+const strings = searchStrings(t);
+
+const knobName = "font-mono text-meta text-dim";
+const label = cx(knobName, "mt-v-6 mb-v-2");
+const row = "my-v-4 flex flex-wrap items-center gap-x-3 gap-v-3";
+const stack = "my-v-4 flex flex-col gap-v-3";
+const cell = "m-0 flex flex-col items-start gap-v-1.5";
+
+const link = (
+  key: string,
+  kind: string,
+  title: string,
+  url: string,
+  extra: Partial<LinkItem> = {},
+): LinkItem => ({ key, kind, title, url, stub: false, external: false, ...extra });
+const items: LinkItem[] = [
+  link("core-geth", "project", "Core-Geth", "/core-geth/", {
+    summary: "The Go client for Ethereum Classic, run by most of the network's nodes.",
+    popular: "Popular",
+  }),
+  link("thanos", "fork", "Thanos", "/thanos/", {
+    summary: "Thanos cut the DAG size so 3 and 4 GB cards could keep mining.",
+    date: "2020-11-28",
+  }),
+  link("ecip-1046", "ecip", "ECIP-1046", "/ecip-1046/", { stub: true }),
+  link("flexpool", "project", "Flexpool", "/flexpool/", {
+    lifecycle: { status: "retired", label: "Retired since 2026-01-17" },
+  }),
+  link("coindesk", "news", "An article on another site", "https://www.coindesk.com/", {
+    external: true,
+    source: "coindesk.com",
+    date: "2026-10-11",
+  }),
+];
+const card = (extra: Partial<ProjectCardProps>): ProjectCardProps => ({
+  locale,
+  item: items[0] as LinkItem,
+  monogram: "CG",
+  categories: ["client"],
+  platforms: ["linux", "macos", "windows"],
+  trust: ["openSource", "audits"],
+  links: [{ kind: "homepage", url: "https://core-geth.org/" }],
+  ...extra,
+});
+const cards: ProjectCardProps[] = [
+  card({ icon: { src: "/icon-192.png", width: 192, height: 192 }, color: "#3ab83a" }),
+  card({
+    item: link("etcswap-v3", "project", "ETCswap V3", "/etcswap-v3/", {
+      summary: "A decentralized exchange on Ethereum Classic.",
+    }),
+    monogram: "E",
+    categories: ["dapp"],
+    platforms: ["web"],
+    trust: ["openSource", "verifiedContracts"],
+    links: [{ kind: "app", url: "https://v3.etcswap.org" }],
+  }),
+  card({
+    item: link("flexpool", "project", "Flexpool", "/flexpool/", {
+      summary: "A mining pool that stopped in 2026.",
+    }),
+    monogram: "F",
+    categories: ["pool"],
+    platforms: [],
+    trust: [],
+    links: [],
+    lifecycle: "retired",
+    lifecycleSince: "2026-01-17",
+  }),
+  card({
+    item: link("exchangio", "project", "Exchangio", "/exchangio/"),
+    monogram: "E",
+    categories: ["exchange"],
+    platforms: ["web"],
+    trust: [],
+    links: [],
+    reported: true,
+  }),
+];
+
+type Glyph = (props: { className?: string }) => unknown;
+const glyphsOf = (module: Record<string, unknown>, suffix: string) =>
+  Object.entries(module).filter(
+    (entry): entry is [string, Glyph] =>
+      entry[0].endsWith(suffix) && typeof entry[1] === "function",
+  );
+const icons = glyphsOf(Icons, "Icon").filter(([name]) => name !== "TrendIcon");
+const metaGlyphs = glyphsOf(MetaGlyphs, "Glyph");
+
+const notices = ["note", "info", "caution"] as const;
+const panelTones = ["deep", "alt", "ink"] as const;
+const panelPaddings = ["none", "sm", "md", "lg", "figure"] as const;
+const squareSizes = ["glyph", "xs", "sm", "md", "lg", "xl", "2xl"] as const;
+const hit = {
+  url: "/thanos/",
+  title: "Thanos",
+  excerpt: "<mark>Thanos</mark> cut the DAG size so 3 and 4 GB cards could keep mining.",
+  type: "fork",
+  date: "2020-11-28",
+  external: false,
+  aliases: ["ECIP-1099"],
+};
+---
+
+<h2 id="more">More Components</h2>
+<p class="mt-0 mb-v-4 text-meta text-dim">Every shared component and variant the sections above leave out.</p>
+
+<h3 id="more-buttons">Buttons in Use</h3>
+<div class={row}>
+  <Button as="a" href="/news/">A link as a button</Button>
+  <Button as="a" variant="primary" href="https://ethereumclassic.org/" rel="noopener">
+    Open Call Page
+    <Icons.ArrowOutIcon />
+  </Button>
+  <Button size={{ base: "sm", md: "md" }}>Small on a phone</Button>
+</div>
+<div class={row} role="group" aria-label="Range">
+  {["1 Month", "1 Year", "All"].map((label, i) => <Button size="sm" variant={i === 1 ? "primary" : "default"} aria-pressed={i === 1}>{label}</Button>)}
+</div>
+<div class={cx(row, "rounded-md bg-accent-wash px-4 py-v-4")}>
+  {buttonVariants.map((variant) => <Button glass variant={variant}>{`glass ${variant}`}</Button>)}
+  {iconButtonVariants.map((variant) => <IconButton glass variant={variant} label={`Add, glass ${variant}`}><Icons.PlusIcon weight="tool" size="glyph" /></IconButton>)}
+  <IconButton disabled label="Add, disabled"><Icons.PlusIcon weight="tool" size="glyph" /></IconButton>
+</div>
+
+<h3 id="more-forms">Form Controls</h3>
+<div class={stack}>
+  <Field placeholder="Find a page" aria-label="Find a page, with a leading glyph and a key hint">
+    <SearchIcon slot="leading" size="glyph" />
+    <Kbd slot="trailing" size="meta">/</Kbd>
+  </Field>
+  <Field type="search" placeholder="Filter the map" aria-label="Filter, with a count">
+    <span slot="trailing" class="font-mono text-meta text-dim">12 of 480</span>
+  </Field>
+</div>
+<form class="my-v-4 grid gap-x-6 gap-v-4 sm:grid-cols-2" onsubmit="return false">
+  <label class="flex flex-col gap-v-1.5">A text input<input type="text" placeholder="0x0000…" /></label>
+  <label class="flex flex-col gap-v-1.5">A number input<input type="number" value="61" /></label>
+  <label class="flex flex-col gap-v-1.5">A select
+    <select>
+      <option>Ethereum Classic</option>
+      <option>Mordor</option>
+    </select>
+  </label>
+  <label class="flex flex-col gap-v-1.5">A disabled input<input type="text" value="Read only" disabled /></label>
+  <label class="flex flex-col gap-v-1.5 sm:col-span-2">A textarea<textarea rows="3">A note that runs
+over two lines.</textarea></label>
+  <fieldset class="flex flex-col gap-v-1.5">
+    <legend>Checkboxes</legend>
+    <label class="flex items-center gap-2"><input type="checkbox" checked />Mainnet</label>
+    <label class="flex items-center gap-2"><input type="checkbox" />Mordor</label>
+    <label class="flex items-center gap-2"><input type="checkbox" disabled />Kotti, retired</label>
+  </fieldset>
+  <fieldset class="flex flex-col gap-v-1.5">
+    <legend>Radios</legend>
+    <label class="flex items-center gap-2"><input type="radio" name="kit-sync" checked />Snap sync</label>
+    <label class="flex items-center gap-2"><input type="radio" name="kit-sync" />Full sync</label>
+    <label class="flex items-center gap-2"><input type="radio" name="kit-sync" />Archive</label>
+  </fieldset>
+  <label class="flex flex-col gap-v-1.5">A range<input type="range" min="0" max="100" value="40" /></label>
+  <label class="flex flex-col gap-v-1.5">Progress<progress max="100" value="64">64%</progress></label>
+</form>
+<p class={label}>The atlas legend, a checkbox inside each chip.</p>
+<div class={row}>
+  <AtlasLegend
+    kinds={["project", "fork", "ecip", "person"]}
+    chosen={new Set(["ecip"])}
+    all="All"
+    onAll={() => {}}
+    swatches={new Map([["project", "var(--green)"], ["fork", "var(--amber)"], ["ecip", "var(--eth)"], ["person", "var(--dim)"]])}
+    counts={new Map([["project", 412], ["fork", 31], ["ecip", 96], ["person", 43]])}
+    labels={{ project: "Project", fork: "Fork", ecip: "ECIP", person: "Person" }}
+    show="Show"
+    stubs="Stubs"
+    stubCount={120}
+    hideStubs={false}
+    onStubs={() => {}}
+    open
+    disabled={false}
+    onToggle={() => {}}
+  />
+</div>
+
+<h3 id="more-notices">Notices</h3>
+{notices.map((variant) => <Notice variant={variant} lead={`${variant}.`}>{`The ${variant} variant, with a lead and `}<a href="/news/">a link</a>.</Notice>)}
+{notices.map((variant) => <Notice variant={variant}>{`The ${variant} variant, with no lead.`}</Notice>)}
+<Notice spacing="none">A notice with no space under it, as a stack of notices sets its own.</Notice>
+<div class={stack}>
+  <SubmitTile kind="link" locale={locale} />
+  <SubmitTile kind="post" locale={locale} />
+  <SubmitTile kind="video" locale={locale} />
+  <SubmitTile kind="app" locale={locale} />
+</div>
+
+<h3 id="more-kickers">Kickers, Headings and Meta Lines</h3>
+<div class={row}>
+  <Kicker className="m-0">Accent</Kicker>
+  <Kicker tone="dim" className="m-0">Dim</Kicker>
+  <Kicker mono className="m-0">Accent Mono</Kicker>
+  <Kicker tone="dim" mono className="m-0">Dim Mono</Kicker>
+  <Kicker size="micro" className="m-0">Accent Micro</Kicker>
+  <Kicker tone="dim" size="micro" className="m-0">Dim Micro</Kicker>
+  <Kicker tone="dim" size="micro" mono className="m-0">Dim Micro Mono</Kicker>
+</div>
+<div class={stack}>
+  <Heading level={2} look="display" className="m-0">Explore Classic</Heading>
+  <Heading level={2} look="display-sm" className="m-0">Explore Classic</Heading>
+  <Heading level={2} look="h1" className="m-0">A Markdown Title</Heading>
+  <Heading level={2} look="essay" className="m-0">A Page Title</Heading>
+  <Heading level={2} className="m-0">A Section Heading</Heading>
+  <Heading level={3} className="m-0">A Subheading</Heading>
+  <h4 class="m-0">A Fourth Heading Outside Prose</h4>
+</div>
+<div class={stack}>
+  <Meta><span>Post</span><time datetime="2026-10-20">2026-10-20</time><data value="6">6 min</data><a href="/news/" class={linkQuiet}>A quiet link</a></Meta>
+  <Meta mono><span>21,904,113</span><span>188.69 TH/s</span><span>13.1 s</span></Meta>
+  <Meta spread><span class="min-w-0 truncate">Bob Summerwill</span><time datetime="2026-10-20">2026-10-20</time></Meta>
+</div>
+
+<h3 id="more-links">Links</h3>
+<div class={row}>
+  <a href="/news/" class={linkTitle}>linkTitle</a>
+  <a href="/news/" class={linkQuiet}>linkQuiet</a>
+  <a href="/news/" class={linkNav}>linkNav</a>
+  <a href="/news/" class={linkInline}>linkInline</a>
+  <a href="/news/" class={linkClaim}>linkClaim</a>
+  <a href="https://ethereumclassic.org/" rel="noopener" class={cx(linkQuiet, "arrow-after")}>a link that leaves</a>
+</div>
+<Panel variant="popover" padding="sm" className="my-v-4 w-max max-w-full">
+  <ul class="m-0 flex list-none flex-col p-0">
+    <li class="m-0"><a href="/explore/" aria-current="true" class={menuLink}><CategoryIcon name="server" className="me-[0.5em] text-dim" />Node Clients</a></li>
+    <li class="m-0 mt-v-1 border-t border-line pt-v-1"><a href="/explore/" class={menuLink}><CategoryIcon name="wallet" className="me-[0.5em] text-dim" />Wallets</a></li>
+    <li class="m-0"><a href="/explore/" class={menuLink}><CategoryIcon name="swap" className="me-[0.5em] text-dim" />Exchanges</a></li>
+  </ul>
+</Panel>
+<div class="my-v-4 rounded-md bg-accent-wash px-4 py-v-4">
+  <div class={cx(glass, "rounded-md px-4 py-v-4 text-ui")}>The glass ground, over a wash.</div>
+</div>
+
+<h3 id="more-panels">Panels</h3>
+<div class="my-v-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-x-4 gap-v-4">
+  {panelTones.map((tone) => <Panel tone={tone}><p class="m-0 text-ui">{`tone ${tone}`}</p></Panel>)}
+  {panelPaddings.map((padding) => <Panel padding={padding}><p class="m-0 text-ui">{`padding ${padding}`}</p></Panel>)}
+  <Panel border={false}><p class="m-0 text-ui">no border</p></Panel>
+  <Panel text="small"><p class="m-0">small text</p></Panel>
+</div>
+<Panel joinedBelow className="mt-v-4"><p class="m-0 text-ui">A panel joined to the frame under it.</p></Panel>
+<Panel tone="alt" className="mb-v-4"><p class="m-0 text-ui">The frame under it.</p></Panel>
+
+<h3 id="more-tiles">Tiles and Cards</h3>
+<div class="my-v-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-x-4 gap-v-4">
+  <a href="/explore/" class={cx("group block no-underline", tileClass({ tone: "raised", pad: "md" }))}><span class="block text-ui font-medium text-head">raised</span><span class="block text-small text-dim">The lighter ground.</span></a>
+  <a href="/explore/" class={cx("group block no-underline", tileClass({ tone: "plain", pad: "sm" }))}><span class="block text-ui font-medium text-head">plain, pad sm</span><span class="block text-small text-dim">The close padding.</span></a>
+  <a href="/explore/" class={cx("group block no-underline", tileClass({ tone: "plain", pad: "md", ruled: true }))}><span class="block text-ui font-medium text-head">ruled</span><span class="block text-small text-dim">Room for a start rule.</span></a>
+</div>
+<Collection count={6} layout="grid" breakout={false} maxCols={3} className="mb-v-6">
+  <Card href="/news/blog/" title="The Meaning of Finality in Ethereum Classic" rule="accent" label="Post" summary="Finality is the moment at which transferred funds become the possession of the receiving party." date="2023-04-25" aside="Donald McIntyre" />
+  <Card href="/news/blog/" title="Proof of Work Is Not Voting" rule="amber" label="Opinion" summary="A summary that runs past three lines is cut with an ellipsis, so every card in a row keeps the same height whatever its text, and this one is written long enough to show that." lines={3} date="2022-11-16" aside="Bob Summerwill" />
+  <Card href="/news/videos/" title="What Makes Ethereum Classic Valuable?" rule="strong" label="Video" date="2017-01-10" aside="Savage Profits" asideHref="https://www.youtube.com/@SavageProfits" />
+  <Card href="https://www.coindesk.com/" title="An article on another site" external label="Link" date="2026-10-11" aside="coindesk.com" />
+  <Card href="/news/" title="A raised card" raised summary="The lighter ground, with a summary of two lines at most." lines={2} date="2026-10-20" />
+  <Card href="/news/" title="A card with a title alone" />
+</Collection>
+<Collection count={3} layout="list" breakout={false} className="mb-v-6">
+  <Card href="/news/" title="A collection as a list" summary="One column, each card the full width." date="2026-10-20" />
+  <Card href="/news/" title="A second card" date="2026-09-02" />
+  <Card href="/news/" title="A third card" date="2026-08-14" />
+</Collection>
+
+<h3 id="more-projects">Project Rows and Item Lists</h3>
+<RowList className="mb-v-6">
+  {cards.map((c) => <ProjectCard card={c} />)}
+</RowList>
+<p class={label}>ItemList as rows, with dates and summaries</p>
+<ItemList items={items} dates summaries />
+<p class={label}>ItemList as tiles</p>
+<ItemList items={items} summaries display="tiles" collection={{ layout: "grid", breakout: false, maxCols: 3 }} />
+<p class={label}>ItemList as names</p>
+<ItemList items={items} display="names" collection={{ layout: "grid", breakout: false, maxCols: 3 }} />
+<p class={label}>InlineList and a link with its lifecycle</p>
+<InlineList items={items.map((i) => ({ title: i.title, url: i.url, stub: i.stub }))} />
+<p class="my-v-4"><ItemLink item={items[3] as LinkItem} /></p>
+<ItemList items={[]} empty="Nothing is listed here yet." />
+<p class={label}>Relations, the lines under a post</p>
+<Relations
+  rows={[
+    { section: "about", label: "About", items: items.slice(0, 3) },
+    { section: "mentions", label: "Mentions", items: items.slice(3) },
+    { section: "tags", label: "Tags", chips: [{ label: "Education", href: "/news/blog/" }, { label: "Mining", href: "/news/blog/" }, { label: "Opinion", href: "/news/blog/" }] },
+  ]}
+/>
+<p class={label}>The categories of the Explore page</p>
+<Categories
+  top
+  locale={locale}
+  items={[
+    { key: "clients", title: "Node Clients", icon: "server", href: "/clients/", pages: 12, children: [] },
+    {
+      key: "wallets",
+      title: "Wallets",
+      icon: "wallet",
+      href: "/wallets/",
+      pages: 42,
+      children: [
+        { key: "hardware", title: "Hardware Wallets", icon: "wallet", pages: 5, children: [] },
+        { key: "software", title: "Software Wallets", icon: "wallet", pages: 37, children: [] },
+      ],
+    },
+    { key: "exchanges", title: "Exchanges", icon: "swap", href: "/exchanges/", pages: 58, children: [] },
+  ]}
+/>
+
+<h3 id="more-badges">Badges and Marks</h3>
+<RowList className="mb-v-6">
+  <EntityRow title="Core-Geth v1.12.23" href="/news/" date="2026-08-14" label="Release">
+    <Chip slot="trail" tone="positive">Latest</Chip>
+  </EntityRow>
+  <EntityRow title="Core-Geth" href="/core-geth/" popular="Popular" summary="The Popular mark, with the featured wash." />
+  <EntityRow title="Parity Ethereum" href="/explore/" retired summary="A retired project." chips={[{ label: "Retired", tone: "caution" }, { label: "Open Source", tone: "positive" }]} />
+  <EntityRow title="ECIP-1046" href="/ecip-1046/" stub summary="A stub." />
+</RowList>
+<div class={row}>
+  <Chip tone="positive" href="/explore/">a positive link</Chip>
+  <Chip tone="caution" href="/explore/">a caution link</Chip>
+  <Chip shape="pill" selected>a selected pill</Chip>
+  <span class="text-ui">Blog<span class="ms-1.5 font-mono text-meta text-dim">405</span></span>
+  <small>small print, the lifecycle badge's look</small>
+</div>
+
+<h3 id="more-tables">Tables and Figures</h3>
+<DataTable
+  caption="Mining pools by their share of the last 1,000 blocks"
+  stickyFirst
+  popular={[0]}
+  columns={[
+    { key: "pool", label: "Pool" },
+    { key: "share", label: "Share", numeric: true },
+    { key: "fee", label: "Fee", numeric: true },
+    { key: "payout", label: "PPLNS", center: true },
+    { key: "address", label: "Address" },
+    { key: "site", label: "Site" },
+  ]}
+  rows={[
+    { pool: { text: "2Miners", href: "/explore/", badge: "Popular", icon: { monogram: "2" } }, share: "31.2%", fee: "1%", payout: { text: "Yes", check: true }, address: { text: "0x2624…8cDC", mono: true }, site: { text: "2miners.com", href: "https://2miners.com/", external: true } },
+    { pool: { text: "F2Pool", href: "/explore/", icon: { image: { src: "/icon-192.png", width: 192, height: 192 } } }, share: "22.4%", fee: "1%", payout: { text: "No", check: false }, address: { text: "0xEce0…0b39", mono: true }, site: { text: "f2pool.com", href: "https://www.f2pool.com/", external: true } },
+    { pool: "Solo miners", share: "3.1%", fee: null, payout: null, address: null, site: null },
+  ]}
+/>
+<RuledGrid as="dl" cols={{ base: 1, sm: 2 }} rules="cells" className="mb-v-6">
+  <Stat size="lg" label="Block Height" value="21,904,113" source={{ label: "Blockscout", href: "https://etc.blockscout.com/" }} sourceWord="Source" />
+  <Stat size="lg" label="Hashrate" value="188.69" unit="TH/s" />
+  <Stat size="lg" label="Supply" value="152.4" unit="M ETC" />
+  <Stat size="lg" label="Block Time" value="13.1" unit="s" />
+</RuledGrid>
+<div class={stack}>
+  <Attribution time="2026-11-21T08:00:00Z" timeText="2026-11-21 08:00 UTC" words={{ heading: "Sources", stale: "stale" }} lead="The median of the sources that answered." note="Hashrate is difficulty over the block time." sources={[{ name: "Blockscout", href: "https://etc.blockscout.com/", external: true, detail: "etc.blockscout.com" }, { name: "Rivet", href: "https://rivet.cloud/", external: true, detail: "etc.rivet.link" }, { name: "How the figures are worked out", href: "/stats/" }]} />
+  <Attribution stale time="2026-11-19T08:00:00Z" timeText="2026-11-19 08:00 UTC" words={{ heading: "Sources", stale: "stale" }} sources={[{ name: "Blockscout", href: "https://etc.blockscout.com/", external: true }]} />
+</div>
+<Panel padding="figure" className="my-v-4">
+  <DotMap
+    label="Nodes by country, the United States first, then Germany and Singapore"
+    bubbles={[
+      { key: "us", x: 30, y: 18, r: 4, title: "United States, 120" },
+      { key: "de", x: 74, y: 14, r: 2.5, title: "Germany, 40" },
+      { key: "sg", x: 113, y: 32, r: 2, title: "Singapore, 22" },
+      { key: "br", x: 49, y: 39, r: 1.5, title: "Brazil, 9" },
+    ]}
+  />
+</Panel>
+<Figure src="/etc-social-card.png" width={512} height={512} alt="The site's social card">
+  <Fragment slot="caption">A figure from a file, its caption with <a href="/brand/">a link</a>.</Fragment>
+</Figure>
+
+<h3 id="more-navigation">Tabs, Pagers and Empty States</h3>
+<FilterTabs tabs={[{ label: "Tree", href: "/sitemap/", current: true }, { label: "A to Z", href: "/sitemap/a-z/" }]}>
+  <details slot="end">
+    <summary class="cursor-pointer py-v-2 text-ui whitespace-nowrap">Browse Tags</summary>
+  </details>
+</FilterTabs>
+<YearPager heading="Earlier Years" years={[{ year: 2026, href: "/news/", current: true, count: 212 }, { year: 2025, href: "/news/", count: 187 }, { year: 2024, href: "/news/", count: 143 }, { year: 2023, href: "/news/", count: 96 }]} />
+<PrevNext label="Videos" previous={{ title: "What Makes Ethereum Classic Valuable? Why Should You HODL?", href: "/news/videos/", image: { src: "/etc-social-card.png", width: 512, height: 512 }, date: "2017-01-10" }} next={{ title: "How to Mine Ethereum Classic on Windows", href: "/news/videos/", image: { src: "/etc-social-card.png", width: 512, height: 512 }, date: "2017-01-26" }} />
+<PrevNext label="Why Ethereum Classic?" previousLabel="Previous Part" previous={{ title: "Code is Law", href: "/why-code-is-law/" }} />
+<PrevNext label="Why Ethereum Classic?" nextLabel="Continue Reading" next={{ title: "Decentralism", href: "/why-decentralism/" }} />
+<Listing items={items.map((i) => ({ title: i.title, href: i.url, date: i.date, summary: i.summary, external: i.external, stub: i.stub }))} count={1509} limit={3} allHref="/news/" />
+<EmptyState text="Nothing matches that filter." links={[{ label: "Explore", href: "/explore/" }, { label: "News", href: "/news/" }, { label: "Search", href: "/search/" }]} />
+
+<h3 id="more-news">The Next Call and Search Results</h3>
+<NextCall
+  call={{ when: "next", title: "Community Call 42", href: "/news/", date: "2026-12-01", time: "15:00", summary: "Olympia, the treasury and the client releases.", join: "https://cc.ethereumclassic.org/", all: "/events/" }}
+  strings={{ nextCall: t.news.nextCall, joinCall: t.news.joinCall, allCalls: t.news.allCalls, utc: t.infobox.utc }}
+/>
+<RowList as="ol" className="my-v-6">
+  <Hit hit={hit} query="thanos" strings={strings} look={hitLook.page} />
+  <Hit hit={{ url: "/news/blog/", title: "Proof of Work Is Not Voting", excerpt: "Miners do not <mark>vote</mark>, they follow the rules the nodes enforce.", type: "post", kind: "opinion", date: "2022-11-16", external: false }} query="vote" strings={strings} look={hitLook.page} />
+  <Hit hit={{ url: "https://www.coindesk.com/", title: "An article on another site", excerpt: "A link that <mark>leaves</mark> the site.", type: "news", source: "coindesk.com", date: "2026-10-11", external: true }} query="leaves" strings={strings} look={hitLook.page} />
+</RowList>
+<Skeleton look={hitLook.page} />
+<Empty query="thanoss" strings={strings} page />
+
+<h3 id="more-icons">Icons</h3>
+<p class={label}>Icons, at the tool weight</p>
+<ul class="my-v-4 grid list-none grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-v-3 p-0">
+  {icons.map(([name, Icon]) => <li class="m-0 flex items-center gap-2 text-head"><Icon /><code class={knobName}>{name.replace(/Icon$/, "")}</code></li>)}
+</ul>
+<p class={label}>The trend arrow, by direction</p>
+<ul class="my-v-4 flex list-none flex-wrap gap-x-5 gap-v-3 p-0">
+  {(["up", "down", "flat"] as const).map((trend) => <li class="m-0 flex items-center gap-1.5 text-ui text-head"><Icons.TrendIcon trend={trend} /><code class={knobName}>{trend}</code></li>)}
+</ul>
+<p class={label}>Meta glyphs, at the size of their text</p>
+<ul class="my-v-4 flex list-none flex-wrap gap-x-5 gap-v-3 p-0">
+  {metaGlyphs.map(([name, Glyph]) => <li class="m-0 flex items-center gap-1.5 text-ui text-head"><Glyph /><code class={knobName}>{name.replace(/Glyph$/, "")}</code></li>)}
+</ul>
+<p class={label}>Category icons</p>
+<ul class="my-v-4 grid list-none grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-x-3 gap-v-3 p-0">
+  {treeIconNames.map((name) => <li class="m-0 flex items-center gap-2 text-head"><CategoryIcon name={name} /><code class={knobName}>{name}</code></li>)}
+</ul>
+
+<h3 id="more-squares">Squares</h3>
+<ul class="my-v-4 flex list-none flex-wrap items-end gap-x-4 gap-v-4 p-0">
+  {squareSizes.map((size) => <li class={cell}><Square size={size} frame="line" ground="alt" /><code class={knobName}>{size}</code></li>)}
+  {squareFrames.map((frame) => <li class={cell}><Square size="lg" frame={frame} ground="alt" /><code class={knobName}>{`frame ${frame}`}</code></li>)}
+  <li class={cell}><Square size="lg" round frame="line" ground="alt" /><code class={knobName}>round</code></li>
+  <li class={cell}><Square size="lg" plate="light" /><code class={knobName}>plate light</code></li>
+  <li class={cell}><Square size="lg" plate="dark" /><code class={knobName}>plate dark</code></li>
+</ul>

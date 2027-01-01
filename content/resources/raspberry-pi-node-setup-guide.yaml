@@ -1,0 +1,6 @@
+title: Raspberry Pi Node Setup Guide
+url: https://docs.coregeth.com/getting-started/run/linux/
+kind: article
+summary: Install Core-Geth for ARM and run an Ethereum Classic node on Raspberry Pi Linux.
+about: [development-guides, developer-tools]
+tags: [getting-started, node-deployment]

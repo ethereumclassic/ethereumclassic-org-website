@@ -1,0 +1,10 @@
+---
+title: OpenEthereum und Multi-Geth stellen die ETC-Unterstützung ein
+summary: Am 2020-07-16 führte OpenEthereum einen Pull Request zur Entfernung von Ethereum Classic zusammen, und Multi-Geth entfernte es am 2020-07-31, sodass Core-Geth und Besu als die Clients übrig blieben, die künftigen Forks von ETC folgen konnten.
+caption: Zwei Clients, auf denen die meisten ETC-Nodes liefen, verlassen die Chain.
+translation: machine
+---
+
+Der OpenEthereum-Entwickler vorot93 eröffnete am 2020-07-15 den Pull Request „Remove Ethereum Classic“, verwies auf „anhaltende negative Publicity von ETC-Stakeholdern“ und schloss mit „Vielleicht ist es Zeit für eine Scheidung.“ [[wei-tang]] stimmte noch am selben Tag zu und ergänzte, die ETC-Unterstützung in Multi-Geth werde „ebenfalls gerade eingestellt“. Georgi87 stimmte zu, damit Gnosis „unsere Entwicklungsarbeit auf das Ethereum-Mainnet konzentrieren“ könne, und der Pull Request wurde am 2020-07-16 um 16:54 UTC zusammengeführt. [[bob-summerwill]] antwortete, die Codebasis werde „immer noch von fast 50 % der Endnutzer bei ETC verwendet“ und die Cooperative werde [[core-geth]] und Hyperledger Besu empfehlen ([GitHub](https://github.com/openethereum/parity-ethereum/pull/11821)). OpenEthereum gab dies am 2020-07-21 auf X bekannt ([OpenEthereum](https://x.com/OpenEthereumOrg/status/1285555754775322626)).
+
+CoinDesk zählte 615 ETC-Nodes, davon 294 mit OpenEthereum und 131 mit Multi-Geth, sodass 425 künftigen Forks nicht folgen würden. Besu hatte drei und Core-Geth 187 ([CoinDesk](https://www.coindesk.com/tech/2020/07/20/openethereum-supported-50-of-ethereum-classic-nodes-now-its-leaving-the-project)). Multi-Geth v1.9.18 entfernte ETC am 2020-07-31 mit der Begründung, Ethereum Classic habe mit Phoenix „sein Kernprinzip gebrochen“, die Unveränderlichkeit, und verwies auf „übermäßige Toxizität in der Community“ ([GitHub](https://github.com/multi-geth/multi-geth/releases/tag/v1.9.18)). Noch am selben Tag begann ein 51-%-Angriff ([[attack-2020-08-a]]). OpenEthereum v3.1.0 entfernte Classic am 2020-11-03 aus seinem Code ([GitHub](https://github.com/openethereum/openethereum/releases/tag/v3.1.0)).

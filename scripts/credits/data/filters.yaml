@@ -1,0 +1,27 @@
+# What the credits job leaves out. See docs/history.md.
+# Changing a rule here takes a rerun of `pnpm credits` and a review of its diff.
+
+# Commit authors that are machines or test accounts. Matched without case
+# against the author name and the email, never written anywhere.
+bots:
+  names:
+    - "*[bot]"
+    - Test User
+    - testttt
+    - GitHub
+  emails:
+    - "*[bot]@users.noreply.github.com"
+    - build.bot@ethereumclassic.org
+    - testing@test.com
+    - test@test.com
+    - noreply@github.com
+
+# Author names that many people share, so two identities never join on them
+# alone. Travis CI commits join their person through the email instead.
+sharedNames:
+  - Travis CI
+  - German Translator
+  - German/English Translator
+  - Test User
+  - root
+  - ubuntu

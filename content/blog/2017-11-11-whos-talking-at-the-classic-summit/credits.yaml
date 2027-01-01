@@ -1,0 +1,4 @@
+- { person: anthony-lusardi, role: author, origin: git, hash: c28c31 }
+- { person: istora-mandiri, role: editor, from: 2020-01-21, to: 2022-03-01, edits: 3, origin: git, hash: 5101b3 }
+- { person: anthony-lusardi, role: editor, from: 2017-11-11, to: 2017-11-11, edits: 2, origin: git, hash: c8f841 }
+- { person: r0n1n, role: editor, from: 2020-04-21, to: 2020-04-21, edits: 1, origin: git, hash: f3f0aa }

@@ -1,0 +1,206 @@
+---
+
+import { getCollection } from "astro:content";
+import type { z } from "astro/zod";
+import {
+  figureSources,
+  type SourcePages,
+  sourceEntities,
+  sourceNames,
+} from "../../../components/data/figure-sources";
+import { LiveFigures } from "../../../components/data/LiveFigures";
+import { formatTime, si } from "../../../components/data/live-format";
+import { NetworkSection, networkLinks } from "../../../components/data/NetworkSection";
+import { PoolShares } from "../../../components/data/PoolShares";
+import { rpcProviderRefs } from "../../../components/data/rpc-providers";
+import { statGlyphs } from "../../../components/data/stat-glyphs";
+import { network as networkConfig } from "../../../components/landing/landing.config";
+import { graphLinks } from "../../../components/landing/landing-data";
+import { networkView } from "../../../components/landing/network-data";
+import { Attribution } from "../../../components/ui/Attribution";
+import EmptyState from "../../../components/ui/EmptyState.astro";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { fillCols, fillSpan, RuledGrid, Stat } from "../../../components/ui/primitives";
+import Toc from "../../../components/ui/Toc.astro";
+import { PortalHead } from "../../../components/wiki/Portal";
+import { fill, formatCount, formatDay } from "../../../i18n/format";
+import { landingUi } from "../../../i18n/landing";
+import { localizePath } from "../../../i18n/paths";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiPages } from "../../../i18n/ui-pages";
+import { uiWiki } from "../../../i18n/ui-wiki";
+import { entityItems, poolPages } from "../../../layouts/entity-data";
+import Page from "../../../layouts/Page.astro";
+import {
+  chartAnchor,
+  chartsPath,
+  figureGroups,
+  figureSparks,
+  historyKeys,
+  SPARK_DAYS,
+} from "../../../live/history-view";
+import { buildSnapshot } from "../../../live/snapshot";
+import { figureKeys } from "../../../live/types";
+import type { metricsSchema } from "../../../schemas/records";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const p = uiPages(locale).stats;
+const metrics = (await getCollection("metrics")).sort((a, b) => b.id.localeCompare(a.id));
+const latestDay = (metrics[0]?.data as z.output<typeof metricsSchema> | undefined)?.days.at(-1);
+const live = await buildSnapshot();
+const nodeView = networkView(live, networkConfig);
+const nodeLinks = await networkLinks(locale);
+const pools = live.pools;
+const pages = pools ? await poolPages(locale) : {};
+const link = await graphLinks();
+const sourcePages: SourcePages = {
+  providers: rpcProviderRefs(
+    (await entityItems(locale))
+      .filter((i) => i.node.kind === "project")
+      .map((i) => ({ title: i.title, url: i.url, data: i.entry.data as Record<string, unknown> })),
+  ),
+  byId: Object.fromEntries(
+    Object.entries(sourceEntities).flatMap(([source, id]) => {
+      const page = link(id, locale);
+      return page ? [[source, { title: page.title, href: page.href }]] : [];
+    }),
+  ),
+  names: sourceNames(p.sourceNames, locale),
+};
+const count = (n: number) => formatCount(Math.round(n), locale);
+type Figure = { key: string; value: string; label?: string };
+const network: Figure[] = latestDay
+  ? (
+      [
+        latestDay.height !== undefined && { key: "height", value: count(latestDay.height) },
+        latestDay.hashrate !== undefined && {
+          key: "hashrate",
+          value: `${si(latestDay.hashrate, 2, locale)}H/s`,
+        },
+        latestDay.difficulty !== undefined && {
+          key: "difficulty",
+          value: `${si(latestDay.difficulty, 2, locale)}H`,
+        },
+        latestDay.supply !== undefined && {
+          key: "supply",
+          value: count(latestDay.supply),
+          label: p.etcSupply,
+        },
+        latestDay.transactions !== undefined && {
+          key: "transactions",
+          value: count(latestDay.transactions),
+        },
+      ] satisfies (false | Figure)[]
+    ).filter((f) => f !== false)
+  : [];
+const charts = localizePath(chartsPath, locale);
+const shownKeys = figureKeys.filter((k) => live.figures[k]);
+const groups = figureGroups(shownKeys).map((g) => ({ ...g, title: p.history.groups[g.id] }));
+const trends = { ...(await figureSparks(shownKeys)), days: SPARK_DAYS, words: p.trend };
+const { network: net, figures: figureNames } = landingUi(locale);
+const poolWords = uiWiki(locale).pools;
+const releasesClient = nodeLinks.releasesOf?.name ?? nodeView?.releasesOf ?? "";
+const tocHeadings = [
+  { depth: 2, slug: "live", text: p.live },
+  ...groups.map((g) => ({ depth: 3, slug: g.id, text: g.title })),
+  ...(nodeView
+    ? [
+        { depth: 2, slug: "nodes", text: net.heading },
+        { depth: 3, slug: "clients", text: net.clientsHeading },
+        ...(nodeView.releases.length > 0
+          ? [
+              {
+                depth: 3,
+                slug: "releases",
+                text: fill(net.releasesHeading, { client: releasesClient }),
+              },
+            ]
+          : []),
+      ]
+    : []),
+  ...(pools ? [{ depth: 2, slug: "pools", text: p.pools }] : []),
+  { depth: 2, slug: "daily", text: p.daily },
+];
+---
+
+<Page shape="doc" title={pageTitle(p.networkTitle, t)} description={p.networkDescription} locale={locale}>
+  <PageHeader slot="header" title={p.networkTitle} dek={fill(p.dek, { time: formatTime(live.generatedAt, locale) })} locale={locale} />
+  <Fragment slot="rail">
+    <Toc headings={tocHeadings} locale={locale} />
+  </Fragment>
+  <div data-stats>
+    <section data-section="live">
+      <PortalHead id="live" title={p.live} icon={statGlyphs.live} />
+      <LiveFigures
+        client:visible
+        ground="inset"
+        snapshot={live}
+        groups={groups}
+        labels={{ ...figureNames, supply: p.etcSupply }}
+        notes={locale === "en" ? undefined : p.liveNotes}
+        trends={trends}
+        history={Object.fromEntries(historyKeys.map((k) => [k, `${charts}#${chartAnchor(k)}`]))}
+        pages={sourcePages}
+        words={p.attribution}
+        locale={locale}
+      />
+    </section>
+    {
+      nodeView && (
+        <NetworkSection
+          ground="inset"
+          view={nodeView}
+          strings={net}
+          icon={statGlyphs.nodes}
+          links={nodeLinks}
+          sources={figureSources(nodeView.figure, sourcePages)}
+          words={p.attribution}
+          topCountries={networkConfig.topCountries}
+          locale={locale}
+          className="mt-section"
+        />
+      )
+    }
+    {
+      pools && (
+        <section data-section="pools" class="mt-section">
+          <PortalHead id="pools" title={p.pools} icon={statGlyphs.pools}>
+            <Attribution
+              icon
+              words={p.attribution}
+              sources={[{ name: poolWords.blockscout, href: pools.source.url, external: true }]}
+              note={poolWords.intro}
+            />
+          </PortalHead>
+          <PoolShares client:visible intro={false} framed snapshot={pools} pages={pages} words={poolWords} locale={locale} />
+        </section>
+      )
+    }
+    <section data-section="network" class="mt-section">
+      <PortalHead id="daily" title={p.daily} icon={statGlyphs.daily}>
+        {latestDay && <Attribution icon words={p.attribution} note={fill(p.networkNote, { date: formatDay(latestDay.date, locale) })} />}
+      </PortalHead>
+      {
+        latestDay && network.length > 0 ? (
+          <RuledGrid as="dl" rules="cells" cols={fillCols} ground="inset" data-stat-grid="">
+            {network.map((f, i) => (
+              <Stat label={f.label ?? p.figures[f.key as keyof typeof p.figures]} value={f.value} data-metric={f.key} className={fillSpan(i, network.length)} />
+            ))}
+          </RuledGrid>
+        ) : (
+          <EmptyState text={p.networkEmpty} />
+        )
+      }
+    </section>
+  </div>
+</Page>
+
+<script>
+  import "../../../components/ui/attribution-hover";
+</script>

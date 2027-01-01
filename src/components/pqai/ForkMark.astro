@@ -1,0 +1,15 @@
+---
+import stinger from "../../../content/wiki/forks/stinger/symbol.svg?raw";
+import wasp from "../../../content/wiki/forks/wasp/symbol.svg?raw";
+import { spriteSymbol } from "../landing/circuit/circuit-data";
+
+interface Props {
+  fork: "wasp" | "stinger";
+  large?: boolean;
+}
+
+const { fork, large } = Astro.props;
+const { viewBox, attrs, body } = spriteSymbol(fork, { wasp, stinger }[fork]);
+---
+
+<svg viewBox={viewBox} {...attrs} aria-hidden="true" class={large ? "size-[1.15em] flex-none" : "size-[0.9em] flex-none"} set:html={body} />

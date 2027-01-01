@@ -1,0 +1,26 @@
+---
+
+import { localizePath } from "../../i18n/paths";
+import { uiNews } from "../../i18n/ui-news";
+import { FeedGlyph } from "../ui/MetaGlyphs";
+import PageHeader from "../ui/PageHeader.astro";
+import { Button } from "../ui/primitives";
+
+interface Props {
+  locale: string;
+  title: string;
+  dek?: string;
+}
+
+const { locale, title, dek } = Astro.props;
+const tn = uiNews(locale);
+---
+
+<PageHeader title={title} dek={dek} locale={locale}>
+  <Fragment slot="tools">
+    <Button as="a" size="sm" href={localizePath("/feeds/", locale)} aria-label={tn.feed.label} data-rss-link="">
+      <FeedGlyph className="text-accent" />
+      {tn.feed.button}
+    </Button>
+  </Fragment>
+</PageHeader>

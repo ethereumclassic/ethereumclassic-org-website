@@ -1,0 +1,5 @@
+title: ECIPs repository releases
+kind: github-releases
+repo: ethereumclassic/ECIPs
+trusted: true
+since: 2026-01-01

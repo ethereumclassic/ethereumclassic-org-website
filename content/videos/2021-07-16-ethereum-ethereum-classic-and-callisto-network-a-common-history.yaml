@@ -1,0 +1,13 @@
+provider: youtube
+id: 9Njsudrh51k
+title: Ethereum, Ethereum Classic and Callisto Network, a Common History.
+date: 2021-07-16
+channel: Callisto Network
+about: [callisto-network]
+channelUrl: https://www.youtube.com/@FushumaChain
+tags: [development]
+legacySlug: 2021-07-16-ethereum-ethereum-classic-and-callisto-network-a-common-history
+lifecycle:
+  status: retired
+  since: 2026-11-20
+  reason: private

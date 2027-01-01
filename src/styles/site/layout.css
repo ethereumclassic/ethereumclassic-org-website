@@ -1,0 +1,47 @@
+@layer components {
+  :root:not([data-page="landing"]) {
+    & [data-width="thin"] {
+      max-width: var(--container-measure);
+      margin-inline: auto;
+    }
+
+    @variant rail {
+      &
+        [data-page-grid]:has(> [data-page-rail])
+        > [data-page-foot]
+        > :not([data-width], [data-section="local-graph"], [data-page-details]),
+      & [data-page-grid]:has(> [data-page-rail]) [data-page-details] > :not([data-entity-links]),
+      &
+        [data-page-grid]:has(> [data-page-rail])
+        [data-entity-links]
+        > :not([data-section="local-graph"]),
+      & [data-page-grid]:has(> [data-page-rail]) [data-section="local-graph"] > :not([data-width]) {
+        max-width: min(
+          var(--container-measure),
+          calc(100% - var(--container-rail) - var(--spacing-rail-gap))
+        );
+      }
+
+      &
+        [data-shape="essay"]
+        [data-page-grid]:has(> [data-page-rail])
+        > [data-page-foot]
+        > :not([data-width], [data-page-details]),
+      &
+        [data-shape="essay"]
+        [data-page-grid]:has(> [data-page-rail])
+        [data-page-details]
+        > :not([data-entity-links]),
+      &
+        [data-shape="essay"]
+        [data-page-grid]:has(> [data-page-rail])
+        [data-entity-links]
+        > :not([data-section="local-graph"]) {
+        max-width: min(
+          var(--container-essay),
+          calc(100% - var(--container-rail) - var(--spacing-rail-gap))
+        );
+      }
+    }
+  }
+}

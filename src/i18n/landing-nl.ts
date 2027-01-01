@@ -1,0 +1,205 @@
+import type { LandingStrings } from "./landing";
+
+const ordinals = ["Eerste", "Tweede", "Derde", "Vierde", "Vijfde", "Zesde", "Zevende", "Achtste"];
+
+export const landing: LandingStrings = {
+  description:
+    "Ethereum Classic, de oorspronkelijke Ethereum-keten. Proof of work, smart contracts, een vaste voorraad en een protocol dat geen winnaars kiest.",
+  statueLabel:
+    "Vrouwe Justitia getekend in groene stippen. Eerst is het hele beeld te zien, en scrollen zoomt in op het ene deel na het andere.",
+  statueCredit: "Beeldmodel naar Lady Justice van SR_STUDIO, CC BY 4.0",
+  marquee: {
+    label: "Netwerkcijfers",
+    daysToNext: "nog ongeveer {n} dagen tot de volgende verlaging",
+    ofCap: "{n} / {cap} ETC",
+    change: {
+      up: "{pct} procent gestegen in 24 uur",
+      down: "{pct} procent gedaald in 24 uur",
+      flat: "onveranderd in 24 uur",
+      basis: "verandering in 24 uur ten opzichte van {time}, {source}",
+    },
+    capShare: "{n}",
+  },
+  figures: {
+    pendingTransactions: "Wachtende transacties (gemiddelde over 24 u)",
+    accounts: "Accounts die een transactie hebben verstuurd",
+    blockTimeMax: "Langste bloktijd (24 u)",
+    priceUsd: "Prijs (USD)",
+    priceChange24h: "Prijsverandering (24 u)",
+    marketCapUsd: "Marktkapitalisatie (USD)",
+    height: "Blokhoogte",
+    difficulty: "Moeilijkheid",
+    totalDifficulty: "Cumulatief werk",
+    blockTime: "Bloktijd",
+    gasPrice: "Aanbevolen gasprijs",
+    blockFullness: "Blokvulling (24 u)",
+    hashrate: "Hashrate",
+    era: "Tijdperk",
+    blocksToNextEra: "Blokken tot de volgende verlaging",
+    daysToNextEra: "Dagen tot de volgende verlaging (schatting)",
+    blockReward: "Blokbeloning",
+    supply: "Voorraad",
+    supplyCapShare: "Uitgegeven deel van het maximum",
+    workShareOfEthFreeze: "Werk tegenover de 58,75 ZH waarop Ethereum bevroor",
+    transactions24h: "Transacties (24 u)",
+    transactionsTotal: "Transacties in totaal",
+    addresses: "Adressen",
+    nodes: "Nodes",
+    daysSinceGenesis: "Dagen sinds genesis",
+    nodeCountries: "Landen met nodes",
+    nodeVersions: "Draaiende clientreleases",
+  },
+  figureTitle: {
+    fetched: "{source}, opgehaald {time}",
+    stale: ", laatste goede waarde, de bron antwoordt sindsdien niet",
+  },
+  search: {
+    heading: "Verken Classic",
+    examples: [
+      "core-geth",
+      "Thanos",
+      "hoeveel bevestigingen",
+      "wallets",
+      "miningpools",
+      "code is law",
+      "Spiral",
+      "proof of work",
+    ],
+    example: 'Probeer "core-geth" of "hoeveel bevestigingen"',
+    more: [
+      "ECIP-1017",
+      "Gotham",
+      "Atlantis",
+      "Agharta",
+      "Phoenix",
+      "Mystique",
+      "51%-aanval",
+      "hard fork",
+      "The DAO",
+      "block explorer",
+      "hardware wallet",
+      "MetaMask",
+    ],
+    chipsLabel: "Voorbeeldzoekopdrachten",
+  },
+  doors: {
+    heading: "Begin hier",
+    setup: {
+      title: "Een wallet instellen",
+      text: "Web-, mobiele en hardwarewallets die ETC bewaren.",
+    },
+    get: { title: "ETC kopen", text: "Exchanges en swaps die ETC aanbieden." },
+    node: {
+      title: "Een node draaien",
+      text: "Core-Geth, Besu en de andere clients, met hun syncmodi.",
+    },
+    build: {
+      title: "Bouwen",
+      text: "Dezelfde EVM en dezelfde tools. Deploy met Hardhat of Foundry.",
+    },
+    mine: { title: "ETC minen", text: "Pools, software en hardware om te minen met Etchash." },
+    faqs: {
+      title: "Lees de FAQ",
+      text: "Antwoorden voor gebruikers, beleggers, miners en ontwikkelaars.",
+    },
+    why: {
+      title: "Lees waarom ETC",
+      text: "Waar het vandaan komt, waar decentralisatie voor dient en waarom Code is Law.",
+    },
+    timeline: {
+      title: "Bekijk de tijdlijn",
+      text: "Upgrades en grote gebeurtenissen sinds 2014, en de forks die nog komen.",
+    },
+    community: {
+      title: "Word lid van de community",
+      text: "Kanalen om in te praten, teams aan het werk en evenementen om naartoe te gaan.",
+    },
+  },
+  activity: {
+    heading: "Laatste activiteit",
+    all: "Al het nieuws",
+  },
+  principles: {
+    heading: "Waar Ethereum Classic voor staat",
+    plinth: {
+      title: "Proof of work",
+      text: "Proof of Work verbindt Ethereum Classic met de fysieke werkelijkheid. Miners verbruiken energie om elk blok toe te voegen, met [[de hoogste hashrate]] van alle EVM-blockchains.",
+    },
+    sword: {
+      title: "Smart contracts",
+      text: "Smart contracts dwingen hun eigen voorwaarden af. Ze draaien precies zoals ze geprogrammeerd zijn, zonder uitval, censuur of inmenging van derden. De meeste [[code, wallets en tools die voor Ethereum zijn geschreven]] zijn compatibel.",
+    },
+    scales: {
+      title: "Gezond geld",
+      text: "Net als Bitcoin meet Ethereum Classic nieuwe munten af volgens een vast schema. De blokbeloning daalt elke vijf miljoen blokken met 20%, dus [[de voorraad komt nooit boven ongeveer 210,7 miljoen ETC]].",
+    },
+    blindfold: {
+      title: "Neutraliteit van het protocol",
+      text: "Gebouwd op cypherpunkprincipes is het protocol blind voor wie je bent. [[Voor iedereen gelden dezelfde regels]], en Ethereum Classic hield zich eraan in 2016, toen Ethereum de state wijzigde om The DAO terug te betalen. Code is Law.",
+    },
+    decade: "Meer dan tien jaar",
+    decadeLine:
+      "In de {years} jaar {genesis} hebben miners {tx} transacties in {blocks} blokken beveiligd met {hashes} hashes.",
+    decadeShort:
+      "In de {years} jaar {genesis} hebben miners {blocks} blokken beveiligd met {hashes} hashes.",
+    genesis: "sinds genesis",
+  },
+  circuit: {
+    heading: "Tijdlijn",
+    intro:
+      "Ethereum Classic getekend als printplaat. Ethereum vertrekt bij blok 1.920.000, elke 51%-aanval takt af en raakt het printspoor, en de upgrades die Ethereum Classic van Ethereum overnam komen binnen als jumperdraden.",
+    hashrateAlt:
+      "Hashrate van ongeveer {from} {unit} in {fromYear} tot {to} {unit} in {toYear}, met een piek van {peak} {unit} in {peakMonth}.",
+    hashratePeak: "Piek {value} {unit}",
+    hashrateStart: "Hashrate {value} {unit}",
+    block: (n: string) => `blok ${n}`,
+    range: (from: string, to: string) => `${from} tot ${to}`,
+    secondWave: "Tweede golf van 51%-aanvallen",
+    era: (n: number) => `${ordinals[n - 2] ?? `${n - 1}e`} Fifthening`,
+    reward: (reward: string) => `${reward} ETC`,
+    expected: (date: string) => `verwacht rond ${date}`,
+    head: "Blok {n}",
+    headLine: "wordt nog getekend, ongeveer één blok per {seconds} seconden",
+    now: "nu",
+    sub: "De belangrijkste gebeurtenissen van Ethereum Classic, van genesis tot nu.",
+    more: "Meer over Classic",
+    hashrateUnit: "TH/s",
+  },
+  numbers: {
+    heading: "De keten in cijfers",
+    trend: "{change} in {days} dagen",
+    more: "Meer statistieken",
+    mapLink: "Waar het netwerk draait, op de statistiekenpagina",
+  },
+  title: "Code is Law",
+  wordmark: "Ethereum Classic",
+  start: "Verder",
+  statueCreditUrl:
+    "https://sketchfab.com/3d-models/lady-justice-with-scales-and-sword-3845e08853de4572960763b59f37890f",
+  listSeparator: ", ",
+  network: {
+    heading: "Waar het netwerk draait",
+    lead: "{nodes} nodes in {countries} landen.",
+    mapLabel:
+      "Wereldkaart in stippen met één cirkel per land, met een oppervlakte die past bij het aantal nodes daar. De meeste nodes draaien in {list}.",
+    country: "{name} {n}",
+    countriesLabel: "Landen met de meeste nodes",
+    regionsLabel: "Nodes per werelddeel",
+    regions: {
+      europe: "Europa",
+      asia: "Azië",
+      northAmerica: "Noord-Amerika",
+      southAmerica: "Zuid-Amerika",
+      africa: "Afrika",
+      oceania: "Oceanië",
+    },
+    clientsHeading: "Clientdiversiteit",
+    otherClients: "Andere software",
+    clientsLink: "Vergelijk de clients",
+    releasesHeading: "Releases van {client}",
+    releasesText:
+      "De releases die de {client}-nodes melden. Benoemde builds dragen de naam van hun beheerder in plaats van een versie.",
+    otherReleases: "Andere releases",
+    namedBuilds: "Benoemde builds",
+  },
+};

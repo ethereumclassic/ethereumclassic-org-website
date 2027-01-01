@@ -1,0 +1,97 @@
+---
+
+import { fill, formatCount } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import EmptyState from "./EmptyState.astro";
+import { yearHeading } from "./listing";
+import { MoreLink } from "./MoreLink";
+import { cx, EntityRow, type EntityRowProps, FoldSummary, type Hooks, RowList } from "./primitives";
+
+interface Props {
+  items?: readonly EntityRowProps[];
+  count?: boolean | number;
+  byYear?: boolean;
+  limit?: number;
+  allHref?: string;
+  empty?: string;
+  emptyLinks?: { label: string; href: string }[];
+  hooks?: Hooks;
+  locale?: string;
+  class?: string;
+}
+
+const { items, byYear = false, limit, allHref, empty, emptyLinks, hooks = {} } = Astro.props;
+const locale = Astro.props.locale ?? Astro.currentLocale ?? "en";
+const t = ui(locale).chrome;
+const slotted = !items;
+const total = typeof Astro.props.count === "number" ? Astro.props.count : (items?.length ?? 0);
+const listed = items?.map((r) => ({ ...r, more: r.more ?? t.more }));
+const shown = listed && limit !== undefined ? listed.slice(0, limit) : (listed ?? []);
+const rest = listed && limit !== undefined ? listed.slice(limit) : [];
+const more = fill(t.showAll, { n: formatCount(items?.length ?? 0, locale) });
+const years = new Map<string, EntityRowProps[]>();
+if (byYear) {
+  for (const item of shown) {
+    const year = item.date?.slice(0, 4) ?? "";
+    const list = years.get(year) ?? [];
+    list.push(item);
+    years.set(year, list);
+  }
+}
+const isEmpty = !slotted && items.length === 0;
+---
+
+<div data-listing class={cx("mb-v-6", Astro.props.class)} {...hooks}>
+  {
+    Astro.props.count !== undefined && Astro.props.count !== false && !isEmpty && (
+      <p data-listing-count class="mt-0 mb-v-3 font-mono text-meta text-dim">
+        {fill(t.items, { n: formatCount(total, locale) })}
+      </p>
+    )
+  }
+  {
+    isEmpty ? (
+      empty && <EmptyState text={empty} links={emptyLinks} />
+    ) : slotted ? (
+      <RowList className="mb-v-4">
+        <slot />
+      </RowList>
+    ) : byYear ? (
+      [...years].map(([year, rows]) => (
+        <section data-listing-year={year}>
+          <h2 data-year class={cx("mt-v-10 mb-0", yearHeading)}>
+            {year}
+          </h2>
+          <RowList className="mb-v-4">
+            {rows.map((row) => (
+              <EntityRow {...row} />
+            ))}
+          </RowList>
+        </section>
+      ))
+    ) : (
+      <RowList className="mb-v-4">
+        {shown.map((row) => (
+          <EntityRow {...row} />
+        ))}
+      </RowList>
+    )
+  }
+  {
+    rest.length > 0 &&
+      (allHref ? (
+        <p data-listing-more class="mt-v-3 mb-0">
+          <MoreLink href={allHref}>{more}</MoreLink>
+        </p>
+      ) : (
+        <details data-listing-more class="mt-v-3 text-ui">
+          <FoldSummary label={more} className="fold-open:mb-v-3" />
+          <RowList className="mb-v-4">
+            {rest.map((row) => (
+              <EntityRow {...row} />
+            ))}
+          </RowList>
+        </details>
+      ))
+  }
+</div>

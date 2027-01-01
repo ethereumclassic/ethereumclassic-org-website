@@ -1,0 +1,8 @@
+{
+  "name": "The landing tag stays",
+  "target": "tag",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": { "ref_name": { "include": ["refs/tags/neoclassic-landing"], "exclude": [] } },
+  "rules": [{ "type": "deletion" }, { "type": "update" }, { "type": "non_fast_forward" }]
+}

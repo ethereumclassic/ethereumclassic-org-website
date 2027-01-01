@@ -1,0 +1,11 @@
+provider: youtube
+id: 55Quk7MDvXA
+title: Proto-Treasury System for Ethereum Classic
+date: 2020-08-28
+channel: Input Output Global
+tags: [development]
+legacySlug: 2020-08-28-proto-treasury-system-for-ethereum-classic
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: account-closed

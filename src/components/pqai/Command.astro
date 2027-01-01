@@ -1,0 +1,112 @@
+---
+import { type CodeLang, codeColours } from "../../markdown/highlight";
+import { optionNames } from "../../pqai/clients";
+import { CopyIcon, TerminalIcon } from "../ui/Icons";
+import { Button, cx } from "../ui/primitives";
+
+interface Props {
+  label: string;
+  code: string;
+  lang?: CodeLang;
+  copy: string;
+  copied: string;
+  parts?: Record<string, string>;
+  class?: string;
+}
+
+const { label, code, lang = "shellscript", copy, copied, parts: slots } = Astro.props;
+// Each word is its own box, so lines break between words and not at the hyphens of a flag.
+const breaks = (word: string) =>
+  word.startsWith("-D") ? /(?<=[=.])/ : word.startsWith("'{") ? /(?<=,)/ : /(?<==)/;
+const option = new RegExp(`\\{((?:${optionNames.join("|")}):[^{}]*)\\}`);
+const wordsOf = (text: string) =>
+  text
+    .split(/(\s+)/)
+    .filter(Boolean)
+    .map((word) => word.split(breaks(word)));
+// Colours are read off the command with every option in and an x per letter of a slot, so the
+// marks do not confuse the grammar.
+const colours = await codeColours(
+  code
+    .replace(new RegExp(option, "g"), (_, run: string) => run.slice(run.indexOf(":") + 1))
+    .replace(/\{\w+\}/g, (slot) => "x".repeat(slot.length)),
+  lang,
+);
+let at = 0;
+const pieces = (text: string) =>
+  text
+    .split(/(\{\w+\})/)
+    .filter(Boolean)
+    .flatMap((piece) => {
+      const from = at;
+      at += piece.length;
+      const name = /^\{(\w+)\}$/.exec(piece)?.[1];
+      if (name && slots && name in slots)
+        return [{ name, text: slots[name], colour: colours[from] }];
+      const runs: { name?: string; text: string | undefined; colour: string | undefined }[] = [];
+      for (const [i, letter] of [...piece].entries()) {
+        const colour = colours[from + i];
+        const last = runs.at(-1);
+        if (last && last.colour === colour) last.text += letter;
+        else runs.push({ text: letter, colour });
+      }
+      return runs;
+    });
+const cut = (words: string[][]) => words.map((parts) => parts.map(pieces));
+const rows = code.split("\n").map((row) => {
+  const runs = row
+    .split(option)
+    .map((run, i) => {
+      if (i % 2 === 0) return { when: undefined, words: cut(wordsOf(run)) };
+      const colon = run.indexOf(":");
+      return { when: run.slice(0, colon), words: cut(wordsOf(run.slice(colon + 1))) };
+    })
+    .filter((run) => run.words.length > 0);
+  at += 1;
+  return runs;
+});
+const shown = (when: string | undefined) => !when || when === "mainnet";
+const isSpace = (word: ReturnType<typeof pieces>[]) =>
+  word.length === 1 && word[0]!.every((p) => !p.name && !p.text?.trim());
+---
+
+<div data-command class={cx("min-w-0", Astro.props.class)}>
+  <div class="mb-v-1.5 flex min-h-control-sm items-center justify-between gap-x-4">
+    <p class="m-0 flex items-start gap-x-2 text-small text-copy"><TerminalIcon className="mt-[0.3em] self-start! text-dim" />{label}</p>
+    <Button size="sm" data-copy="" data-done={copied} hidden aria-label={`${copy}: ${label}`}><CopyIcon /><span>{copy}</span></Button>
+  </div>
+  <div class="prose max-w-none">
+    <pre class="m-0! wrap-break-word whitespace-pre-wrap"><code>{rows.map((runs) => <span class="block ps-6 -indent-6">{runs.map(({ when, words }) => <span data-when={when} hidden={!shown(when)}>{words.map((parts) => isSpace(parts) ? parts[0]!.map((p) => p.text) : <span class="inline-block max-w-full indent-0">{parts.map((part) => {
+      const inner = part.map((p) => (p.name || p.colour ? <span data-part={p.name} style={p.colour && `color:${p.colour}`}>{p.text}</span> : p.text));
+      return parts.length > 1 ? <span class="inline-block max-w-full">{inner}</span> : inner;
+    })}</span>)}</span>)}{"\n"}</span>)}</code></pre>
+  </div>
+</div>
+
+<script>
+  if (typeof navigator.clipboard?.writeText === "function") {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+      const code = button.closest("[data-command]")?.querySelector("code");
+      if (!code) continue;
+      const words = button.querySelector("span") ?? button;
+      const label = words.textContent;
+      let timer = 0;
+      button.hidden = false;
+      button.setAttribute("aria-live", "polite");
+      button.addEventListener("click", async () => {
+        try {
+          const text = code.cloneNode(true) as HTMLElement;
+          for (const part of text.querySelectorAll("[hidden]")) part.remove();
+          await navigator.clipboard.writeText((text.textContent ?? "").trimEnd());
+        } catch {
+          return;
+        }
+        words.textContent = button.dataset.done ?? label;
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          words.textContent = label;
+        }, 2000);
+      });
+    }
+  }
+</script>

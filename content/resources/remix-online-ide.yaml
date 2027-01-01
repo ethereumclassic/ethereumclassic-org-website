@@ -1,0 +1,6 @@
+title: Remix Online IDE
+url: https://remix.ethereum.org/
+kind: tool
+summary: A useful in-browser IDE that can compile and publish smart contracts to various Ethereum networks. Includes a linter.
+about: [developer-tools]
+tags: [development-experience]

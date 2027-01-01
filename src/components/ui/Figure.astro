@@ -1,0 +1,59 @@
+---
+
+import { Image, Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { bodySizes, bodyWidths, fallbackWidth } from "../../images/body";
+import { cx } from "./primitives";
+
+interface Props {
+  src?: string | ImageMetadata;
+  alt?: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+  wide?: boolean;
+}
+
+const { src, alt = "", width, height, caption, wide } = Astro.props;
+const hasCaption = caption !== undefined || Astro.slots.has("caption");
+const image = "block h-auto w-full rounded-sm bg-deep";
+const single = typeof src === "object" && (src.format === "gif" || src.format === "svg");
+---
+
+<figure
+  data-media-figure
+  data-wide={wide ? "" : undefined}
+  class={cx(
+    "not-prose my-v-8",
+    wide && "xl:in-data-[shape=essay]:-mx-30",
+  )}
+>
+  {
+    src === undefined ? (
+      <slot />
+    ) : typeof src === "string" ? (
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" class={image} />
+    ) : single ? (
+      <Image src={src} alt={alt} width={width} height={height} class={image} />
+    ) : (
+      <Picture
+        src={src}
+        alt={alt}
+        width={width ?? fallbackWidth(src.width)}
+        height={height}
+        formats={["avif", "webp"]}
+        widths={bodyWidths}
+        sizes={bodySizes(width ?? src.width)}
+        class={image}
+      />
+    )
+  }
+  {
+    hasCaption && (
+      <figcaption class="mt-v-2.5 text-meta text-dim">
+        {caption}
+        <slot name="caption" />
+      </figcaption>
+    )
+  }
+</figure>

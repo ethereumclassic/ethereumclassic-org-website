@@ -1,0 +1,28 @@
+---
+---
+
+<script is:inline>
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target instanceof Element && event.target.closest("[data-video-link]");
+    if (!link) return;
+    var figure = link.closest("[data-embed]");
+    var src = figure && figure.getAttribute("data-embed");
+    if (!src) return;
+    event.preventDefault();
+    var name = link.querySelector("[data-video-title]") || link;
+    var frame = document.createElement("iframe");
+    frame.src = src;
+    frame.title = (name.textContent || "").trim() || "Video";
+    frame.width = "560";
+    frame.height = "315";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    // The pages send no referrer to other sites, and the YouTube player refuses to play
+    // without one.
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    link.replaceWith(frame);
+    frame.focus();
+  });
+</script>

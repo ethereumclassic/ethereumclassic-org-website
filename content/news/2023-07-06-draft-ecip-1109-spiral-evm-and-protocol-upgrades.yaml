@@ -1,0 +1,9 @@
+title: "Draft ECIP 1109: Spiral EVM and Protocol Upgrades"
+url: https://ecips.ethereumclassic.org/ECIPs/ecip-1109
+date: 2023-07-06
+summary: Draft ECIP-1109 proposes the Spiral fork, bringing four Shanghai EIPs including PUSH0 to Ethereum Classic.
+status: published
+publisher: Christos Ziogas, Diego López León, meowsbits
+about: [ecip-1109, spiral]
+tags: [announcement, development, hardfork]
+legacySlug: 2023-07-06-draft-ecip-1109-spiral-evm-and-protocol-upgrades

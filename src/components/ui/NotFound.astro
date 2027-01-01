@@ -1,0 +1,37 @@
+---
+// The search box is deliberately not hydrated, so typing here never rewrites the address.
+
+import { getGraph } from "../../graph/index";
+import { ui } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import { SearchBox } from "../search/SearchBox";
+import { startLink, startList } from "../search/start-links";
+import { searchStrings } from "../search/strings";
+
+const t = ui("en");
+const pages = uiPages("en");
+const s = pages.search.start;
+const graph = await getGraph();
+const hub = (id: string, label: string) => {
+  const node = graph.node(id);
+  return node ? [{ href: graph.url(node, "en"), label }] : [];
+};
+const links = [
+  { href: "/explore/", label: s.wiki },
+  { href: "/news/", label: s.news },
+  ...hub("ecips", s.ecips),
+  ...hub("faqs", s.faqs),
+];
+---
+
+<div data-not-found>
+  <p data-not-found-text class="mt-0 mb-v-6 text-dek text-pretty text-copy"><slot /></p>
+  <slot name="lead" />
+  <SearchBox variant="page" action="/search/" explorers="/explorers/" strings={searchStrings(t)} />
+  <nav aria-label={pages.search.startLabel} class="mt-v-6">
+    <ul data-not-found-links class={startList}>
+      {links.map((l) => <li class="m-0"><a href={l.href} class={startLink}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <slot name="more" />
+</div>

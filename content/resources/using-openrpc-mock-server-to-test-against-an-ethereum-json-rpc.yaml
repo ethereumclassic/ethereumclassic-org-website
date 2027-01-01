@@ -1,0 +1,6 @@
+title: Using OpenRPC Mock Server to test against an Ethereum JSON-RPC API
+url: https://medium.com/etclabscore/using-openrpc-mock-server-to-test-against-an-ethereum-json-rpc-api-50b86b6d02d6
+kind: article
+summary: The open-rpc-mock-server allows developers to run and test against their APIs in a local and lightweight environment.
+about: [development-guides]
+tags: [getting-started]

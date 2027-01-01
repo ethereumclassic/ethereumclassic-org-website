@@ -1,0 +1,217 @@
+import type { LandingStrings } from "./landing";
+
+const ordinals = [
+  "Pertama",
+  "Kedua",
+  "Ketiga",
+  "Keempat",
+  "Kelima",
+  "Keenam",
+  "Ketujuh",
+  "Kelapan",
+];
+
+export const landing: LandingStrings = {
+  title: "Code is Law",
+  wordmark: "Ethereum Classic",
+  start: "Teruskan",
+  description:
+    "Ethereum Classic, rantaian asal Ethereum. Proof of work, kontrak pintar, bekalan tetap dan protokol yang tidak memilih pemenang.",
+  statueLabel:
+    "Lady Justice dilukis dengan titik hijau. Patung ini kelihatan sepenuhnya pada mulanya, dan menatal mendekatkan satu demi satu bahagiannya.",
+  statueCredit: "Model patung daripada Lady Justice oleh SR_STUDIO, CC BY 4.0",
+  statueCreditUrl:
+    "https://sketchfab.com/3d-models/lady-justice-with-scales-and-sword-3845e08853de4572960763b59f37890f",
+  marquee: {
+    label: "Angka rangkaian",
+    capShare: "{n}",
+    daysToNext: "kira-kira {n} hari lagi ke pengurangan seterusnya",
+    ofCap: "{n} / {cap} ETC",
+    change: {
+      up: "naik {pct} peratus dalam 24 jam lalu",
+      down: "turun {pct} peratus dalam 24 jam lalu",
+      flat: "tidak berubah dalam 24 jam lalu",
+      basis: "perubahan 24 jam berbanding {time}, {source}",
+    },
+  },
+  figures: {
+    pendingTransactions: "Transaksi menunggu (purata 24 jam)",
+    accounts: "Akaun yang pernah menghantar transaksi",
+    blockTimeMax: "Masa blok terpanjang (24 jam)",
+    priceUsd: "Harga (USD)",
+    priceChange24h: "Perubahan harga (24 jam)",
+    marketCapUsd: "Permodalan pasaran (USD)",
+    height: "Ketinggian blok",
+    difficulty: "Kesukaran",
+    totalDifficulty: "Kerja kumulatif",
+    blockTime: "Masa blok",
+    gasPrice: "Harga gas yang dicadangkan",
+    blockFullness: "Kepenuhan blok (24 jam)",
+    hashrate: "Hashrate",
+    era: "Era",
+    blocksToNextEra: "Blok ke pengurangan seterusnya",
+    daysToNextEra: "Hari ke pengurangan seterusnya (anggaran)",
+    blockReward: "Ganjaran blok",
+    supply: "Bekalan",
+    supplyCapShare: "Bahagian had bekalan yang telah dikeluarkan",
+    workShareOfEthFreeze: "Kerja berbanding 58.75 ZH ketika Ethereum berhenti",
+    transactions24h: "Transaksi (24 jam)",
+    transactionsTotal: "Jumlah transaksi",
+    addresses: "Alamat",
+    nodes: "Nod",
+    daysSinceGenesis: "Hari sejak genesis",
+    nodeCountries: "Negara yang mempunyai nod",
+    nodeVersions: "Keluaran klien yang sedang berjalan",
+  },
+  figureTitle: {
+    fetched: "{source}, diambil pada {time}",
+    stale: ", nilai baik terakhir, sumber tidak memberi respons sejak itu",
+  },
+  listSeparator: ", ",
+  search: {
+    heading: "Teroka Classic",
+    examples: [
+      "core-geth",
+      "Thanos",
+      "berapa pengesahan",
+      "dompet",
+      "mining pool",
+      "code is law",
+      "Spiral",
+      "proof of work",
+    ],
+    example: 'Cuba "core-geth" atau "berapa pengesahan"',
+    more: [
+      "ECIP-1017",
+      "Gotham",
+      "faucet",
+      "Atlantis",
+      "Agharta",
+      "Phoenix",
+      "Mystique",
+      "serangan 51%",
+      "hard fork",
+      "The DAO",
+      "block explorer",
+      "dompet perkakasan",
+    ],
+    chipsLabel: "Contoh carian",
+  },
+  doors: {
+    heading: "Tempat Bermula",
+    setup: {
+      title: "Sediakan Dompet",
+      text: "Dompet web, mudah alih dan perkakasan yang menyimpan ETC.",
+    },
+    get: { title: "Dapatkan ETC", text: "Bursa dan swap yang menyenaraikan ETC." },
+    node: {
+      title: "Jalankan Nod",
+      text: "Core-Geth, Besu dan klien lain, dengan mod penyegerakan masing-masing.",
+    },
+    build: {
+      title: "Bina",
+      text: "EVM yang sama dan alat yang sama. Lancarkan dengan Hardhat atau Foundry.",
+    },
+    mine: {
+      title: "Lombong ETC",
+      text: "Pool, perisian dan perkakasan untuk melombong dengan Etchash.",
+    },
+    faqs: {
+      title: "Baca Soalan Lazim",
+      text: "Jawapan untuk pengguna, pelabur, pelombong dan pembangun.",
+    },
+    why: {
+      title: "Ketahui Mengapa ETC",
+      text: "Dari mana asalnya, apa gunanya desentralisasi dan mengapa Code is Law.",
+    },
+    timeline: {
+      title: "Lihat Garis Masa",
+      text: "Naik taraf dan peristiwa besar sejak 2014, serta fork yang akan datang.",
+    },
+    community: {
+      title: "Sertai Komuniti",
+      text: "Saluran untuk berbual, pasukan yang bekerja dan acara untuk dihadiri.",
+    },
+  },
+  activity: {
+    heading: "Aktiviti Terkini",
+    all: "Semua Berita",
+  },
+  principles: {
+    heading: "Prinsip Ethereum Classic",
+    plinth: {
+      title: "Proof of Work",
+      text: "Proof of Work mengikat Ethereum Classic pada realiti fizikal. Pelombong membelanjakan tenaga untuk menambah setiap blok, dengan [[hashrate tertinggi]] dalam kalangan semua blockchain EVM.",
+    },
+    sword: {
+      title: "Kontrak Pintar",
+      text: "Kontrak pintar menguatkuasakan syaratnya sendiri. Ia berjalan tepat seperti yang diprogramkan, tanpa henti operasi, penapisan atau gangguan pihak ketiga. Kebanyakan [[kod, dompet dan alat yang ditulis untuk Ethereum]] adalah serasi.",
+    },
+    scales: {
+      title: "Wang yang Kukuh",
+      text: "Seperti Bitcoin, Ethereum Classic menyukat syiling baharu mengikut jadual yang tetap. Ganjaran blok turun 20% setiap lima juta blok, jadi [[bekalan tidak akan melebihi kira-kira 210.7 juta ETC]].",
+    },
+    blindfold: {
+      title: "Neutraliti Protokol",
+      text: "Dibina atas prinsip Cypherpunk, protokol ini buta terhadap siapa anda. [[Peraturan yang sama terpakai kepada semua orang]], dan Ethereum Classic mengekalkannya pada 2016 apabila Ethereum mengubah state untuk membayar balik The DAO. Code is Law.",
+    },
+    decade: "Lebih Sedekad",
+    decadeLine:
+      "Dalam {years} tahun {genesis}, pelombong telah melindungi {tx} transaksi dalam {blocks} blok dengan {hashes} hash.",
+    decadeShort:
+      "Dalam {years} tahun {genesis}, pelombong telah melindungi {blocks} blok dengan {hashes} hash.",
+    genesis: "sejak genesis",
+  },
+  circuit: {
+    heading: "Garis Masa",
+    sub: "Peristiwa utama Ethereum Classic, dari genesis hingga kini.",
+    more: "Lebih Lanjut tentang Classic",
+    intro:
+      "Ethereum Classic dilukis sebagai papan litar. Ethereum berpisah pada blok 1,920,000, setiap serangan 51% bercabang dan mengenai jejak, dan naik taraf yang diambil Ethereum Classic daripada Ethereum datang sebagai wayar pelompat.",
+    hashrateAlt:
+      "Hashrate daripada kira-kira {from} {unit} pada {fromYear} kepada {to} {unit} pada {toYear}, memuncak pada {peak} {unit} pada {peakMonth}.",
+    hashrateUnit: "TH/s",
+    hashratePeak: "Puncak {value} {unit}",
+    hashrateStart: "Hashrate {value} {unit}",
+    block: (n: string) => `blok ${n}`,
+    range: (from: string, to: string) => `${from} hingga ${to}`,
+    secondWave: "Gelombang Kedua Serangan 51%",
+    era: (n: number) => `Fifthening ${ordinals[n - 2] ?? `ke-${n - 1}`}`,
+    reward: (reward: string) => `${reward} ETC`,
+    expected: (date: string) => `dijangka sekitar ${date}`,
+    head: "Blok {n}",
+    headLine: "masih dilukis, satu blok setiap kira-kira {seconds} saat",
+    now: "kini",
+  },
+  numbers: {
+    heading: "Rantaian dalam Angka",
+    trend: "{change} dalam {days} hari",
+    more: "Statistik Lain",
+    mapLink: "Lokasi rangkaian berjalan, di halaman statistik",
+  },
+  network: {
+    heading: "Lokasi Rangkaian Berjalan",
+    lead: "{nodes} nod di {countries} negara.",
+    mapLabel:
+      "Peta dunia bertitik dengan satu bulatan bagi setiap negara, keluasannya mengikut bilangan nod di sana. Paling banyak nod berjalan di {list}.",
+    country: "{name} {n}",
+    countriesLabel: "Negara dengan nod terbanyak",
+    regionsLabel: "Nod mengikut benua",
+    regions: {
+      europe: "Eropah",
+      asia: "Asia",
+      northAmerica: "Amerika Utara",
+      southAmerica: "Amerika Selatan",
+      africa: "Afrika",
+      oceania: "Oceania",
+    },
+    clientsHeading: "Kepelbagaian Klien",
+    otherClients: "Perisian lain",
+    clientsLink: "Bandingkan klien",
+    releasesHeading: "Keluaran {client}",
+    releasesText:
+      "Keluaran yang dilaporkan oleh nod {client}. Binaan bernama membawa nama pengendalinya sebagai ganti versi.",
+    otherReleases: "Keluaran lain",
+    namedBuilds: "Binaan bernama",
+  },
+};

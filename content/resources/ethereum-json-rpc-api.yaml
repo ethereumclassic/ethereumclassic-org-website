@@ -1,0 +1,6 @@
+title: Ethereum JSON-RPC API
+url: https://github.com/etclabscore/ethereum-json-rpc-specification
+kind: tool
+summary: A specification of JSON-RPC methods that an EVM-based blockchain client must implement.
+about: [developer-tools]
+tags: [development-experience]

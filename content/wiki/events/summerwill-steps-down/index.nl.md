@@ -1,0 +1,10 @@
+---
+title: Summerwill treedt terug en de Cooperative verlaat de Grants DAO
+summary: Op 2024-12-05 kondigde Bob Summerwill aan de ETC Cooperative eind 2024 te verlaten, nadat haar reserves van $4,2M naar $2,25M waren gedaald, en de Cooperative verliet de ETC Grants DAO.
+caption: Summerwill vertrekt en de Cooperative stapt uit de Grants DAO.
+translation: machine
+---
+
+[[bob-summerwill]] kondigde op 2024-12-05 aan dat hij aan het eind van het jaar zou vertrekken als executive director van de [[etc-cooperative]], een functie die hij sinds januari 2019 had bekleed. Tussen maart en augustus 2024 daalden de reserves van de Cooperative in USD en ETC van $4,2M naar $2,25M. De maandelijkse uitgaven gingen van $147K naar $99K en daarna naar $72K richting 2025, en met de stijgende ETC-prijzen in Q4 schatte hij dat het geld tot september 2027 zou reiken. Na de [[pow-summit-2024]] werd er in het personeel gesneden, en medio november ging het kernontwikkelteam van drie naar twee ontwikkelaars. [[ziogaschr]] en [[diego-ll]] bleven aan als core-ontwikkelaars ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+In hetzelfde bericht stond dat de Cooperative geen deel meer uitmaakte van de [[etc-grants-dao]]. Van de $10M die [[antpool]] en [[bitmain]] meer dan twee jaar eerder hadden toegezegd, "kwam slechts zo'n $500K ooit bij projectteams terecht", en het open subsidieprogramma "was grotendeels ineffectief, waarbij sommige projecten regelrechte rug pulls bleken te zijn". Het niet-uitgegeven geld bleef onder de exclusieve controle van Bitmain en bedroeg meer dan $11M. Het bestuur zei "de volgende stappen voor de Ethereum Classic Cooperative te beoordelen, waaronder opvolgingsplannen" ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). Het jaaroverzicht 2024 van de Cooperative, gepubliceerd op 2025-03-14, geeft dezelfde cijfers en dateert het vertrek uit de Grants DAO "Met ingang van 5 december" ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

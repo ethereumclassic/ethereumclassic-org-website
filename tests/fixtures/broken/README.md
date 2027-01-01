@@ -1,0 +1,1 @@
+One small content root per failure case. [validate.test.ts](../../unit/validate.test.ts) runs the validator over each and checks that it names a file of the tree. Each tree holds the least content that shows its one problem.

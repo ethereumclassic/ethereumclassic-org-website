@@ -1,0 +1,27 @@
+---
+
+import statueUrl from "../../assets/landing/lady-justice.glb?url";
+import DevPage from "../../components/dev/DevPage.astro";
+import { HeroLab } from "../../components/dev/hero/HeroLab";
+import { HERO_FRAME_PATH, heroPaths } from "../../components/dev/hero/paths";
+import { principlesData } from "../../components/landing/landing-data";
+import { landingUi } from "../../i18n/landing";
+
+export function getStaticPaths() {
+  return heroPaths(import.meta.env.DEV);
+}
+
+const l = landingUi("en");
+const principles = await principlesData("en", l);
+const scenes = [l.title, ...principles.map((p) => p.title), l.principles.decade];
+---
+
+<DevPage compact current="hero" title="Hero" dek="A scene of the landing's story on one screen at a time, with the statue moved and sized for each.">
+  <HeroLab
+    client:only="react"
+    model={statueUrl}
+    frame={HERO_FRAME_PATH}
+    landing="/"
+    scenes={scenes}
+  />
+</DevPage>

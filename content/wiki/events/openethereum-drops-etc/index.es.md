@@ -1,0 +1,10 @@
+---
+title: OpenEthereum y Multi-Geth abandonan ETC
+summary: El 2020-07-16, OpenEthereum fusionó un pull request para eliminar Ethereum Classic, y Multi-Geth lo eliminó el 2020-07-31, con lo que Core-Geth y Besu quedaron como los clientes que podrían seguir los futuros forks de ETC.
+caption: Dos clientes que ejecutaban la mayoría de los nodos de ETC se van.
+translation: machine
+---
+
+El desarrollador de OpenEthereum vorot93 abrió «Remove Ethereum Classic» (Eliminar Ethereum Classic) el 2020-07-15, alegando la «continua publicidad negativa de actores de ETC» y terminando con «Quizá sea hora de un divorcio». [[wei-tang]] lo aprobó ese mismo día y añadió que el soporte de ETC en Multi-Geth «también está en proceso de abandonarse». Georgi87 lo aprobó para que Gnosis pudiera «centrar nuestros esfuerzos de desarrollo en la mainnet de Ethereum», y se fusionó a las 16:54 UTC del 2020-07-16. [[bob-summerwill]] respondió que el código «todavía lo usa casi el 50% de los usuarios finales de ETC» y que la Cooperative recomendaría [[core-geth]] y Hyperledger Besu ([GitHub](https://github.com/openethereum/parity-ethereum/pull/11821)). OpenEthereum lo anunció en X el 2020-07-21 ([OpenEthereum](https://x.com/OpenEthereumOrg/status/1285555754775322626)).
+
+CoinDesk contó 615 nodos de ETC, con OpenEthereum en 294 y Multi-Geth en 131, de modo que 425 no seguirían los futuros forks. Besu tenía tres y Core-Geth 187 ([CoinDesk](https://www.coindesk.com/tech/2020/07/20/openethereum-supported-50-of-ethereum-classic-nodes-now-its-leaving-the-project)). Multi-Geth v1.9.18 eliminó ETC el 2020-07-31, diciendo que Ethereum Classic «rompió su principio fundamental» de inmutabilidad en Phoenix y señalando una «toxicidad excesiva de la comunidad» ([GitHub](https://github.com/multi-geth/multi-geth/releases/tag/v1.9.18)). El [[attack-2020-08-a]] comenzó ese mismo día. OpenEthereum v3.1.0 eliminó Classic de su código el 2020-11-03 ([GitHub](https://github.com/openethereum/openethereum/releases/tag/v3.1.0)).

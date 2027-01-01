@@ -1,0 +1,11 @@
+provider: youtube
+id: pz_CoLY-r3c
+title: Ethereum Classic Review
+date: 2017-11-19
+channel: Bitcoin Benny
+tags: [explainers]
+legacySlug: 2017-11-19-ethereum-classic-review
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: removed

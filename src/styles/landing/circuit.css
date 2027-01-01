@@ -1,0 +1,419 @@
+@layer components {
+  .circuit {
+    --ink: var(--alt);
+    --deep: color-mix(in oklab, var(--alt), var(--head) 6%);
+    /* The board re-lays its captions as they light, and the browser's scroll anchoring would
+       follow one and jump the page. */
+    overflow-anchor: none;
+  }
+  .cx-board {
+    --cx-tier: m;
+    position: relative;
+    margin-inline: auto;
+    width: var(--cx-w-m);
+    height: var(--cx-h-m);
+  }
+  /* The board is left to right in every locale, so captions are placed and aligned by physical
+     side. */
+  .cx-cap {
+    position: absolute;
+    z-index: 1;
+    top: var(--cx-y-m);
+    left: var(--cx-x-m);
+    width: var(--cx-cw-m);
+    text-align: left;
+    opacity: 0.28;
+    transition: opacity 0.5s;
+  }
+  .cx-svg:not(.cx-tier-m) {
+    display: none;
+  }
+  @container circuit (min-width: 680px) {
+    .cx-board {
+      --cx-tier: t;
+      width: var(--cx-w-t);
+      height: var(--cx-h-t);
+    }
+    .cx-cap {
+      top: var(--cx-y-t);
+      left: var(--cx-x-t);
+      width: var(--cx-cw-t);
+    }
+    .cx-svg.cx-tier-m {
+      display: none;
+    }
+    .cx-svg.cx-tier-t {
+      display: block;
+    }
+  }
+  @container circuit (min-width: 1100px) {
+    .cx-board {
+      --cx-tier: d;
+      width: var(--cx-w-d);
+      height: var(--cx-h-d);
+    }
+    .cx-cap {
+      top: var(--cx-y-d);
+      left: var(--cx-x-d);
+      width: var(--cx-cw-d);
+    }
+    .cx-cap:not(.eth) {
+      text-align: right;
+    }
+    .cx-svg.cx-tier-t {
+      display: none;
+    }
+    .cx-svg.cx-tier-d {
+      display: block;
+    }
+  }
+  .cx-board.jolt {
+    animation: cx-jolt 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  @keyframes cx-jolt {
+    10%,
+    90% {
+      transform: translate(-1px, 0);
+    }
+    20%,
+    80% {
+      transform: translate(3px, -1px);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translate(-5px, 1px);
+    }
+    40%,
+    60% {
+      transform: translate(5px, -1px);
+    }
+  }
+  .cx-svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .cx-hr-area {
+    fill: var(--green);
+    fill-opacity: 0.16;
+  }
+  .cx-hr-line {
+    fill: none;
+    stroke: var(--green);
+    stroke-opacity: 0.85;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .cx-hr-peak circle {
+    fill: var(--green);
+  }
+  .cx-hr-peak text {
+    font: 10px var(--mono);
+    fill: var(--body);
+  }
+  .cx-hr-mark circle {
+    fill: var(--green);
+    opacity: 0.7;
+  }
+  .cx-hr-mark text {
+    fill: var(--dim);
+  }
+
+  .cx-ghost {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3;
+  }
+  .cx-ghost.eth {
+    stroke-width: 2;
+  }
+  .cx-trace {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px color-mix(in oklab, var(--green) 60%, transparent));
+  }
+  .cx-trace.eth {
+    stroke: var(--eth);
+    stroke-width: 3;
+    filter: none;
+  }
+  .cx-dotted {
+    stroke-dasharray: 2 7;
+  }
+  .cx-tunnel {
+    fill: none;
+    stroke: color-mix(in oklab, var(--head) 55%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .cx-stop-eth {
+    stop-color: var(--eth);
+  }
+  .cx-stop-etc {
+    stop-color: var(--green);
+  }
+  .cx-patch-line {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-dasharray: 5 5;
+    stroke-linejoin: round;
+  }
+  .cx-patch-reveal {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 8;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .cx-reorg path {
+    fill: none;
+    stroke: var(--fault);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .cx-spark {
+    fill: none;
+    stroke: var(--fault);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cx-reorg.landed .cx-spark {
+    animation: cx-spark 0.9s ease-out both;
+  }
+  @keyframes cx-spark {
+    0% {
+      opacity: 1;
+      transform: scale(0.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+  .cx-pad rect,
+  .cx-pad .cx-shell {
+    fill: var(--ink);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    transition:
+      stroke 0.4s,
+      fill 0.4s;
+  }
+  .cx-headpad rect {
+    fill: var(--ink);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .cx-pad.merge rect {
+    fill: var(--white);
+  }
+  .cx-pad.on rect,
+  .cx-pad.on .cx-shell {
+    stroke: var(--green);
+  }
+  .cx-headpad.on rect {
+    stroke: var(--green);
+  }
+  .cx-pad.eth.on rect {
+    stroke: var(--eth);
+  }
+  .cx-pad.merge.on rect {
+    stroke: var(--eth);
+    filter: drop-shadow(0 0 6px color-mix(in oklab, var(--white) 70%, transparent));
+  }
+  .cx-pad.fault.on rect {
+    stroke: var(--fault);
+  }
+  .cx-pad.patched.on rect {
+    animation: cx-land 0.8s 1.3s ease-out both;
+  }
+  @keyframes cx-land {
+    0% {
+      fill: var(--ink);
+    }
+    30% {
+      fill: color-mix(in oklab, var(--green) 45%, var(--ink));
+    }
+    100% {
+      fill: var(--ink);
+    }
+  }
+  .cx-pry {
+    --cx-pry: var(--cx-pry-at, 0);
+  }
+  .cx-fork {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(calc(-20deg - var(--cx-pry) * 52deg));
+    transition: stroke 0.4s;
+  }
+  .cx-pry.on .cx-fork {
+    stroke: var(--eth);
+  }
+  .cx-lid {
+    transform: rotate(calc(var(--cx-pry) * -33deg));
+  }
+  .cx-sym {
+    color: var(--dim);
+    transition: color 0.4s;
+  }
+  .cx-pad.on .cx-sym {
+    color: var(--green);
+  }
+  .cx-leader {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .cx-pad.on .cx-leader {
+    stroke: color-mix(in oklab, var(--green) 45%, transparent);
+  }
+  .cx-pad.eth.on .cx-leader {
+    stroke: color-mix(in oklab, var(--eth) 60%, transparent);
+  }
+  .cx-gold {
+    fill: var(--ink);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    transition:
+      fill 0.4s,
+      stroke 0.4s;
+  }
+  .cx-pad.on .cx-gold {
+    fill: var(--green);
+    stroke: var(--green);
+  }
+  .cx-pad.future .cx-gold {
+    fill: none;
+    stroke-dasharray: 2 3;
+  }
+  .cx-pad.future rect:not(.cx-gold) {
+    stroke-dasharray: 3 3;
+  }
+  .cx-headpad circle {
+    fill: var(--line);
+  }
+  .cx-headpad.on circle {
+    fill: var(--green);
+  }
+  .cx-bead {
+    fill: var(--statue-ink);
+    filter: drop-shadow(0 0 8px var(--green));
+  }
+  .cx-now text {
+    font: 500 11px var(--mono);
+    fill: var(--head);
+    paint-order: stroke;
+    stroke: var(--ink);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+  }
+  .cx-now-tick {
+    fill: none;
+    stroke: var(--dim);
+    stroke-width: 1;
+  }
+  .cx-now text,
+  .cx-now-tick {
+    transition: opacity 0.3s ease;
+  }
+  .cx-now.idle text {
+    opacity: 0.6;
+  }
+  .cx-now-tick.idle {
+    opacity: 0.35;
+  }
+  .cx-cap.on {
+    opacity: 1;
+  }
+  .cx-date {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--dim);
+    font: 11px / 14px var(--mono);
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+  }
+  .landing .cx-cap h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 23px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--green);
+  }
+  .cx-cap h3 a {
+    text-decoration: none;
+  }
+  .cx-cap h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+  .landing .cx-cap.eth h3 {
+    color: var(--eth);
+    font-size: 19px;
+  }
+  .landing .cx-cap.fault h3 {
+    color: var(--fault);
+  }
+  .landing .cx-cap.era h3 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .landing .cx-meta {
+    margin: 6px 0 0;
+    font: 11px / 1.5 var(--mono);
+    color: var(--dim);
+  }
+  .cx-cap.era .cx-meta {
+    margin-top: 2px;
+  }
+  .landing .cx-detail {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .cx-spec {
+    color: var(--green);
+    text-decoration: none;
+    border-bottom: var(--theme-border) solid var(--color-accent-line);
+    white-space: nowrap;
+  }
+  .cx-spec:hover {
+    border-bottom-color: var(--green);
+  }
+  @container circuit (min-width: 680px) {
+    .landing .cx-cap h3 {
+      font-size: 28px;
+    }
+    .landing .cx-cap.eth h3 {
+      font-size: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cx-pry {
+      --cx-pry: 1;
+    }
+    .cx-board.jolt,
+    .cx-reorg.landed .cx-spark,
+    .cx-pad.patched.on rect {
+      animation: none;
+    }
+  }
+}

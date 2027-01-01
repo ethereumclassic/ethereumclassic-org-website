@@ -1,0 +1,44 @@
+---
+
+import { fill, formatCount } from "../../i18n/format";
+import { uiTrail } from "../../i18n/ui";
+import type { RailLinks } from "../../layouts/tree-nav";
+import { MoreLink } from "../ui/MoreLink";
+import { cx, focusRing, Kicker, linkNav, railLink } from "../ui/primitives";
+
+interface Props {
+  links: RailLinks;
+  locale: string;
+}
+
+const { links, locale } = Astro.props;
+---
+
+<nav aria-label={fill(uiTrail.rail, { page: links.title })} data-rail-links data-pagefind-ignore>
+  <Kicker tone="dim" className="mt-0 mb-v-4">
+    {links.href ? <a href={links.href} class={cx(linkNav, focusRing)}>{links.title}</a> : links.title}
+  </Kicker>
+  <ol class="m-0 list-none border-s border-line p-0">
+    {
+      links.items.map((item) => (
+        <li class="m-0">
+          <a href={item.href} aria-current={item.current ? "page" : undefined} class={cx(railLink, "flex items-baseline gap-2 ps-3")}>
+            <bdi class="min-w-0 flex-1">{item.label}</bdi>
+            {item.pages !== undefined && (
+              <data value={item.pages} class="font-mono text-meta text-dim">
+                {formatCount(item.pages, locale)}
+              </data>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    links.cut && links.href && (
+      <MoreLink size="sm" href={links.href} className="mt-v-3">
+        {fill(uiTrail.more, { parent: links.title })}
+      </MoreLink>
+    )
+  }
+</nav>

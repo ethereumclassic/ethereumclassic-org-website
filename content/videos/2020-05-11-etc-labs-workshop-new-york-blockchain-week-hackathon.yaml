@@ -1,0 +1,11 @@
+provider: youtube
+id: dvcwWAMMx4c
+title: "ETC Labs Workshop: New York Blockchain Week Hackathon"
+date: 2020-05-11
+channel: Gitcoin Media
+tags: [tutorials]
+legacySlug: 2020-05-11-etc-labs-workshop-new-york-blockchain-week-hackathon
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: removed

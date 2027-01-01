@@ -1,0 +1,11 @@
+---
+
+import KitSheet from "../../components/dev/KitSheet.astro";
+import { devPaths } from "../../components/dev/paths";
+
+export function getStaticPaths() {
+  return devPaths(import.meta.env.DEV);
+}
+---
+
+<KitSheet shape="doc" knobs />

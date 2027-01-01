@@ -1,0 +1,11 @@
+---
+title: Ο Chandler Guo και το 51Pool απειλούν το ETC με επίθεση 51%
+summary: Στις 2016-07-24 ο εξορύκτης Chandler Guo είπε ότι θα έκανε επίθεση 51% στο ETC με 98 GH/s, και ως τις 2016-07-31 είχε στραφεί στην προστασία του, ενώ το ανώνυμο 51Pool συγκέντρωσε πολύ λίγο hashrate για να επιτεθεί.
+aliases: [51Pool]
+caption: Δύο απειλές για επίθεση 51% στο ETC δεν καταλήγουν πουθενά.
+translation: machine
+---
+
+Λίγες ώρες αφότου το Poloniex καταχώρισε το ETC ([[etc-trading]]), ο Chandler Guo έγραψε στις 12:33 UTC στις 2016-07-24: «Είμαι ο Chandler Guo, έρχεται επίθεση 51% στο Ethereum Classic (ETC) με το hashrate μου των 98G» ([X](https://x.com/ChandlerGuo/status/757191880740184064)). Είπε στο CoinDesk ότι προσπαθούσε να συντονίσει και άλλους εξορύκτες. Η Bitbank, που διαχειριζόταν το pool BW.com το οποίο εκπροσωπούσε, δήλωσε ότι τα σχόλιά του «δεν εκπροσωπούν την Bitbank ή την BW» ([CoinDesk](http://www.coindesk.com/ethereum-hard-fork-creates-competing-currencies-support-ethereum-classic-rises/)). Στις 2016-07-26 έγραψε: «Είναι εύκολο να επιτεθείς στο ETC, αλλά σίγουρα θα πλήξει αθώους κατόχους ETC. Η αρχή μου είναι να μην κάνω κακό» ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)).
+
+Μια δεύτερη απειλή ήρθε από το 51Pool, που ανακοινώθηκε στο φόρουμ του Ethereum από τον «blckeagls» με στόχο να «συγκεντρωθεί αρκετό hash rate για μια κατάληψη συναίνεσης 51% στο ETC» ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). Θα εξόρυσσε ETH ώσπου να αποκτήσει αρκετό hashrate ([NewsBTC](http://www.newsbtc.com/2016/07/31/51pool-attack-plans-51-network-attack-ethereum-classic/)). Στις 2016-07-31 ο Guo είπε ότι θα μετέφερε 1200 GH/s στο ETC «για να προστατεύσει εκείνη την αλυσίδα από οποιαδήποτε επίθεση 51%», και το 51Pool δέχτηκε επιθέσεις DDoS στις 2016-08-01 ([Live Bitcoin News](https://www.livebitcoinnews.com/ethereum-classic-attack-pool-under-ddos-attacks/)). Ως τότε το 51Pool είχε 432 MH/s έναντι δικτύου ETC 667 GH/s ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). Ο Guo είπε αργότερα ότι είχε πει στην BW και στο [[f2pool]] να εξορύσσουν ETC ([CoinJournal](https://coinjournal.net/news/guo-and-ethereum-classic/)).

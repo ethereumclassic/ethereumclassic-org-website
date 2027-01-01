@@ -1,0 +1,27 @@
+---
+
+import type { HubTableColumn } from "../../schemas/hub";
+import DataTable from "../ui/DataTable.astro";
+import { hubTable } from "./hub-table";
+import type { LinkItem } from "./items";
+import type { ProjectCardProps } from "./project-card";
+
+interface Props {
+  items: readonly LinkItem[];
+  cards: Record<string, ProjectCardProps>;
+  columns: readonly HubTableColumn[];
+  locale: string;
+}
+
+const { items, cards, columns, locale } = Astro.props;
+const table = hubTable(items, cards, columns, locale);
+---
+
+<DataTable
+  columns={table.columns}
+  rows={table.rows}
+  popular={table.popular}
+  stickyFirst
+  locale={locale}
+  hooks={{ "data-hub-table": "", "data-hub-table-view": "" }}
+/>

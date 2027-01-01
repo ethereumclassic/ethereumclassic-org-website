@@ -1,0 +1,4 @@
+- { person: arvicco, role: author, origin: git, hash: 9bbb31 }
+- { person: arvicco, role: editor, from: 2016-08-22, to: 2016-08-22, edits: 2, origin: git, hash: 46835d }
+- { person: istora-mandiri, role: editor, from: 2020-01-27, to: 2022-03-03, edits: 2, origin: git, hash: 09ef82 }
+- { person: r0n1n, role: editor, from: 2020-04-21, to: 2020-04-21, edits: 1, origin: git, hash: f3f0aa }

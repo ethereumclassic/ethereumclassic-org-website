@@ -1,0 +1,59 @@
+---
+
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import DevPage from "../../components/dev/DevPage.astro";
+import {
+  LOOKBOOK_DIR,
+  LOOKBOOK_FILES,
+  type LookbookRun,
+  lookbookFile,
+  lookbookPages,
+  lookbookSizes,
+  lookbookThemes,
+} from "../../components/dev/lookbook";
+import { devPaths } from "../../components/dev/paths";
+import { linkTitle, Notice } from "../../components/ui/primitives";
+
+export function getStaticPaths() {
+  return devPaths(import.meta.env.DEV);
+}
+
+const file = join(process.cwd(), LOOKBOOK_DIR, "run.json");
+const run = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as LookbookRun) : undefined;
+---
+
+<DevPage current="lookbook" title="Lookbook" dek="One page of each kind on a laptop, a tablet and a phone, in the theme the site is in.">
+  {
+    run ? (
+      <div class="flex flex-col gap-v-8">
+        <p class="m-0 text-ui text-body">
+          Taken <time class="font-mono text-head" datetime={run.generated}>{run.generated.slice(0, 16).replace("T", " ")} UTC</time> at <code>{run.commit}</code>{run.dirty && " with uncommitted changes"}. Run <code>pnpm lookbook</code> to take them again.
+        </p>
+        {lookbookPages.map((page) => (
+          <section>
+            <h2 class="m-0 mb-v-3 heading-h3">
+              <a class={linkTitle} href={page.path}>{page.label}</a>
+            </h2>
+            <div class="flex items-start gap-x-3">
+              {lookbookSizes.flatMap((size) =>
+                lookbookThemes.map((theme) => {
+                  const src = `${LOOKBOOK_FILES}${lookbookFile(page.id, size.id, theme)}?t=${Date.parse(run.generated)}`;
+                  return (
+                    <a href={src} class:list={["block min-w-0 overflow-hidden rounded-lg border border-line", theme === "dark" ? "light:hidden" : "dark:hidden"]} style={`flex: ${size.width / size.height} 1 0`}>
+                      <img class="block h-auto w-full" src={src} width={size.width} height={size.height} loading="lazy" alt={`${page.label}, ${size.id}, ${theme}`} />
+                    </a>
+                  );
+                }),
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <Notice variant="info" lead="No shots yet.">
+        With this dev server running, take them with <code>pnpm lookbook</code>, then reload.
+      </Notice>
+    )
+  }
+</DevPage>

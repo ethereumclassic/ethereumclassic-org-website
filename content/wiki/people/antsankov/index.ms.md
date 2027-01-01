@@ -1,0 +1,9 @@
+---
+summary: Akaun GitHub yang menulis bahagian pemindahan aplikasi dan halaman sumber pelabur ethereumclassic.org pada 2020, serta mencadangkan perlombongan Keccak-256 dalam satu isu ECIPs.
+aliases: [antsankov]
+translation: machine
+---
+
+Alex Tsankov mempunyai tujuh pull request yang digabungkan ke dalam repositori ethereumclassic.org antara 2020-04-11 dan 2020-07-10. Pull request tersebut menambah bahagian tentang memindahkan aplikasi ke ETC ([#439](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/439)) dan memanjangkannya dua kali ([#491](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/491), [#494](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/494)), menambah halaman Sumber Pelabur ([#444](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/444), [#447](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/447)), membolehkan laman memaparkan fon sistem sementara fonnya sendiri dimuatkan ([#465](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/465)), dan menambah AlphaWallet ke dalam senarai dompet ([#508](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/508)).
+
+Dalam repositori ECIPs, akaun yang sama membuka isu ["Change the ETC Proof of Work Algorithm to Keccak-256"](https://github.com/ethereumclassic/ECIPs/issues/394) pada 2020-11-20, yang menyambung [perbincangan ECIP-1049](https://github.com/ethereumclassic/ECIPs/issues/13) yang bermula pada Januari 2019, dan satu [pull request](https://github.com/ethereumclassic/ECIPs/pull/464), digabungkan pada 2022-02-16, yang menambah [[bob-summerwill]] sebagai pengarang ECIP-1049. Pada 2026-04-28, akaun itu membuka [satu pull request](https://github.com/etclabscore/core-geth/pull/698) di [[core-geth]] bertajuk "Implement ECIP-1049: Turned on Keccak".

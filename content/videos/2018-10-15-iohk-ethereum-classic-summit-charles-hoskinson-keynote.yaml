@@ -1,0 +1,14 @@
+provider: youtube
+id: ZPlP4YChZC0
+title: IOHK | Ethereum Classic Summit - Charles Hoskinson Keynote
+date: 2018-10-15
+channel: IOHK
+about: [etc-summit]
+mentions: [iohk-mantis, charles-hoskinson]
+channelUrl: https://www.youtube.com/channel/UCBJ0p9aCW-W82TwNM-z3V2w
+tags: [explainers]
+legacySlug: 2018-10-15-iohk-ethereum-classic-summit-charles-hoskinson-keynote
+lifecycle:
+  status: retired
+  since: 2026-11-20
+  reason: account-closed

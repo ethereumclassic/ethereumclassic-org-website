@@ -1,0 +1,10 @@
+---
+title: Summerwill si dimette e la Cooperative lascia la Grants DAO
+summary: Il 2024-12-05 Bob Summerwill ha annunciato che avrebbe lasciato la ETC Cooperative alla fine del 2024, dopo che le riserve erano scese da 4,2 milioni di $ a 2,25 milioni di $, e la Cooperative è uscita dalla ETC Grants DAO.
+caption: Summerwill se ne va e la Cooperative lascia la Grants DAO.
+translation: machine
+---
+
+[[bob-summerwill]] annunciò il 2024-12-05 che alla fine dell'anno avrebbe lasciato l'incarico di direttore esecutivo della [[etc-cooperative]], che ricopriva da gennaio 2019. Tra marzo e agosto 2024 le riserve della Cooperative in USD ed ETC scesero da 4,2 milioni di $ a 2,25 milioni di $. La spesa mensile passò da 147 mila $ a 99 mila $, poi a 72 mila $ all'inizio del 2025, e con il rialzo del prezzo di ETC nel quarto trimestre stimò che i fondi sarebbero bastati fino a settembre 2027. Il personale fu ridotto dopo il [[pow-summit-2024]], e a metà novembre il team di sviluppo principale passò da tre sviluppatori a due. [[ziogaschr]] e [[diego-ll]] rimasero come core developer ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+Lo stesso post diceva che la Cooperative non faceva più parte della [[etc-grants-dao]]. Dei 10 milioni di $ che [[antpool]] e [[bitmain]] avevano promesso più di due anni prima, “solo circa 500 mila $ di quei fondi sono arrivati ai team dei progetti”, e il programma aperto di finanziamenti “è stato in gran parte inefficace, con alcuni progetti rivelatisi veri e propri rug pull”. I fondi non spesi restavano sotto il controllo esclusivo di Bitmain e superavano gli 11 milioni di $. Il consiglio disse che stava “valutando i prossimi passi per la Ethereum Classic Cooperative, compresi i piani di successione” ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). La retrospettiva 2024 della Cooperative, pubblicata il 2025-03-14, riporta le stesse cifre e data l'uscita dalla Grants DAO “a partire dal 5 dicembre” ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

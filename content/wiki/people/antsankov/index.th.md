@@ -1,0 +1,8 @@
+---
+summary: บัญชี GitHub ที่เขียนหมวดการพอร์ตแอปและหน้าแหล่งข้อมูลสำหรับนักลงทุนของ ethereumclassic.org ในปี 2020 และเสนอการขุดแบบ Keccak-256 ใน issue ของ ECIPs
+translation: machine
+---
+
+Alex Tsankov มี pull request ที่ถูก merge เข้า repository ของ ethereumclassic.org เจ็ดรายการระหว่าง 2020-04-11 ถึง 2020-07-10 ได้แก่การเพิ่มหมวดเรื่องการพอร์ตแอปพลิเคชันมาสู่ ETC ([#439](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/439)) และขยายอีกสองครั้ง ([#491](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/491), [#494](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/494)) เพิ่มหน้า Investor Resources ([#444](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/444), [#447](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/447)) ให้เว็บไซต์แสดงฟอนต์ของระบบระหว่างรอฟอนต์ของเว็บโหลด ([#465](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/465)) และเพิ่ม AlphaWallet ในรายการกระเป๋าเงิน ([#508](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/508))
+
+ใน repository ECIPs บัญชีเดียวกันเปิด issue ["Change the ETC Proof of Work Algorithm to Keccak-256"](https://github.com/ethereumclassic/ECIPs/issues/394) เมื่อ 2020-11-20 ซึ่งสานต่อ[การอภิปรายเรื่อง ECIP-1049](https://github.com/ethereumclassic/ECIPs/issues/13) ที่เริ่มเมื่อเดือนมกราคม 2019 และ [pull request](https://github.com/ethereumclassic/ECIPs/pull/464) ที่ถูก merge เมื่อ 2022-02-16 ซึ่งเพิ่ม [[bob-summerwill]] เป็นผู้เขียน ECIP-1049 เมื่อ 2026-04-28 บัญชีนี้เปิด [pull request](https://github.com/etclabscore/core-geth/pull/698) บน [[core-geth]] ชื่อ "Implement ECIP-1049: Turned on Keccak"

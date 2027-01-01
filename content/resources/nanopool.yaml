@@ -1,0 +1,5 @@
+title: Nanopool
+url: https://etc.nanopool.org/stats
+kind: tool
+summary: Historical difficulty, difficulty, block time and price.
+about: [network-monitors, nanopool]

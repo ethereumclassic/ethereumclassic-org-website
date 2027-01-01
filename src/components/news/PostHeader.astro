@@ -1,0 +1,89 @@
+---
+
+import { fill, listSeparator } from "../../i18n/format";
+import { collate, intlLocale } from "../../i18n/locales";
+import { uiNews } from "../../i18n/ui-news";
+import type { SeriesProps } from "../../layouts/entity-data";
+import { newsTagHref, newsTags, tagLabel } from "../../layouts/news-data";
+import Banners from "../banners/Banners.astro";
+import type { DisclaimerProps } from "../banners/Notices";
+import PageHeader from "../ui/PageHeader.astro";
+import SeriesMeta from "../ui/SeriesMeta.astro";
+import UpdatedItem from "../ui/UpdatedItem.astro";
+import type { LinkItem } from "../wiki/items";
+
+interface Props {
+  locale: string;
+  title: string;
+  summary?: string;
+  date: string;
+  updated?: string;
+  kind: string;
+  authors: readonly LinkItem[];
+  byline?: string;
+  disclaimers: readonly DisclaimerProps[];
+  unlisted: boolean;
+  fallback: boolean;
+  series?: SeriesProps;
+  minutes?: number;
+  tags: readonly string[];
+}
+
+const p = Astro.props;
+const tn = uiNews(p.locale);
+const shown = new Set((await newsTags("blog", p.locale)).map((t) => t.tag));
+const tags = [...new Set(p.tags.filter((tag) => tag && shown.has(tag)))]
+  .map((tag) => ({
+    label: tagLabel(tag, p.locale),
+    ...(p.unlisted ? {} : { href: newsTagHref("blog", tag, p.locale) }),
+  }))
+  .sort((a, b) => collate(p.locale)(a.label, b.label));
+const updated = p.updated && p.updated > p.date ? p.updated : undefined;
+const metaLink = "text-dim no-underline transition-colors hover:text-accent";
+const [byBefore = "", byAfter = ""] = tn.post.by.split("{authors}");
+const named = new Intl.ListFormat(intlLocale(p.locale), {
+  style: "long",
+  type: "conjunction",
+}).formatToParts(p.authors.map((_, i) => String(i)));
+const listComma = listSeparator(p.locale);
+const series = p.series;
+---
+
+<PageHeader title={p.title} fallback={p.fallback} dek={p.summary} essay locale={p.locale}>
+  {series && <Fragment slot="series"><SeriesMeta series={series} locale={p.locale} /></Fragment>}
+  <Fragment slot="meta">
+    {p.kind === "opinion" && <span data-kind-label>{tn.labels.opinion}</span>}
+    {
+      (p.authors.length > 0 || p.byline) && (
+        <span data-byline>
+          {byBefore}
+          {p.authors.length > 0
+            ? named.map((part) => {
+                const a = part.type === "element" ? p.authors[Number(part.value)] : undefined;
+                return a ? (
+                  <a data-author href={a.url} rel={a.external ? "noopener" : undefined} class={metaLink}>{a.title}</a>
+                ) : (
+                  part.value
+                );
+              })
+            : p.byline}{byAfter}</span>
+      )
+    }
+    <time datetime={p.date} title={tn.post.published} data-published>{p.date}</time>
+    {updated && <UpdatedItem data-updated="" label={tn.post.updated} date={updated} title={tn.post.updated} />}
+    {p.minutes && <data value={p.minutes}>{fill(tn.post.minutes, { n: p.minutes })}</data>}
+    {
+      tags.length > 0 && (
+        <span data-meta-tags title={tn.post.tags}>
+          {tags.map((tag, i) => (
+            <>
+              {i > 0 && listComma}
+              <a href={tag.href} class={metaLink}>{tag.label}</a>
+            </>
+          ))}
+        </span>
+      )
+    }
+  </Fragment>
+  <Banners locale={p.locale} unlisted={p.unlisted} disclaimers={p.disclaimers} />
+</PageHeader>

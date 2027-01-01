@@ -1,0 +1,64 @@
+@layer base {
+  :where(:root:not([data-page="landing"])) :where(input, select, textarea, button) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(:root:not([data-page="landing"]))
+    :where(
+      input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+      select,
+      textarea
+    ) {
+    min-height: var(--spacing-control-md);
+    padding: 0 0.75rem;
+    border: var(--theme-border) solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--field);
+    color: var(--head);
+    transition: border-color var(--default-transition-duration)
+      var(--default-transition-timing-function);
+  }
+
+  :where(:root:not([data-page="landing"])) :where(textarea) {
+    padding-block: calc(0.5rem * var(--theme-air));
+  }
+
+  :where(:root:not([data-page="landing"])) :where(input, select, textarea)::placeholder {
+    color: var(--dim);
+  }
+
+  :where(:root:not([data-page="landing"])) :where(input, select, textarea):focus-visible {
+    outline: var(--theme-focus) solid var(--green);
+    outline-offset: var(--theme-focus-offset);
+  }
+
+  :where(:root:not([data-page="landing"]))
+    :where(button, [type="submit"], [type="button"], [type="reset"]) {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+  }
+
+  :where(:root:not([data-page="landing"]))
+    :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+    accent-color: var(--green);
+  }
+
+  :where(:root:not([data-page="landing"])) :where(fieldset) {
+    margin: 0 0 calc(1rem * var(--theme-air));
+    padding: 0;
+    border: 0;
+  }
+
+  :where(:root:not([data-page="landing"])) :where(legend, label) {
+    color: var(--body);
+    font-size: var(--text-ui);
+  }
+
+  :where(:root:not([data-page="landing"])) :where(button:disabled, input:disabled) {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+}

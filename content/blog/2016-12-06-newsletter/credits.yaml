@@ -1,0 +1,4 @@
+- { person: carlo-v, role: author, origin: git, hash: dbf9ee }
+- { person: istora-mandiri, role: editor, from: 2022-02-24, to: 2022-03-01, edits: 2, origin: git, hash: 007b50 }
+- { person: carlo-v, role: editor, from: 2016-12-06, to: 2016-12-06, edits: 1, origin: git, hash: 7e3f5e }
+- { person: r0n1n, role: editor, from: 2020-04-21, to: 2020-04-21, edits: 1, origin: git, hash: f3f0aa }

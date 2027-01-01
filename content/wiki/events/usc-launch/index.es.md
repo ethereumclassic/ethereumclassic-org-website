@@ -1,0 +1,10 @@
+---
+title: Classic USD se lanza en ETC
+summary: El 2024-05-09 Brale presentó Classic USD (USC), emitido junto con EthereumClassic.com como la primera stablecoin nativa respaldada por moneda fiduciaria en Ethereum Classic.
+caption: Brale emite USC, la primera stablecoin nativa respaldada por fiat en ETC.
+translation: machine
+---
+
+[[brale-company|Brale]] presentó [[classic-usd-usc-stablecoin|Classic USD (USC)]] el 2024-05-09, emitido junto con EthereumClassic.com como «la primera stablecoin nativa respaldada por moneda fiduciaria en Ethereum Classic». Brale dijo que USC está respaldado por efectivo, equivalentes de efectivo y bonos del Gobierno de Estados Unidos a corto plazo, y [[chris-mercer]], citado en la publicación como fundador de EthereumClassic.com, dijo que cada token es «canjeable 1:1 por dólares estadounidenses». Las empresas estadounidenses de los estados admitidos podían acuñarlo con USD, USDC o USDP desde una cuenta de Brale, y también podía comprarse con ETC en [[etcswap|ETCswap]] ([Brale](https://brale.xyz/blog/introducing-classic-usd)). El contrato del token se había creado en el bloque 19,674,708 el 2024-04-10 ([Blockscout](https://etc.blockscout.com/tx/0x5683fcfae55a07243668adea2c8224af9a586ae5519f2ff922a482c0c2111f51)).
+
+Un comunicado de prensa emitido en Des Moines el 2024-05-14 llamó a USC «la primera stablecoin regulada para la red EVM original». Mercer, presentado allí como director ejecutivo de EthereumClassic.com, dijo que «Brale pudo implementar la blockchain de Ethereum Classic en cuestión de semanas y desplegar USC pocas horas después de la implementación», y que el despliegue nativo «elimina el riesgo de terceros asociado a los activos puenteados». Ben Milne, director ejecutivo de Brale, dijo que «este tipo de implementación de stablecoin representa enormes oportunidades para las blockchains emergentes» ([PR Newswire](https://www.prnewswire.com/news-releases/brale-releases-support-for-ethereum-classic-and-usc-the-premier-regulated-stablecoin-on-the-ethereum-classic-network-302145157.html)).

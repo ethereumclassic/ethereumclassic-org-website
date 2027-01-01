@@ -1,0 +1,11 @@
+---
+title: Chandler Guo en 51Pool dreigen met een 51%-aanval op ETC
+summary: Op 2016-07-24 zei miner Chandler Guo dat hij een 51%-aanval op ETC zou uitvoeren met 98 GH/s, en op 2016-07-31 was hij overgestapt op het beschermen ervan, terwijl het anonieme 51Pool te weinig hashrate verzamelde om aan te vallen.
+aliases: [51Pool]
+caption: Twee dreigementen met een 51%-aanval op ETC lopen op niets uit.
+translation: machine
+---
+
+Uren nadat Poloniex ETC had opgenomen ([[etc-trading]]), plaatste Chandler Guo op 2016-07-24 om 12:33 UTC het bericht "Ik ben Chandler Guo, een 51%-aanval op Ethereum Classic (ETC) komt eraan met mijn 98G hashrate" ([X](https://x.com/ChandlerGuo/status/757191880740184064)). Tegen CoinDesk zei hij dat hij andere miners probeerde te coördineren. Bitbank, dat de pool BW.com beheerde die hij vertegenwoordigde, zei dat zijn opmerkingen "niet namens Bitbank of BW zijn" ([CoinDesk](http://www.coindesk.com/ethereum-hard-fork-creates-competing-currencies-support-ethereum-classic-rises/)). Op 2016-07-26 schreef hij "Het is makkelijk om ETC aan te vallen, maar dat zal zeker de onschuldige houders van ETC treffen. Mijn principe is don't be evil" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)).
+
+Een tweede dreigement kwam van 51Pool, op het Ethereum-forum aangekondigd door "blckeagls" met als doel "genoeg hashrate op te bouwen om een 51%-consensusovername van ETC uit te voeren" ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). De pool zou ETH minen tot er genoeg hashrate was ([NewsBTC](http://www.newsbtc.com/2016/07/31/51pool-attack-plans-51-network-attack-ethereum-classic/)). Op 2016-07-31 zei Guo dat hij 1200 GH/s naar ETC zou verplaatsen "om die keten tegen alle 51%-aanvallen te beschermen", en op 2016-08-01 werd 51Pool door DDoS-aanvallen getroffen ([Live Bitcoin News](https://www.livebitcoinnews.com/ethereum-classic-attack-pool-under-ddos-attacks/)). Tegen die tijd had 51Pool 432 MH/s tegenover een ETC-netwerk van 667 GH/s ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). Guo zei later dat hij BW en [[f2pool]] had gezegd ETC te minen ([CoinJournal](https://coinjournal.net/news/guo-and-ethereum-classic/)).

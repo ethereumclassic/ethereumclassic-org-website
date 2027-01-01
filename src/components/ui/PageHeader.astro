@@ -1,0 +1,87 @@
+---
+
+import { defaultLocale, getLocale } from "../../i18n/locales";
+import { showsEnglish } from "../../i18n/paths";
+import { cx, headingLook, Meta } from "./primitives";
+
+interface Props {
+  title: string;
+  dek?: string;
+  fallback?: boolean;
+  essay?: boolean;
+  locale?: string;
+}
+
+const p = Astro.props;
+const locale = p.locale ?? Astro.currentLocale ?? defaultLocale;
+const englishOnly = showsEnglish({ locale, pathname: Astro.url.pathname });
+const headLang = p.fallback || englishOnly ? defaultLocale : undefined;
+const pageDir = getLocale(locale).dir;
+const headDir =
+  headLang && getLocale(headLang).dir !== pageDir ? getLocale(headLang).dir : undefined;
+const hasSeries = Astro.slots.has("series");
+const hasMeta = Astro.slots.has("meta");
+const hasActions = Astro.slots.has("actions");
+const hasTools = Astro.slots.has("tools");
+---
+
+<header
+  data-page-header
+  data-essay={p.essay ? "" : undefined}
+  class="mb-0 [&>:is([data-notice],[data-submit-tile],[data-announcement])]:mt-v-6"
+>
+  {
+    hasSeries && (
+      <p data-header-series data-pagefind-ignore class="mt-0 mb-v-2 text-ui text-dim">
+        <slot name="series" />
+      </p>
+    )
+  }
+  <div class={cx(hasTools && "flex items-start justify-between gap-x-6 gap-v-3")}>
+    <h1 lang={headLang} dir={headDir} class={cx("m-0 min-w-0 text-balance max-rail:wrap-anywhere", headingLook.essay)}>
+      {p.title.split(/(\S+-\S+)/).map((part, i) => i % 2 && part.length <= 24 ? <span class="sm:whitespace-nowrap">{part}</span> : part)}
+    </h1>
+    {
+      hasTools && (
+        <div data-header-tools class="flex flex-none flex-wrap justify-end gap-x-2 gap-v-2 pt-[0.4em]">
+          <slot name="tools" />
+        </div>
+      )
+    }
+  </div>
+  {
+    p.dek && (
+      <p
+        data-dek
+        data-summary
+        data-pagefind-meta="summary"
+        lang={headLang}
+        dir={headDir}
+        class="mt-v-3 mb-0 max-w-measure text-dek/[1.45] text-pretty text-copy"
+      >
+        {p.dek}
+      </p>
+    )
+  }
+  {
+    hasMeta && (
+      <Meta
+        as="p"
+        data-meta=""
+        data-pagefind-ignore=""
+        plain
+        className="mt-v-3 mb-0"
+      >
+        <slot name="meta" />
+      </Meta>
+    )
+  }
+  <slot />
+  {
+    hasActions && (
+      <div data-actions class="mt-v-5 flex flex-wrap gap-x-2 gap-v-2 empty:hidden">
+        <slot name="actions" />
+      </div>
+    )
+  }
+</header>

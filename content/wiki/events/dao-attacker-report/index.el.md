@@ -1,0 +1,12 @@
+---
+title: Ρεπορτάζ της Laura Shin για τον φερόμενο επιτιθέμενο του DAO
+summary: Στις 2022-02-22, την ημέρα που κυκλοφόρησε το βιβλίο της The Cryptopians, η Laura Shin δήλωσε ότι η ίδια και οι πηγές της είχαν ταυτοποιήσει τον φερόμενο επιτιθέμενο του DAO, ακολουθώντας ένα ίχνος που ξεκινούσε από τις ανταλλαγές ETC του επιτιθέμενου στο ShapeShift. Το πρόσωπο που υπέδειξε το αρνήθηκε.
+caption: Ένα ίχνος από το ETC μέσω του ShapeShift οδηγεί μια δημοσιογράφο σε έναν φερόμενο επιτιθέμενο του DAO.
+translation: machine
+---
+
+Στις 2022-02-22 η Laura Shin έγραψε στο Twitter «Με τη σημερινή έκδοση του βιβλίου μου, μπορώ επιτέλους να ανακοινώσω» ότι «οι πηγές μου κι εγώ πιστεύουμε ότι αποκαλύψαμε την ταυτότητα του χάκερ του DAO του Ethereum το 2016». Το βιβλίο ήταν το The Cryptopians ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Με την εταιρεία ανάλυσης Chainalysis παρακολούθησε τα κεφάλαια που έμειναν στο Ethereum Classic μετά [[dao-hack|την παραβίαση του The DAO]]. Ο επιτιθέμενος είχε ανταλλάξει ETC με bitcoin στο ShapeShift, τα είχε αναμείξει με το Wasabi και τα είχε αποσύρει ως Grin, ένα νόμισμα ιδιωτικότητας ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Το Crypto Briefing χαρακτήρισε τα στοιχεία της έμμεσα ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)).
+
+Κατονόμασε ένα πρόσωπο, το οποίο το αρνήθηκε. Το Crypto Briefing ανέφερε ότι εκείνος είπε στο Forbes με email: «Η δήλωση και το συμπέρασμά σας είναι ανακριβή ως προς τα γεγονότα» ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)). Η Shin είπε ότι εκείνος δεν επανήλθε ποτέ με τις λεπτομέρειες που είχε υποσχεθεί ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)).
+
+Οι ανταλλαγές στο ShapeShift ήταν η [[dao-attacker-cashout|ρευστοποίηση από τον επιτιθέμενο του DAO]] το 2016. Η διεύθυνση που το CoinDesk συνέδεσε το 2016 με τη φύλαξη ETC από το αρχικό υπόλοιπο του DAO ([CoinDesk](https://www.coindesk.com/markets/2016/10/27/the-plot-thickens-as-dao-attacker-trades-stolen-funds-for-bitcoin)) εξακολουθούσε να κρατά περίπου 3.360.332 ETC στις 2026-11-30 ([Blockscout](https://etc.blockscout.com/address/0x5e8f0e63e7614c47079a41ad4c37be7def06df5a)).

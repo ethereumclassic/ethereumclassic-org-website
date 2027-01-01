@@ -1,0 +1,7 @@
+title: r/EthereumClassic link posts
+kind: reddit
+url: https://www.reddit.com/r/EthereumClassic/.rss
+trusted: false
+since: 2026-10-01
+# Reddit answers 404 for every subreddit's feed since 2027-01-01.
+enabled: false

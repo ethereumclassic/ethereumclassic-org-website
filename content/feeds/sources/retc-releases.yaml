@@ -1,0 +1,6 @@
+title: Retc releases
+kind: github-releases
+repo: reth-etc/retc
+trusted: true
+about: [retc]
+since: 2026-01-01

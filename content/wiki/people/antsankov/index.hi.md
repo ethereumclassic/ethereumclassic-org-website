@@ -1,0 +1,8 @@
+---
+summary: वह GitHub अकाउंट, जिसने 2020 में ethereumclassic.org का पोर्टिंग अनुभाग और निवेशक संसाधन पेज लिखा, और एक ECIPs issue में Keccak-256 माइनिंग का प्रस्ताव रखा।
+translation: machine
+---
+
+2020-04-11 और 2020-07-10 के बीच ethereumclassic.org रेपो में Alex Tsankov के सात pull request मर्ज हुए। इनसे एप्लिकेशन को ETC पर पोर्ट करने का एक अनुभाग जुड़ा ([#439](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/439)) और दो बार बढ़ाया गया ([#491](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/491), [#494](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/494)), एक Investor Resources पेज जुड़ा ([#444](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/444), [#447](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/447)), साइट अपना फ़ॉन्ट लोड होने तक सिस्टम फ़ॉन्ट दिखाने लगी ([#465](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/465)), और वॉलेट सूची में AlphaWallet जुड़ा ([#508](https://github.com/ethereumclassic/ethereumclassic.github.io/pull/508))।
+
+ECIPs रेपो में इसी अकाउंट ने 2020-11-20 को ["Change the ETC Proof of Work Algorithm to Keccak-256"](https://github.com/ethereumclassic/ECIPs/issues/394) issue खोला, जो जनवरी 2019 में शुरू हुई [ECIP-1049 की चर्चा](https://github.com/ethereumclassic/ECIPs/issues/13) को आगे बढ़ाता है, और एक [pull request](https://github.com/ethereumclassic/ECIPs/pull/464) भी, जो 2022-02-16 को मर्ज हुआ और जिसने [[bob-summerwill]] को ECIP-1049 के लेखक के रूप में जोड़ा। 2026-04-28 को इसने [[core-geth]] पर "Implement ECIP-1049: Turned on Keccak" शीर्षक वाला [एक pull request](https://github.com/etclabscore/core-geth/pull/698) खोला।

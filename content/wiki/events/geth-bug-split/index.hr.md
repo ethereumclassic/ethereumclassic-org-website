@@ -1,0 +1,10 @@
+---
+title: Greška u Gethu razdvaja lanac ETC-a
+summary: Greška u konsenzusu klijenta go-ethereum koja je tjedan dana ranije razdvojila Ethereum razdvojila je 2021-09-03 i Ethereum Classic, pa su nezakrpani čvorovi Core-Geth v1.12.0 i oko 20% hashratea ostali na krivom lancu.
+caption: Iskorištena greška u Gethu ostavlja nezakrpane čvorove Core-Geth na manjinskom lancu.
+translation: machine
+---
+
+Zbog greške s oštećenjem memorije u Gethovu EVM-u, CVE-2021-39137, ranjivi čvorovi izračunavali su drukčiji korijen stanja za posebno sastavljenu transakciju. Na Ethereumu je iskorištena na bloku 13107518 i odvojila manjinski lanac ([GitHub advisory](https://github.com/advisories/GHSA-9856-9gg9-qcmq)) 2021-08-27 ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)). [[core-geth|Core-Geth]] je istog dana isporučio ispravak u verziji v1.12.1, koja „ispravlja kritičnu sigurnosnu ranjivost za sve podržane mreže” ([Core-Geth](https://github.com/etclabscore/core-geth/releases/tag/v1.12.1)). U pripadajućem pull requestu stoji da promjena „ispravlja problem u EVM-u koji je uzrokovao razdvajanje mainneta” ([Core-Geth](https://github.com/etclabscore/core-geth/pull/407)).
+
+Iskorištavanje greške 2021-09-03 stiglo je do Ethereum Classica. [[stevan-lohja|Stevan Lohja]] napisao je da je „otpalo ~20% hashratea mainneta ETC-a”, što je pripisao rudarima i poolovima na nezakrpanom Core-Gethu v1.12.0. Operateri Core-Getha morali su prijeći na v1.12.1 ili noviju verziju. Operateri Hyperledger Besua nisu, jer je „ranjivost specifična za distribucije Go-Ethereuma”. [[blockscout|Blockscout]], Ethercluster i [[expedition-explorer|Expedition]] ostali su na ispravnom lancu, a u dopuni objave stoji da se mreža „oporavila u roku od 48 sati otkako je greška iskorištena” ([Stevan Lohja](https://medium.com/@stevanlohja/ethereum-classic-chain-split-announcement-sept-03-2021-e5168e752305)). Dnevno izdavanje palo je na 20,3 tisuće ETC, najnižu razinu u dva mjeseca ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)).

@@ -1,0 +1,97 @@
+---
+// Filters the rows of the DataTable in its slot. Each row carries a data-<key> per filter, and the
+// choice is in the address, so a filtered table can be linked to, /ecips/?status=final.
+
+import { formatCount } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import { tabCountClass } from "./filter-tabs";
+import { chipToggle, cx, Kicker } from "./primitives";
+import type { TableFilter } from "./table";
+
+interface Props {
+  filters: readonly TableFilter[];
+  locale: string;
+}
+
+const { filters, locale } = Astro.props;
+const t = ui(locale);
+const chip = cx(chipToggle("box"), "gap-x-[0.5em]");
+
+const script = `(() => {
+  const root = document.currentScript.closest("[data-table-filter]");
+  const nav = root.querySelector("[data-filters]");
+  const rows = Array.from(root.querySelectorAll("tbody tr"));
+  const links = Array.from(nav.querySelectorAll("a[data-filter]"));
+  const keys = Array.from(new Set(links.map((link) => link.getAttribute("data-filter"))));
+  const of = (el, key) => el.getAttribute("data-" + key) || "";
+  const read = () => {
+    const params = new URLSearchParams(location.search);
+    const state = {};
+    for (const key of keys) {
+      const value = params.get(key);
+      if (value && rows.some((row) => of(row, key) === value)) state[key] = value;
+    }
+    return state;
+  };
+  const matches = (row, state) => keys.every((key) => !state[key] || of(row, key) === state[key]);
+  const address = (state) => {
+    const params = new URLSearchParams();
+    for (const key of keys) if (state[key]) params.set(key, state[key]);
+    const query = params.toString();
+    return location.pathname + (query ? "?" + query : "");
+  };
+  const apply = () => {
+    const state = read();
+    for (const row of rows) row.hidden = !matches(row, state);
+    for (const link of links) {
+      const key = link.getAttribute("data-filter");
+      const value = of(link, "value");
+      const on = (state[key] || "") === value;
+      const to = { ...state, [key]: value };
+      const count = rows.filter((row) => matches(row, to)).length;
+      const number = link.querySelector("data");
+      number.value = String(count);
+      number.textContent = count.toLocaleString("en-US");
+      link.setAttribute("href", address(on ? { ...state, [key]: "" } : to));
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+      link.parentElement.hidden = count === 0 && !on && value !== "";
+    }
+  };
+  nav.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest("a[data-filter]");
+    if (!link) return;
+    event.preventDefault();
+    history.pushState(null, "", link.getAttribute("href"));
+    apply();
+  });
+  addEventListener("popstate", apply);
+  apply();
+  nav.hidden = false;
+})();`;
+---
+
+<div data-table-filter>
+  <nav aria-label={t.chrome.filter} data-filters data-pagefind-ignore hidden class="mb-v-6 flex flex-col gap-v-4">
+    {
+      filters.map((filter) => (
+        <div>
+          <Kicker tone="dim" className="mt-0 mb-v-2">{filter.label}</Kicker>
+          <ul class="m-0 flex list-none flex-wrap gap-x-2 gap-v-2 p-0">
+            {[{ value: "", label: t.search.tabAll, count: filter.total }, ...filter.values].map((v) => (
+              <li class="m-0">
+                <a href="." data-filter={filter.key} data-value={v.value} class={chip}>
+                  {v.label}
+                  <data value={v.count} class={tabCountClass}>{formatCount(v.count, locale)}</data>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+  <slot />
+  <script is:inline set:html={script} />
+</div>

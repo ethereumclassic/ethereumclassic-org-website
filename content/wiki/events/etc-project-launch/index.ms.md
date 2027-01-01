@@ -1,0 +1,12 @@
+---
+title: Projek Ethereum Classic Bermula
+summary: Pada 2016-07-15, beberapa hari sebelum fork DAO, Arvicco menyiarkan seruan untuk mengekalkan rantaian Ethereum asal terus berjalan dan meminta pengguna serta pelombong supaya tidak menaik taraf.
+caption: Seruan untuk mengekalkan rantaian asal.
+translation: machine
+---
+
+Pada 06:57 UTC pada 2016-07-15, pengguna Reddit bit_novosti menyiarkan "Ethereum Classic: teruskan Ethereum asal yang tahan penapisan" di r/ethereum, dengan pautan kepada satu README dalam organisasi GitHub ethereumclassic ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/)). Organisasi itu telah diwujudkan pada 02:11 UTC pada hari tersebut ([GitHub](https://api.github.com/orgs/ethereumclassic)). Teks itu menyatakan "kepentingan khusus yang mengawal Foundation sedang memaksakan hard fork penyelamatan DAO walaupun ditentang secara berprinsip oleh minoriti ekonomi yang signifikan" dan memetik kiraan [[carbonvote]], yang menunjukkan "19% pemegang ETH menentang hard fork ini" ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)).
+
+Ia meminta pengguna supaya tidak menaik taraf "kepada versi klien hard fork yang didesak oleh Ethereum Foundation" dan menjanjikan "versi tanpa fork bagi semua klien Ethereum utama". Pelombong diminta terus melombong dengan perisian semasa mereka, kerana kesukaran "akan menyesuaikan diri dengan hashrate sebenar tidak lama lagi (hanya 2048 blok, beberapa jam)". Ia menamakan Bitsquare sebagai satu-satunya bursa yang telah bersetuju untuk membawa ETC dan mengarahkan sukarelawan ke [[r-ethereumclassic]] dan GitHub ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). Rancangannya untuk menyelenggara patch daripada huluan "serupa dengan hubungan antara Redhat dan CentOS" menggunakan kata-kata daripada README freeworldcomputer-project, yang ditandatangani Seed dan kali terakhir dikemas kini pada 2016-06-26, yang dipautkan oleh hantaran tersebut ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project)). Versi Medium diterbitkan pada 2016-07-16 ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255)).
+
+[[arvicco]], yang perniagaannya ialah BitNovosti, kemudiannya menggambarkannya sebagai "seruan untuk bertindak bagi mengekalkan rantaian Ethereum asal" yang menyusuli [[crypto-decentralist-manifesto]] ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/)).

@@ -1,0 +1,6 @@
+title: Deployment Automation for Goerli testnet in 10 minutes
+url: https://medium.com/chainsafe-systems/deployment-automation-for-goerli-testnet-in-10-minutes-5212cef5542a
+kind: article
+summary: A short tutorial to quickly deploy the new Goerli Proof-of-Authority cross-client test network. This guide can be applied to Ethereum Classic's Kotti testnet.
+about: [development-guides]
+tags: [getting-started]

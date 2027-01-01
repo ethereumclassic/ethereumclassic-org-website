@@ -1,0 +1,32 @@
+---
+
+import { formatCount } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import type { ContributionRole } from "../../layouts/contributors-data";
+import Listing from "../ui/Listing.astro";
+import { sectionHeading } from "./EntityParts";
+
+interface Props {
+  roles: readonly ContributionRole[];
+  locale: string;
+}
+
+const { roles, locale } = Astro.props;
+const t = ui(locale);
+---
+
+{
+  roles.length > 0 && (
+    <section data-section="contributions">
+      <h2 id="contributions" class={sectionHeading}>{t.entity.contributions}</h2>
+      {roles.map(({ role, label, rows }) => (
+        <div data-contribution-role={role}>
+          <h3 class="mt-v-6 mb-v-2 flex items-baseline gap-2">
+            {label} <data value={rows.length} class="font-mono text-meta font-normal text-dim">{formatCount(rows.length, locale)}</data>
+          </h3>
+          <Listing items={rows} limit={5} locale={locale} />
+        </div>
+      ))}
+    </section>
+  )
+}

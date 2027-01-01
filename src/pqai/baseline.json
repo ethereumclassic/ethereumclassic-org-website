@@ -1,0 +1,14 @@
+{
+  "day": "2027-01-01",
+  "checkedAt": "2026-12-31T06:56:23.000Z",
+  "counts": {
+    "core-geth": 449,
+    "fukuii": 3,
+    "getc": 3,
+    "nethermind": 3,
+    "retc": 1,
+    "besu": 6,
+    "other-core-geth": 21,
+    "other": 1
+  }
+}

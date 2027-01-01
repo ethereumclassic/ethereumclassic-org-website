@@ -1,0 +1,10 @@
+---
+title: سحب خزينة ECIP-1098 ومغادرة IOHK
+summary: في 2021-09-20 سحبت ETC Cooperative دعمها لمقترح الخزينة الأولية ECIP-1098 من IOHK بعد أن رفضت IOHK وضع سقف لأرباح فرق العملاء، وبحلول 2021-10-11 كانت IOHK قد أصدرت آخر إصدار من Mantis وسحبت المقترح.
+caption: التعاونية تتخلى عن الخزينة الأولية و IOHK تغادر ETC.
+translation: machine
+---
+
+كان [[ecip-1098]]، المنشأ في 2020-08-26، سيرسل 20% من كل مكافأة كتلة إلى عقد خزينة، يُقسم 90% منها بين فرق العملاء و10% لمنحة على Gitcoin ([ECIP-1098](https://ecips.ethereumclassic.org/ECIPs/ecip-1098)). وأمضت [[etc-cooperative]] أشهرًا في إعادة صياغته مع [[iohk-mantis|IOHK]]. وفي 2021-09-20 سحبت دعمها. "كانت القشة الأخيرة رفض IOHK لـ 'آلية الكنس'" التي اقترحها [[bob-summerwill]]، والتي كانت ستنقل أموال فرق العملاء غير المنفقة إلى صندوق منح المجتمع. "كان ذلك القيد على الأرباح الخاصة 'رفضًا قاطعًا' لدى IOHK، لكنه كان 'شرطًا لا بد منه' لدى ETC Cooperative". واعتذرت التعاونية أيضًا لأن المحادثات "جرت خلف الأبواب المغلقة لمدة أطول مما ينبغي بكثير" ([ETC Cooperative](https://etccooperative.org/posts/2021-09-20-withdraws-support-for-ecip-1098/)).
+
+ونشرت IOHK الإصدار Mantis v3.3.0 في 2021-09-24 مع انقسام [[magneto]]، قائلة إن "هذا هو آخر إصدار يصونه فريق Mantis" ([GitHub](https://github.com/input-output-hk/mantis/releases/tag/v3.3.0)). وفي 2021-10-11 فتح [[stevan-lohja]] طلب سحب، دُمج في اليوم نفسه، يضع ECIP-1098 و [[ecip-1097]] في حالة withdrawn لأن "فريق Mantis سيسحب ECIP-1097/98" ([GitHub](https://github.com/ethereumclassic/ECIPs/pull/447)). ويقول التقرير الاستعادي للتعاونية إن IOHK بعدئذ "أعلنت خروجها الفعلي من منظومة ETC" ([ETC Cooperative](https://etccooperative.org/ETC-Cooperative-Retrospective-2021.pdf)). ويقول الخط الزمني في ethereumclassic.org إن Charles Hoskinson ألمح في 2022-09-05 إلى أنه يعتزم "إعادة توظيف" حساب ETC الرئيسي على Twitter، مشيرًا إلى رفض الخزينة بوصفه أحد الأسباب، ويربط [[twitter-ergo]] بالرفض نفسه ([ethereumclassic.org](https://github.com/ethereumclassic/ethereumclassic.github.io/blob/master/content/knowledge/history/timeline.yaml)).

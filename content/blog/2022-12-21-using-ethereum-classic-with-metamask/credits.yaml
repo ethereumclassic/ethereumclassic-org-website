@@ -1,0 +1,5 @@
+- { person: donald-mcintyre, role: author, origin: git, hash: 8b2cd9 }
+- { person: donald-mcintyre, role: editor, from: 2022-12-09, to: 2022-12-23, edits: 10, origin: git, hash: b56b50 }
+- { person: kevin-lord, role: editor, from: 2026-10-10, to: 2026-10-10, edits: 2, origin: git, hash: d26817 }
+- { person: pgrimaud, role: editor, from: 2022-12-25, to: 2022-12-25, edits: 1, origin: git, hash: d42d9d }
+- { person: istora-mandiri, role: editor, from: 2023-03-03, to: 2023-03-03, edits: 1, origin: git, hash: aab2e0 }

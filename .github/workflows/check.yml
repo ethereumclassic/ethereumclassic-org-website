@@ -1,0 +1,60 @@
+# The checks on every pull request and every push to `main`. Nothing here builds the site.
+# Netlify does that, and its deploy preview is the build check. It is also where a missing
+# title, a bad date or a broken link shows up, since `pnpm check:content` covers only fields,
+# ids and relations.
+#
+# pnpm comes from `packageManager` in package.json and Node from .nvmrc, so
+# both follow the repo.
+
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEOCLASSIC_LIVE_OFFLINE: "1"
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      # A pull request is checked out as its merge, so the first parent is what it changes.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      # A paths filter on the workflow would leave this required check pending for ever.
+      - name: See if only content changed
+        id: changed
+        if: github.event_name == 'pull_request'
+        run: |
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          echo "$files"
+          if [ -n "$files" ] && ! grep -qvE '^(content/|i18n/[^/]+\.lock\.json$)' <<< "$files"; then
+            echo "content_only=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          # Restoring the 716 MB store takes longer than downloading the packages.
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:content
+      # `astro check` renders all of content/ before it looks at a type, and needs none of it.
+      - run: mkdir -p "$NEOCLASSIC_CONTENT" && pnpm check:static
+        if: steps.changed.outputs.content_only != 'true'
+        env:
+          NEOCLASSIC_CONTENT: ${{ runner.temp }}/content
+          NEOCLASSIC_REMOTE_IMAGES: "off"
+      # Always, since a few tests read content/.
+      - run: pnpm test:unit

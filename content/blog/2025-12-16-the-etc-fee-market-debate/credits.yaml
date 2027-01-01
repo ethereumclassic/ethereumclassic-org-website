@@ -1,0 +1,6 @@
+- { person: cody-burns, role: author, origin: git, hash: e199a7 }
+- { person: diego-ll, role: author, origin: git, hash: 9f5d2d }
+- { person: istora-mandiri, role: author, origin: git, hash: 225c51 }
+- { person: istora-mandiri, role: editor, from: 2025-12-16, to: 2026-03-30, edits: 5, origin: git, hash: f1d811 }
+- { person: cody-burns, role: editor, origin: git, hash: 386c52 }
+- { person: diego-ll, role: editor, origin: git, hash: c99c19 }

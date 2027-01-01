@@ -1,0 +1,12 @@
+---
+title: Počinje projekt Ethereum Classic
+summary: Arvicco je 2016-07-15, nekoliko dana prije DAO forka, objavio poziv da se izvorni lanac Ethereuma održi i zamolio korisnike i rudare da ne nadograđuju.
+caption: Poziv da se izvorni lanac održi.
+translation: machine
+---
+
+U 06:57 UTC 2016-07-15 korisnik Reddita bit_novosti objavio je na r/ethereum objavu „Ethereum Classic: keep original censorship-resistant Ethereum going” s poveznicom na README u GitHub organizaciji ethereumclassic ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/)). Organizacija je stvorena istog dana u 02:11 UTC ([GitHub](https://api.github.com/orgs/ethereumclassic)). U tekstu stoji da „posebni interesi koji kontroliraju Foundation proguravaju hard fork za spašavanje The DAO-a protiv načelnog protivljenja znatne ekonomske manjine”, a navodi se i rezultat [[carbonvote|Carbonvotea]], prema kojem se „19% vlasnika ETH-a protivi ovom hard forku” ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)).
+
+Objava je pozvala korisnike da ne nadograđuju „na verziju klijenta s hard forkom koju gura Ethereum Foundation” i obećala „verzije svih važnijih Ethereum klijenata bez forka”. Rudarima je poručeno da nastave rudariti postojećim softverom jer će se težina „uskoro prilagoditi stvarnom hashrateu (za samo 2048 blokova, nekoliko sati)”. Navela je Bitsquare kao jedinu mjenjačnicu koja je pristala uvrstiti ETC, a dobrovoljce je uputila na [[r-ethereumclassic|r/EthereumClassic]] i GitHub ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). Plan održavanja zakrpa iz uzvodnog projekta „slično odnosu između Redhata i CentOS-a” preuzima riječi iz README-a projekta freeworldcomputer-project, koji je potpisao Seed i koji je zadnji put ažuriran 2016-06-26, a na koji objava vodi ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project)). Verzija na Mediumu objavljena je 2016-07-16 ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255)).
+
+[[arvicco|Arvicco]], čija je tvrtka BitNovosti, poslije je to opisao kao „poziv na djelovanje kako bi se održao izvorni lanac Ethereuma”, koji je uslijedio nakon teksta [[crypto-decentralist-manifesto|Manifest kripto-decentralista]] ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/)).

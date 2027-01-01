@@ -1,0 +1,55 @@
+---
+// The map is a data block and the script is identical on every page, so the
+// Content-Security-Policy names one script hash for all of them (src/security/headers.ts).
+import { fragmentsFor } from "../../legacy/fragment-map";
+
+interface Props {
+  path: string;
+}
+
+const map = fragmentsFor(Astro.props.path);
+// "<" escaped so no value can close the element.
+const json = map ? JSON.stringify(map).replace(/</g, "\\u003c") : "";
+---
+
+{
+  map && (
+    <>
+    <script is:inline type="application/json" data-fragment-map set:html={json} />
+    <script is:inline>
+      (function () {
+        var data = document.querySelector("script[data-fragment-map]");
+        if (!data) return;
+        var map = JSON.parse(data.textContent || "{}");
+        var h = location.hash.slice(1);
+        if (!h) return;
+        var k = h;
+        var d = h;
+        try {
+          k = encodeURI(decodeURI(h));
+          d = decodeURIComponent(h);
+        } catch (e) {}
+        var t = map[h] || map[k];
+        if (!t) return;
+        // Compare paths without trailing slashes, the page is served at /x/.
+        var strip = function (p) {
+          return p.length > 1 ? p.replace(/\/+$/, "") : p;
+        };
+        var go = function () {
+          // The page already has the anchor, so the visitor is where they meant to be.
+          if (document.getElementById(d)) return;
+          var parts = t.split("#");
+          if (strip(parts[0]) === strip(location.pathname)) {
+            // Same page: move to the renamed heading, or stay where we are.
+            if (parts[1] && parts[1] !== h) location.replace("#" + parts[1]);
+            return;
+          }
+          location.replace(t);
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+        else go();
+      })();
+    </script>
+    </>
+  )
+}

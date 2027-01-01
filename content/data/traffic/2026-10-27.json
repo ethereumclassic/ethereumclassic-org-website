@@ -1,0 +1,454 @@
+{
+  "date": "2026-10-27",
+  "pageViews": 61676,
+  "visitors": 11688,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 22123
+    },
+    {
+      "path": "/",
+      "count": 10641
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 291
+    },
+    {
+      "path": "/blog/2025-12-14-institutional-crypto-custody-providers/",
+      "count": 259
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 247
+    },
+    {
+      "path": "/blog/2025-12-08-welcome-to-the-gorgoroth-trials-fukuii-alpha-testing-campaign/",
+      "count": 238
+    },
+    {
+      "path": "/blog/2025-11-18-proof-of-work-smart-contracts-and-global-censorship-rresistance/",
+      "count": 233
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 232
+    },
+    {
+      "path": "/blog/2025-07-04-olympia-upgrade-draft-review/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2025-11-05-discord-migration/",
+      "count": 231
+    },
+    {
+      "path": "/blog/2025-10-15-why-ethereum-classic-endures/",
+      "count": 229
+    },
+    {
+      "path": "/news/",
+      "count": 227
+    },
+    {
+      "path": "/blog/2024-06-26-a-call-to-wallets-to-use-the-standard-etc-derivation-path/",
+      "count": 224
+    },
+    {
+      "path": "/blog/2024-08-15-etc-proof-of-work-course-36-pow-is-not-what-makes-a-blockchain-unscalable/",
+      "count": 223
+    },
+    {
+      "path": "/blog/2025-10-11-what-do-we-want-for-the-future-of-ethereum-classic/",
+      "count": 221
+    },
+    {
+      "path": "/blog/2024-06-18-why-you-should-build-on-ethereum-classic-etc-is-proof-of-work/",
+      "count": 221
+    },
+    {
+      "path": "/blog/2024-07-25-etc-proof-of-work-course-34-mining-etc/",
+      "count": 221
+    },
+    {
+      "path": "/blog/2024-05-15-the-difference-between-the-etc-coin-and-erc-20-tokens-in-etc/",
+      "count": 220
+    },
+    {
+      "path": "/blog/2024-07-23-what-are-externally-owned-addresses-and-contract-addresses-in-ethereum-classic/",
+      "count": 219
+    },
+    {
+      "path": "/blog/2024-05-30-etc-proof-of-work-course-28-pow-is-censorship-resistant-pos-is-not/",
+      "count": 219
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 58218
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 841
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 223
+    },
+    {
+      "referrer": "google.com",
+      "count": 184
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 32
+    },
+    {
+      "referrer": "t.co",
+      "count": 24
+    },
+    {
+      "referrer": "airhacks.fm",
+      "count": 18
+    },
+    {
+      "referrer": "solidityscan.com",
+      "count": 11
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 10
+    },
+    {
+      "referrer": "ginco.com",
+      "count": 9
+    },
+    {
+      "referrer": "cifraclubnews.com.br",
+      "count": 9
+    },
+    {
+      "referrer": "aocr.org",
+      "count": 7
+    },
+    {
+      "referrer": "bing.com",
+      "count": 6
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 6
+    },
+    {
+      "referrer": "uniuit.com",
+      "count": 6
+    },
+    {
+      "referrer": "btcvaults.blogspot.com",
+      "count": 6
+    },
+    {
+      "referrer": "gtpool.io",
+      "count": 6
+    },
+    {
+      "referrer": "bravenewcoin.com",
+      "count": 6
+    },
+    {
+      "referrer": "ultrasound.lol",
+      "count": 5
+    },
+    {
+      "referrer": "ethereumclassic.github.io",
+      "count": 5
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/robots.txt",
+      "count": 123
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 87
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 74
+    },
+    {
+      "path": "/ru/blog/2024-02-20-understanding-the-ethereum-classic-node-count-on-etcnodes-org",
+      "count": 71
+    },
+    {
+      "path": "/he/blog/2023-04-06-ethereum-classic-course-16-what-is-wetc",
+      "count": 71
+    },
+    {
+      "path": "/el/blog/2018-04-11-initial-state",
+      "count": 71
+    },
+    {
+      "path": "/pt/blog/2020-08-20-core-devs-call-proposal-gathering",
+      "count": 69
+    },
+    {
+      "path": "/hi/blog/2017-08-27-the-rise-and-rise-of-social-coins",
+      "count": 68
+    },
+    {
+      "path": "/fr/blog/2018-03-19-rlp",
+      "count": 63
+    },
+    {
+      "path": "/es/blog/2023-12-20-how-do-miners-change-the-gas-limit-in-ethereum-classic",
+      "count": 63
+    },
+    {
+      "path": "/th/blog/2023-04-01-lessons-from-the-oak-tree",
+      "count": 62
+    },
+    {
+      "path": "/nl/blog/2018-01-26-implicit-info",
+      "count": 60
+    },
+    {
+      "path": "/nl/blog/2024-06-25-why-you-should-mine-etc",
+      "count": 60
+    },
+    {
+      "path": "/fr/blog/2024-06-06-etc-proof-of-work-course-29-pow-is-a-commodity-pos-is-a-security",
+      "count": 60
+    },
+    {
+      "path": "/tr/blog/2023-04-27-ethereum-classic-course-19-what-are-raw-private-keys-private-key-json-files-and-secret-passphrases",
+      "count": 60
+    },
+    {
+      "path": "/es/blog/2024-05-02-etc-roof-of-work-course-24-proof-of-work-is-not-voting",
+      "count": 60
+    },
+    {
+      "path": "/de/blog/2024-07-09-recover-your-etc-addresses-on-ledger-using-your-secret-passphrase",
+      "count": 59
+    },
+    {
+      "path": "/es/blog/2024-04-04-etc-proof-of-work-course-21-if-its-not-proof-of-work-then-its-not-a-blockchain",
+      "count": 59
+    },
+    {
+      "path": "/de/blog/2024-03-06-what-do-mining-pools-do-in-ethereum-classic",
+      "count": 58
+    },
+    {
+      "path": "/he/blog/2024-06-18-why-you-should-build-on-ethereum-classic-etc-is-proof-of-work",
+      "count": 58
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 18421
+    },
+    {
+      "country": "CN",
+      "count": 6830
+    },
+    {
+      "country": "DE",
+      "count": 5566
+    },
+    {
+      "country": "HK",
+      "count": 4728
+    },
+    {
+      "country": "SG",
+      "count": 4201
+    },
+    {
+      "country": "GB",
+      "count": 3803
+    },
+    {
+      "country": "FR",
+      "count": 3235
+    },
+    {
+      "country": "CA",
+      "count": 2887
+    },
+    {
+      "country": "JP",
+      "count": 2268
+    },
+    {
+      "country": "NL",
+      "count": 1434
+    },
+    {
+      "country": "CZ",
+      "count": 796
+    },
+    {
+      "country": "AT",
+      "count": 700
+    },
+    {
+      "country": "BR",
+      "count": 568
+    },
+    {
+      "country": "FI",
+      "count": 492
+    },
+    {
+      "country": "ES",
+      "count": 439
+    },
+    {
+      "country": "IE",
+      "count": 365
+    },
+    {
+      "country": "ZA",
+      "count": 349
+    },
+    {
+      "country": "IT",
+      "count": 277
+    },
+    {
+      "country": "IR",
+      "count": 276
+    },
+    {
+      "country": "PL",
+      "count": 274
+    },
+    {
+      "country": "RU",
+      "count": 269
+    },
+    {
+      "country": "CH",
+      "count": 202
+    },
+    {
+      "country": "AU",
+      "count": 176
+    },
+    {
+      "country": "SI",
+      "count": 173
+    },
+    {
+      "country": "AR",
+      "count": 151
+    },
+    {
+      "country": "RO",
+      "count": 135
+    },
+    {
+      "country": "UA",
+      "count": 127
+    },
+    {
+      "country": "CR",
+      "count": 126
+    },
+    {
+      "country": "TR",
+      "count": 125
+    },
+    {
+      "country": "RS",
+      "count": 123
+    },
+    {
+      "country": "BG",
+      "count": 116
+    },
+    {
+      "country": "MX",
+      "count": 106
+    },
+    {
+      "country": "VN",
+      "count": 93
+    },
+    {
+      "country": "DK",
+      "count": 90
+    },
+    {
+      "country": "KR",
+      "count": 83
+    },
+    {
+      "country": "IN",
+      "count": 82
+    },
+    {
+      "country": "PK",
+      "count": 70
+    },
+    {
+      "country": "HU",
+      "count": 69
+    },
+    {
+      "country": "ID",
+      "count": 68
+    },
+    {
+      "country": "LT",
+      "count": 64
+    },
+    {
+      "country": "NO",
+      "count": 64
+    },
+    {
+      "country": "GR",
+      "count": 63
+    },
+    {
+      "country": "SK",
+      "count": 52
+    },
+    {
+      "country": "MY",
+      "count": 51
+    },
+    {
+      "country": "CL",
+      "count": 49
+    },
+    {
+      "country": "CO",
+      "count": 48
+    },
+    {
+      "country": "IL",
+      "count": 46
+    },
+    {
+      "country": "EE",
+      "count": 44
+    },
+    {
+      "country": "LV",
+      "count": 43
+    },
+    {
+      "country": "BD",
+      "count": 40
+    }
+  ],
+  "bandwidth": 6995609191
+}

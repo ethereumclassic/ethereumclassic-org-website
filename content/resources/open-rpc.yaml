@@ -1,0 +1,6 @@
+title: Open-RPC
+url: https://open-rpc.org/
+kind: tool
+summary: The OpenRPC Specification defines a standard, programming language-agnostic interface description for JSON-RPC 2.0 APIs.
+about: [developer-tools]
+tags: [development-experience]

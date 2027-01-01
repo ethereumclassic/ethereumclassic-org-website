@@ -1,0 +1,12 @@
+---
+title: Geld van The DAO komt vrij op ETC
+summary: Van 2016-08-30 tot 2016-09-06 ging de DAO-ether van de White Hat Group op de niet-geforkte keten naar het opnamecontract van Bity voor tokenhouders, en de aanvaller kreeg de zeggenschap over de ETC in zijn child DAO.
+caption: Terugbetalingen voor DAO-tokenhouders gaan open, en de ETC van de aanvaller komt vrij.
+translation: machine
+---
+
+De ETC-keten heeft de hack ([[dao-hack]]) nooit teruggedraaid, dus de ether die de aanvaller en de [[white-hat-group]] uit The DAO hadden gehaald, was er nog steeds als ETC ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)). Bity, dat de terugbetaling voor de White Hat Group uitvoerde, zei op 2016-08-26 dat zijn opnamecontract op 2016-08-30 zou worden uitgerold ([Bity](https://blog.bity.com/2016/08/26/whitehat-withdrawal-contract-update-and-next-steps/)). Tokenhouders werden uitbetaald op basis van hun DAO-saldo op het moment van de hard fork ([GitHub](https://github.com/BitySA/whetcwithdraw)). BitMEX Research telde ongeveer 4,2 miljoen ETC die die dag naar het contract ging en ongeveer 0,6 miljoen die werd opgeëist ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Een deel van de ETC van de groep was na de whitehat-dump ([[whitehat-dump]]) nog bij exchanges bevroren. Poloniex hield 28 procent van het geld van de White Hat DAO en Kraken 16 procent ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). Poloniex zei op 2016-09-01 om 03:34 UTC dat het "de whitehat-ETC aan het opnamecontract had vrijgegeven" ([Poloniex](https://x.com/poloniex/status/771189384708104192)). Op 2016-09-06 ging er nog ongeveer 4,3 miljoen ETC in vanaf accounts bij exchanges en de multisig van de groep ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Bitcoin Magazine verwachtte dat de aanvaller op 2016-09-02 de volledige controle zou hebben over zijn child DAO, ongeveer 5 procent van alle ETC. Arvicco, die namens het ETC-project sprak, zei "Ik zie niet veel kans op een massale dump" ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). De aanvaller haalde op 2016-09-06 ongeveer 3,6 miljoen ETC uit die child DAO ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)) en begon in oktober te verkopen ([[dao-attacker-cashout]]).

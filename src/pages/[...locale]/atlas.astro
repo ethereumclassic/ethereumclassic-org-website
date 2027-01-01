@@ -1,0 +1,27 @@
+---
+
+import { Atlas } from "../../components/graph/Atlas";
+import { kindLabels } from "../../components/graph/strings";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import { localizePath } from "../../i18n/paths";
+import { localePaths } from "../../i18n/static-paths";
+import { pageTitle, ui } from "../../i18n/ui";
+import { uiPages } from "../../i18n/ui-pages";
+import { uiWiki } from "../../i18n/ui-wiki";
+import Page from "../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const p = uiPages(locale).atlas;
+const { title, description, intro: _intro, count: _count, ...strings } = t.atlas;
+const exploreIndex = localizePath("/explore/", locale);
+---
+
+<Page shape="ultra" title={pageTitle(title, t)} description={description} locale={locale}>
+  <PageHeader slot="header" title={title} dek={p.dek} locale={locale} />
+  <Atlas client:visible={{ rootMargin: "800px 0px" }} src="/atlas.json" exploreIndex={exploreIndex} strings={{ ...strings, stubs: uiWiki(locale).stubs.title, all: t.search.tabAll, kinds: kindLabels(t) }} />
+</Page>

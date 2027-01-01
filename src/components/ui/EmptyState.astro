@@ -1,0 +1,25 @@
+---
+
+interface Props {
+  text: string;
+  links?: { label: string; href: string }[];
+}
+
+const { text, links = [] } = Astro.props;
+---
+
+<div data-empty-state class="my-v-6 text-dim">
+  <p class="mt-0 mb-v-3">{text}</p>
+  {
+    links.length > 0 && (
+      <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-v-2 p-0">
+        {links.map((link) => (
+          <li class="m-0">
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <slot />
+</div>

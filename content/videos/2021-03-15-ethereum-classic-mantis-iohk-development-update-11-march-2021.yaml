@@ -1,0 +1,13 @@
+provider: youtube
+id: wUjtRvj83SI
+title: "Ethereum Classic - Mantis: IOHK Development Update #11 - March 2021"
+date: 2021-03-15
+channel: IOHK
+about: [iohk-mantis]
+channelUrl: https://www.youtube.com/channel/UCBJ0p9aCW-W82TwNM-z3V2w
+tags: [development]
+legacySlug: 2021-03-15-ethereum-classic-mantis-iohk-development-update-11-march-2021
+lifecycle:
+  status: retired
+  since: 2026-11-20
+  reason: account-closed

@@ -1,0 +1,289 @@
+---
+
+import { render } from "astro:content";
+import type { ImageMetadata } from "astro";
+import { announcementsOn } from "../../components/banners/announcements";
+import type { DisclaimerProps } from "../../components/banners/Notices";
+import { PoolShares } from "../../components/data/PoolShares";
+import { RpcStatusTables } from "../../components/data/RpcStatusTables";
+import { Video } from "../../components/markdown/Video";
+import ReleaseRefresh from "../../components/pqai/ReleaseRefresh.astro";
+import { searchCardFor } from "../../components/search/project-meta";
+import EntityEndpoints from "../../components/wiki/EntityEndpoints.astro";
+import { sectionHeading } from "../../components/wiki/EntityParts";
+import { entityExtras } from "../../components/wiki/entity-extra";
+import HubSections from "../../components/wiki/HubSections.astro";
+import { hubView } from "../../components/wiki/hub-view";
+import { ItemList } from "../../components/wiki/ItemList";
+import type { InfoboxProps } from "../../components/wiki/infobox";
+import { infoboxFor, infoboxRelations } from "../../components/wiki/infobox/index";
+import { networkEndpoints } from "../../components/wiki/infobox/NetworkInfobox";
+import { infoboxCut } from "../../components/wiki/infobox/shared";
+import PersonContributions from "../../components/wiki/PersonContributions.astro";
+import { isApp, type LinkData, mainLink } from "../../components/wiki/project-card";
+import { getGraph } from "../../graph/index";
+import { titleIn } from "../../graph/index-scan";
+import { entityJsonLd } from "../../graph/jsonld";
+import { questionSections } from "../../graph/questions";
+import { retired } from "../../graph/select";
+import { itemFor, localeRefPaths } from "../../i18n/static-paths";
+import { capitalise, ui, valueLabel } from "../../i18n/ui";
+import { uiWiki } from "../../i18n/ui-wiki";
+import { videoStill } from "../../images/remote";
+import { backlinkRows } from "../../layouts/backlink-data";
+import { entityPageKey } from "../../layouts/cache-key";
+import { contributionRows } from "../../layouts/contributors-data";
+import { creditProps } from "../../layouts/credit-data";
+import Entity from "../../layouts/Entity.astro";
+import {
+  entityItems,
+  entityNoticeProps,
+  lifecycleBanner,
+  linksFor,
+  listedInProps,
+  localGraphProps,
+  poolSharesFor,
+  refsIn,
+  relationProps,
+  rpcStatusFor,
+  seeAlsoProps,
+  sourceProps,
+  withoutRanked,
+} from "../../layouts/entity-data";
+import { type HubData, hubProps } from "../../layouts/hub-data";
+import { videoRecords } from "../../layouts/news-data";
+import { entityPath } from "../../links/page-path";
+import { findDirectives } from "../../markdown/directive-inputs";
+import { ogImageOf, ogImageOfVideo } from "../../og/page-image";
+import type { EntityType } from "../../schemas/entity-types";
+import { describePage } from "../../surfaces/description";
+import { lastmodOf } from "../../surfaces/lastmod";
+
+export async function getStaticPaths() {
+  return localeRefPaths(entityItems, (item) => ({ id: item.node.id }), entityPageKey);
+}
+
+const entityShape = (type: EntityType) =>
+  type === "hub"
+    ? { shape: "wide" as const, hasInfobox: false }
+    : type === "faq" || type === "essay"
+      ? { shape: "essay" as const, hasInfobox: false }
+      : { shape: "doc" as const, hasInfobox: true };
+
+const { locale, ref } = Astro.props;
+const item = await itemFor(entityItems, locale, ref);
+const t = ui(locale);
+const w = uiWiki(locale);
+const type = item.node.kind as EntityType;
+const data = item.entry.data as Record<string, unknown>;
+const body = (item.entry as { body?: string }).body ?? "";
+const { Content, headings } = await render(item.entry);
+const graph = await getGraph();
+const { shape, hasInfobox } = entityShape(type);
+
+const relations = await relationProps(item.node.key, locale);
+const inInfobox = hasInfobox ? infoboxRelations(type) : new Set(["partOf"]);
+const bodyRelations = relations.filter(
+  (g) =>
+    (!inInfobox.has(g.name) || g.items.length > infoboxCut) &&
+    !(g.name === "authored" && type === "person") &&
+    g.name !== "seeAlso",
+);
+const disclaimerKey = typeof data.disclaimer === "string" ? data.disclaimer : undefined;
+const disclaimerCopy = disclaimerKey ? t.disclaimers[disclaimerKey] : undefined;
+const disclaimer: DisclaimerProps | undefined =
+  disclaimerKey && disclaimerCopy ? { kind: disclaimerKey, ...disclaimerCopy } : undefined;
+
+const infoboxProps: InfoboxProps = {
+  id: item.node.id,
+  type,
+  locale,
+  title: item.title,
+  data,
+  relations,
+  refs: await refsIn(data, locale),
+  heading: t.entity.infobox,
+};
+const Infobox = infoboxFor(type);
+
+const poolShares = await poolSharesFor(type, data, locale);
+const hub =
+  type === "hub"
+    ? withoutRanked(await hubProps(data as unknown as HubData, body, locale), poolShares)
+    : undefined;
+const hasTimeline = findDirectives(body).some((d) => d.name === "timeline");
+const view = hub && hubView(hub, { id: item.node.id, title: item.title, headings, body, locale });
+const featuredVideos = view?.featured.length
+  ? await videoRecords(locale).then((stream) => {
+      const byKey = new Map(stream.map((e) => [e.item.key, e]));
+      return view.featured.flatMap((f) => byKey.get(f.key) ?? []);
+    })
+  : [];
+
+const notices = await entityNoticeProps(item.node.key, data, locale);
+const banner = lifecycleBanner(type, data, notices, locale);
+const targets =
+  type === "disambiguation" ? await linksFor((data.targets as string[]) ?? [], locale) : [];
+const contributions = type === "person" ? await contributionRows(item.node.id, locale) : [];
+
+const app =
+  type === "project" && isApp((data.categories as string[]) ?? []) && banner?.status !== "retired";
+const main =
+  type === "project" && banner?.status !== "retired"
+    ? mainLink(data.links as LinkData[] | undefined, (data.categories as string[]) ?? [])
+    : undefined;
+const mainText = app ? w.app.launch : main ? capitalise(valueLabel(t, "linkKind", main.kind)) : "";
+
+const recording =
+  type === "event" && data.video !== undefined
+    ? (data.video as {
+        provider: string;
+        id: string;
+        offset?: number;
+        instance?: string;
+        url?: string;
+      })
+    : undefined;
+const recordingStill = recording ? await videoStill(recording) : undefined;
+const callPage =
+  type === "event" && data.kind === "call" && typeof data.canonical === "string"
+    ? data.canonical
+    : undefined;
+
+const extras = await entityExtras(item.node, locale);
+const listedIn = await listedInProps(item.node.key, locale);
+const listed = new Set([
+  ...(hub?.sections.flatMap((s) => s.items.map((i) => i.key)) ?? []),
+  ...listedIn.map((i) => i.key),
+]);
+const shownRelations = bodyRelations.filter((g) => !g.items.every((i) => listed.has(i.key)));
+
+const ecip = type === "ecip" && typeof data.url === "string" ? data.url : undefined;
+const essayAuthors =
+  type === "essay" && Array.isArray(data.authors)
+    ? (data.authors as string[]).map((id) => infoboxProps.refs[id]).filter((r) => r !== undefined)
+    : [];
+const rpcStatus = await rpcStatusFor(type, data, item.url, locale);
+
+const video = /^\s*::video\{/m.test(body) || data.video !== undefined;
+const lifecycle = data.lifecycle as { status?: string; since?: string } | undefined;
+const retiredSince = lifecycle?.status === "retired" ? lifecycle.since : undefined;
+const site = String(Astro.site);
+const updated = await lastmodOf(entityPath(item.node.id));
+const jsonld = entityJsonLd({
+  site,
+  siteName: t.siteName,
+  graph,
+  id: item.node.id,
+  type,
+  url: new URL(item.url, site).href,
+  locale,
+  title: item.title,
+  summary: typeof data.summary === "string" ? data.summary : undefined,
+  data,
+  modified: updated,
+  questions: type === "faq" ? questionSections(body) : [],
+});
+---
+
+<Entity
+  locale={locale}
+  title={item.title}
+  heading={item.node.ownTitles && titleIn({ id: item.node.id, titles: item.node.ownTitles }, locale)}
+  summary={typeof data.summary === "string" ? data.summary : undefined}
+  type={type}
+  category={(data.categories as string[] | undefined)?.[0]}
+  shape={shape}
+  headings={type === "hub" && !hasTimeline ? [] : headings}
+  aliases={Array.isArray(data.aliases) ? (data.aliases as string[]) : []}
+  keywords={Array.isArray(data.keywords) ? (data.keywords as string[]) : []}
+  date={[data.date, data.created].find((d): d is string => typeof d === "string")}
+  status={typeof data.status === "string" ? data.status : "draft"}
+  fallback={item.fallback}
+  locales={item.node.locales}
+  disclaimer={disclaimer}
+  header={{
+    chip: banner?.chip,
+    authors: essayAuthors,
+    ecip,
+    main: main && { url: main.url, kind: main.kind, label: mainText, app },
+    callPage,
+  }}
+  notices={{ announcements: announcementsOn(item.node.id, locale), app, banner, reports: notices, submitKind: view?.submitKind }}
+  relations={shownRelations}
+  listedIn={listedIn}
+  series={extras.series}
+  seriesInfo={extras.seriesInfo}
+  continueReading={extras.continueReading}
+  video={video || featuredVideos.length > 0}
+  backlinks={await backlinkRows(item.node.key, locale)}
+  seeAlso={await seeAlsoProps(item.node.key, locale)}
+  sources={sourceProps(data.sources)}
+  credits={await creditProps(data.credits, locale, { avatars: true })}
+  jsonld={jsonld}
+  graph={await localGraphProps(item.node.key, locale)}
+  ogImage={data.image ? await ogImageOf(data.image as ImageMetadata) : await ogImageOfVideo(recording)}
+  description={describePage(typeof data.summary === "string" ? data.summary : undefined, body)}
+  retiredSince={retiredSince}
+  searchCard={searchCardFor(item)}
+  updated={updated}
+  reviewed={typeof data.reviewed === "string" ? data.reviewed : undefined}
+  file={item.entry.filePath}
+  indexed={!item.fallback && !retired(item.node)}
+>
+  {hasInfobox && <Infobox slot="infobox" {...infoboxProps} />}
+  {
+    recording && (
+      <div data-call-recording class="mb-v-8">
+        <Video
+          provider={recording.provider}
+          id={recording.id}
+          title={item.title}
+          instance={recording.instance}
+          offset={recording.offset}
+          url={recording.url}
+          playLabel={t.chrome.play}
+          still={recordingStill}
+        />
+      </div>
+    )
+  }
+  <Content />
+  <Fragment slot="after-body">
+    {type === "network" && <EntityEndpoints endpoints={networkEndpoints(data)} locale={locale} />}
+    {type === "project" && Boolean(data.latestRelease) && <ReleaseRefresh />}
+    {
+      poolShares && (
+        <section data-section="pool-shares">
+          <h2 id="live-share" class={sectionHeading}>{w.pools.title}</h2>
+          <PoolShares client:visible snapshot={poolShares.snapshot} pages={poolShares.pages} words={w.pools} locale={locale} keep />
+        </section>
+      )
+    }
+    {hub && view && <HubSections hub={hub} view={view} featuredVideos={featuredVideos} locale={locale} />}
+    {
+      rpcStatus && (
+        <section data-section="rpc-status">
+          <h2 id="live-status" class={sectionHeading}>{w.rpcStatus.title}</h2>
+          <RpcStatusTables client:visible snapshot={rpcStatus.snapshot} providers={rpcStatus.providers} words={w.rpcStatus} locale={locale} provider={rpcStatus.own} />
+        </section>
+      )
+    }
+    {
+      hub?.retired && (
+        <p data-section="retired-link" class="mt-v-8 text-small text-dim">
+          {hub.retired.text} <a href={hub.retired.url}>{hub.retired.label}</a>
+        </p>
+      )
+    }
+    {
+      targets.length > 0 && (
+        <section data-section="targets">
+          <h2 class={sectionHeading}>{t.entity.targets}</h2>
+          <ItemList items={targets} summaries />
+        </section>
+      )
+    }
+    <PersonContributions roles={contributions} locale={locale} />
+  </Fragment>
+</Entity>

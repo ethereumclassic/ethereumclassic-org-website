@@ -1,0 +1,29 @@
+{
+  "apiVersion": 200,
+  "candidatesTotal": 0,
+  "hashrate": 493109967349,
+  "immatureTotal": 0,
+  "luck": 195.48,
+  "maturedTotal": 363539,
+  "minersTotal": 90,
+  "nodes": [
+    {
+      "avgBlockTime": "13.07",
+      "dagSize": "4672451968",
+      "difficulty": "2322413494364214",
+      "epoch": "429",
+      "height": "25767693",
+      "lastBeat": "1795135028",
+      "name": "etc_solo",
+      "networkhashps": "177629239692853"
+    }
+  ],
+  "now": 1795135029284,
+  "stats": {
+    "eu_sessions": 467,
+    "lastBlockFound": 1795125949,
+    "nShares": 1,
+    "roundShares": 4539814791610368
+  },
+  "workersTotal": 201
+}

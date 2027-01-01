@@ -1,0 +1,22 @@
+---
+import NewsPage from "../../../components/news/NewsPage.astro";
+import { localeItemPaths } from "../../../i18n/static-paths";
+import { newsPageKey } from "../../../layouts/cache-key";
+import { type NewsView, newsFilters, newsYearPages } from "../../../layouts/news-data";
+
+export async function getStaticPaths() {
+  return localeItemPaths(
+    async (): Promise<{ view: NewsView; year?: string }[]> => [
+      ...newsFilters.map((view) => ({ view })),
+      ...(await newsYearPages(["news"])),
+    ],
+    (page) => ({ filter: page.year ?? page.view }),
+    (page, locale) =>
+      newsPageKey(locale, page.year ? { view: page.view, year: page.year } : { view: page.view }),
+  );
+}
+
+const { locale, item } = Astro.props;
+---
+
+<NewsPage locale={locale} view={item.view} year={item.year} />

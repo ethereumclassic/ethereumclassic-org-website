@@ -1,0 +1,12 @@
+---
+title: Het Ethereum Classic-project begint
+summary: Op 2016-07-15, dagen voor de DAO-fork, plaatste Arvicco de oproep om de oorspronkelijke Ethereum-keten draaiende te houden en vroeg hij gebruikers en miners niet te upgraden.
+caption: Een oproep om de oorspronkelijke keten voort te zetten.
+translation: machine
+---
+
+Om 06:57 UTC op 2016-07-15 plaatste Reddit-gebruiker bit_novosti "Ethereum Classic: keep original censorship-resistant Ethereum going" op r/ethereum, met een link naar een README in de GitHub-organisatie ethereumclassic ([Reddit](https://www.reddit.com/r/ethereum/comments/4sxwo3/ethereum_classic_keep_original/)). De organisatie was die dag om 02:11 UTC aangemaakt ([GitHub](https://api.github.com/orgs/ethereumclassic)). De tekst stelt dat "belangengroepen die de Foundation beheersen een DAO-bailout-hardfork erdoorheen drukken tegen principiële oppositie van een aanzienlijke economische minderheid" en verwijst naar de stemtelling ([[carbonvote]]), volgens welke "19% van de ETH-houders tegen deze hard fork is" ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)).
+
+Gebruikers werd gevraagd niet te upgraden "naar de hardfork-clientversie die door de Ethereum Foundation wordt gepusht", en er werden "non-fork-versies van alle grote Ethereum-clients" beloofd. Miners kregen het advies met hun huidige software door te minen, omdat de moeilijkheid "zich binnenkort aan de werkelijke hashrate aanpast (slechts 2048 blokken, een paar uur)". De tekst noemde Bitsquare als de ene exchange die had toegezegd ETC te voeren en verwees vrijwilligers naar [[r-ethereumclassic]] en GitHub ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). Het plan om upstream-patches bij te houden "vergelijkbaar met de verhouding tussen Redhat en CentOS" neemt de bewoordingen over van de README van het project freeworldcomputer, ondertekend met Seed en voor het laatst bijgewerkt op 2016-06-26, waarnaar het bericht linkt ([GitHub](https://github.com/ethereumclassic/freeworldcomputer-project)). De Medium-versie verscheen op 2016-07-16 ([Medium](https://medium.com/@bit_novosti/ethereum-classic-keep-censorship-resistant-ethereum-going-9caab2d0e255)).
+
+[[arvicco]], wiens bedrijf BitNovosti is, omschreef het later als een "oproep tot actie om de oorspronkelijke Ethereum-keten te behouden" die volgde op het manifest ([[crypto-decentralist-manifesto]]) ([ethereumclassic.org](https://ethereumclassic.org/blog/2017-02-28-interview/)).

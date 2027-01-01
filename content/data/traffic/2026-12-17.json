@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-17",
+  "pageViews": 127759,
+  "visitors": 11721,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 89444
+    },
+    {
+      "path": "/",
+      "count": 4162
+    },
+    {
+      "path": "/news/",
+      "count": 468
+    },
+    {
+      "path": "/blog/2026-11-18-run-your-own-etc-node-part-3-download-the-core-geth-binary/",
+      "count": 333
+    },
+    {
+      "path": "/blog/2026-10-28-run-your-own-etc-node-part-2-run-core-geth-with-docker/",
+      "count": 325
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 323
+    },
+    {
+      "path": "/services/",
+      "count": 314
+    },
+    {
+      "path": "/blog/2025-12-19-from-block-rewards-to-balance-sheets-the-market-infrastructure-behind-ethereum-classic/",
+      "count": 307
+    },
+    {
+      "path": "/community/events/",
+      "count": 302
+    },
+    {
+      "path": "/knowledge/foundation/",
+      "count": 91
+    },
+    {
+      "path": "/blog/2023-04-05-response-to-forbes-article-about-ethereum-classic/",
+      "count": 90
+    },
+    {
+      "path": "/services/apps/",
+      "count": 69
+    },
+    {
+      "path": "/knowledge/history/",
+      "count": 67
+    },
+    {
+      "path": "/why-classic/",
+      "count": 61
+    },
+    {
+      "path": "/zh/",
+      "count": 61
+    },
+    {
+      "path": "/about/",
+      "count": 59
+    },
+    {
+      "path": "/community/channels/",
+      "count": 58
+    },
+    {
+      "path": "/network/",
+      "count": 58
+    },
+    {
+      "path": "/mining/",
+      "count": 57
+    },
+    {
+      "path": "/blog/2026-12-05-security-advisory-website-build-pipeline-incident/",
+      "count": 50
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 120674
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 4009
+    },
+    {
+      "referrer": "google.com",
+      "count": 103
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 20
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 15
+    },
+    {
+      "referrer": "t.co",
+      "count": 14
+    },
+    {
+      "referrer": "uniuit.com",
+      "count": 8
+    },
+    {
+      "referrer": "bing.com",
+      "count": 7
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "ledgerbrain.io",
+      "count": 5
+    },
+    {
+      "referrer": "coingecko.com",
+      "count": 4
+    },
+    {
+      "referrer": "cmamastg.com",
+      "count": 4
+    },
+    {
+      "referrer": "duckduckgo.com",
+      "count": 3
+    },
+    {
+      "referrer": "coinmama.local",
+      "count": 3
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 3
+    },
+    {
+      "referrer": "search.brave.com",
+      "count": 3
+    },
+    {
+      "referrer": "figment.io",
+      "count": 2
+    },
+    {
+      "referrer": "cn.bing.com",
+      "count": 2
+    },
+    {
+      "referrer": "unblock.net",
+      "count": 2
+    },
+    {
+      "referrer": "trademarketsnews.com",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.well-known/security.txt",
+      "count": 143
+    },
+    {
+      "path": "/security",
+      "count": 126
+    },
+    {
+      "path": "/bug-bounty",
+      "count": 124
+    },
+    {
+      "path": "/security.txt",
+      "count": 124
+    },
+    {
+      "path": "/bugbounty",
+      "count": 122
+    },
+    {
+      "path": "/responsible-disclosure",
+      "count": 121
+    },
+    {
+      "path": "/vulnerability-disclosure",
+      "count": 120
+    },
+    {
+      "path": "/page-data/rss.xml/page-data.json",
+      "count": 116
+    },
+    {
+      "path": "/robots.txt",
+      "count": 98
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 90
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 80
+    },
+    {
+      "path": "/Alvin9999/https/fanfan1.net/daohang/",
+      "count": 52
+    },
+    {
+      "path": "/officialsite",
+      "count": 52
+    },
+    {
+      "path": "/manyvoices",
+      "count": 52
+    },
+    {
+      "path": "/manyvoices/zh",
+      "count": 52
+    },
+    {
+      "path": "/manage",
+      "count": 49
+    },
+    {
+      "path": "/admin",
+      "count": 49
+    },
+    {
+      "path": "/swagger-ui.html",
+      "count": 49
+    },
+    {
+      "path": "/api/admin/user/list",
+      "count": 48
+    },
+    {
+      "path": "/api/user/list",
+      "count": 48
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 47561
+    },
+    {
+      "country": "DE",
+      "count": 23365
+    },
+    {
+      "country": "GB",
+      "count": 13519
+    },
+    {
+      "country": "CA",
+      "count": 10732
+    },
+    {
+      "country": "CN",
+      "count": 8018
+    },
+    {
+      "country": "NL",
+      "count": 5616
+    },
+    {
+      "country": "FI",
+      "count": 4891
+    },
+    {
+      "country": "AT",
+      "count": 3184
+    },
+    {
+      "country": "SG",
+      "count": 2652
+    },
+    {
+      "country": "JP",
+      "count": 2077
+    },
+    {
+      "country": "CZ",
+      "count": 1508
+    },
+    {
+      "country": "BR",
+      "count": 668
+    },
+    {
+      "country": "HK",
+      "count": 660
+    },
+    {
+      "country": "FR",
+      "count": 352
+    },
+    {
+      "country": "RU",
+      "count": 212
+    },
+    {
+      "country": "IR",
+      "count": 211
+    },
+    {
+      "country": "ID",
+      "count": 184
+    },
+    {
+      "country": "MX",
+      "count": 178
+    },
+    {
+      "country": "KR",
+      "count": 137
+    },
+    {
+      "country": "IN",
+      "count": 132
+    },
+    {
+      "country": "UA",
+      "count": 113
+    },
+    {
+      "country": "TR",
+      "count": 112
+    },
+    {
+      "country": "PH",
+      "count": 104
+    },
+    {
+      "country": "BD",
+      "count": 94
+    },
+    {
+      "country": "AR",
+      "count": 81
+    },
+    {
+      "country": "PK",
+      "count": 66
+    },
+    {
+      "country": "VN",
+      "count": 63
+    },
+    {
+      "country": "MY",
+      "count": 57
+    },
+    {
+      "country": "AU",
+      "count": 52
+    },
+    {
+      "country": "ES",
+      "count": 52
+    },
+    {
+      "country": "IE",
+      "count": 50
+    },
+    {
+      "country": "CO",
+      "count": 49
+    },
+    {
+      "country": "VE",
+      "count": 43
+    },
+    {
+      "country": "NO",
+      "count": 42
+    },
+    {
+      "country": "IQ",
+      "count": 40
+    },
+    {
+      "country": "SA",
+      "count": 38
+    },
+    {
+      "country": "ZA",
+      "count": 38
+    },
+    {
+      "country": "KZ",
+      "count": 37
+    },
+    {
+      "country": "IT",
+      "count": 35
+    },
+    {
+      "country": "TH",
+      "count": 35
+    },
+    {
+      "country": "IL",
+      "count": 30
+    },
+    {
+      "country": "PY",
+      "count": 29
+    },
+    {
+      "country": "MA",
+      "count": 29
+    },
+    {
+      "country": "BE",
+      "count": 27
+    },
+    {
+      "country": "EC",
+      "count": 26
+    },
+    {
+      "country": "PL",
+      "count": 26
+    },
+    {
+      "country": "SE",
+      "count": 24
+    },
+    {
+      "country": "TW",
+      "count": 23
+    },
+    {
+      "country": "UZ",
+      "count": 23
+    },
+    {
+      "country": "RO",
+      "count": 21
+    }
+  ],
+  "bandwidth": 12968532334
+}

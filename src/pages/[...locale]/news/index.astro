@@ -1,0 +1,17 @@
+---
+import NewsPage from "../../../components/news/NewsPage.astro";
+import { localeItemPaths } from "../../../i18n/static-paths";
+import { newsPageKey } from "../../../layouts/cache-key";
+
+export function getStaticPaths() {
+  return localeItemPaths(
+    () => ["news"],
+    () => ({}),
+    (_, locale) => newsPageKey(locale, { view: "news" }),
+  );
+}
+
+const { locale } = Astro.props;
+---
+
+<NewsPage locale={locale} view="news" />

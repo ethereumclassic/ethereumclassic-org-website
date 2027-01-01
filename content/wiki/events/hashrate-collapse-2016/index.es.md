@@ -1,0 +1,12 @@
+---
+title: El hashrate de la cadena sin fork cae casi a cero
+summary: Tras el bloque 1,920,000, el 2016-07-20, la mayoría de los mineros abandonó la cadena sin fork, sus 100 bloques siguientes tardaron más de siete horas y la dificultad cayó de 62.4 billones a unos 0.29 billones para el 2016-07-24.
+caption: Los bloques se ralentizan hasta que la dificultad se ajusta.
+translation: machine
+---
+
+El bloque 1,920,000 fue el primer bloque de Ethereum Classic que quedó fuera de la cadena bifurcada ([Wikipedia](https://en.wikipedia.org/wiki/Ethereum_Classic)). Se minó a las 13:20 UTC del 2016-07-20 con una dificultad de 62.4 billones ([Blockscout](https://etc.blockscout.com/block/1920000)). Los 100 bloques anteriores habían tardado 21 minutos ([Blockscout](https://etc.blockscout.com/block/1919900)). La [[ethereum-foundation]] contó «aproximadamente un 85% de los mineros minando en el fork» después del [[dao-fork]] de ese día ([Ethereum Foundation](https://blog.ethereum.org/2016/07/20/hard-fork-completed)). En ETC, los 100 bloques siguientes se prolongaron hasta las 20:30 UTC, más de siete horas ([Blockscout](https://etc.blockscout.com/block/1920100)).
+
+El artículo fundacional había dicho a los mineros que la dificultad «se ajustará pronto al hashrate real (solo 2048 bloques, unas pocas horas)» ([ethereumclassic.org](https://ethereumclassic.org/blog/2016-07-15-start-ethereum-classic-project/)). El bloque 1,920,500 llegó a las 12:11 UTC del 2016-07-21, con la dificultad reducida a 1.6 billones. El bloque 1,922,048, el número 2048 tras la división, llegó a las 00:21 UTC del 2016-07-22, unas doce horas después, con 0.56 billones ([Blockscout](https://etc.blockscout.com/block/1920500), [Blockscout](https://etc.blockscout.com/block/1922048)). Siguió bajando, hasta 0.51 billones en el bloque 1,925,000 a las 12:33 UTC de ese día y 0.29 billones en el bloque 1,934,384 a las 05:24 UTC del 2016-07-24 ([Blockscout](https://etc.blockscout.com/block/1925000), [Blockscout](https://etc.blockscout.com/block/1934384)).
+
+La dificultad subió después de que ETC empezara a cotizar el 2016-07-24 ([[etc-trading]]). Era de 2.2 billones en el bloque 1,940,000 esa tarde y de 9.1 billones en el bloque 1,990,000 el 2016-08-01 ([Blockscout](https://etc.blockscout.com/block/1940000), [Blockscout](https://etc.blockscout.com/block/1990000)), aún por debajo de la sexta parte del nivel que tenía en la división.

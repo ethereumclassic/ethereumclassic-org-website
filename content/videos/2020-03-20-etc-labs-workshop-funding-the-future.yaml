@@ -1,0 +1,11 @@
+provider: youtube
+id: 3ONSiJdGGtU
+title: "ETC Labs Workshop: Funding The Future"
+date: 2020-03-20
+channel: Gitcoin
+tags: [tutorials]
+legacySlug: 2020-03-20-etc-labs-workshop-funding-the-future
+lifecycle:
+  status: retired
+  since: 2027-01-01
+  reason: removed

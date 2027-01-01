@@ -1,0 +1,6 @@
+title: Sputnikvm
+url: https://github.com/ETCDEVTeam/sputnikvm
+kind: tool
+summary: SputnikVM is an open source standalone implementation of Ethereum Virtual Machine (EVM). It aims to be an efficient, pluggable virtual machine for different Ethereum-based blockchains.
+about: [developer-tools]
+tags: [development-experience]

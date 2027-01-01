@@ -1,0 +1,10 @@
+---
+title: Το Classic USD λανσάρεται στο ETC
+summary: Στις 2024-05-09 η Brale παρουσίασε το Classic USD (USC), που εκδόθηκε με την EthereumClassic.com ως το πρώτο εγγενές stablecoin με κάλυψη σε fiat στο Ethereum Classic.
+caption: Η Brale εκδίδει το USC, το πρώτο εγγενές stablecoin του ETC με κάλυψη σε fiat.
+translation: machine
+---
+
+Η [[brale-company|Brale]] παρουσίασε το [[classic-usd-usc-stablecoin|Classic USD (USC)]] στις 2024-05-09, που εκδόθηκε με την EthereumClassic.com ως «το πρώτο εγγενές stablecoin με κάλυψη σε fiat στο Ethereum Classic». Η Brale είπε ότι το USC καλύπτεται από μετρητά, ισοδύναμα μετρητών και βραχυπρόθεσμα ομόλογα της κυβέρνησης των ΗΠΑ, και ο [[chris-mercer]], που στην ανάρτηση αναφέρεται ως ιδρυτής της EthereumClassic.com, είπε ότι κάθε token είναι «εξαργυρώσιμο 1:1 με δολάρια ΗΠΑ». Οι αμερικανικές επιχειρήσεις στις υποστηριζόμενες πολιτείες μπορούσαν να το εκδίδουν με USD, USDC ή USDP από λογαριασμό Brale, ενώ μπορούσε επίσης να αγοραστεί με ETC στο [[etcswap|ETCswap]] ([Brale](https://brale.xyz/blog/introducing-classic-usd)). Το συμβόλαιο του token είχε δημιουργηθεί στο μπλοκ 19.674.708 στις 2024-04-10 ([Blockscout](https://etc.blockscout.com/tx/0x5683fcfae55a07243668adea2c8224af9a586ae5519f2ff922a482c0c2111f51)).
+
+Ένα δελτίο τύπου από το Des Moines στις 2024-05-14 χαρακτήρισε το USC «το πρώτο ρυθμιζόμενο stablecoin για το αρχικό δίκτυο EVM». Ο Mercer, που εκεί αναφέρεται ως CEO της EthereumClassic.com, είπε ότι «η Brale κατάφερε να υλοποιήσει το blockchain του Ethereum Classic μέσα σε λίγες εβδομάδες και να κάνει deploy το USC μέσα σε ώρες μετά την υλοποίηση», και ότι το εγγενές deployment «εξαλείφει τον κίνδυνο τρίτων που συνδέεται με περιουσιακά στοιχεία που μεταφέρονται μέσω bridge». Ο Ben Milne, CEO της Brale, είπε ότι «αυτού του είδους η υλοποίηση stablecoin αντιπροσωπεύει τεράστιες ευκαιρίες για τα αναδυόμενα blockchains» ([PR Newswire](https://www.prnewswire.com/news-releases/brale-releases-support-for-ethereum-classic-and-usc-the-premier-regulated-stablecoin-on-the-ethereum-classic-network-302145157.html)).

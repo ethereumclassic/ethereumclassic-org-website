@@ -1,0 +1,10 @@
+---
+title: Kraken, Bittrex, Bitfinex, Yunbi et Coincheck référencent ETC
+summary: Entre le 2016-07-26 et le 2016-07-28, Kraken, Bittrex, Bitfinex, Yunbi et Coincheck ont ouvert des marchés ETC, et la plupart ont crédité à leurs utilisateurs des ETC pour les ETH qu’ils détenaient au moment du fork.
+caption: Cinq plateformes de plus référencent ETC dans la semaine qui suit Poloniex.
+translation: machine
+---
+
+[[kraken]] a publié à 18:48 UTC le 2016-07-26 que « les clients détenant des $ETH au moment du fork recevront des $ETC » ([X](https://x.com/krakenfx/status/758011228304257024)). Quelques minutes plus tard, la plateforme a ouvert ETC/XBT, ETC/ETH, ETC/USD et ETC/EUR et a crédité chaque compte des ETH qu’il détenait au bloc 1920000. Les dépôts et les retraits étaient attendus « 24 à 48 heures après l’ouverture des marchés ETC » ([Kraken](http://blog.kraken.com/post/147999952772/kraken-opens-classic-ether-etc-markets-and)). [[bittrex]] a ouvert les échanges d’ETC le 2016-07-26, avec les soldes du fork crédités, ce que Barry Silbert a publié le jour même. [[coinbase]] a indiqué qu’elle ne prendrait pas en charge ETC ([NewsBTC](http://www.newsbtc.com/2016/07/27/major-exchanges-add-support-ethereum-classic/)).
+
+[[bitfinex]] a annoncé le 2016-07-27 que les dépôts d’ETC ouvriraient dans les trois heures, les soldes d’ETH à 13:20:40 UTC le 2016-07-20 étant crédités en ETC ([Bitfinex](https://blog.bitfinex.com/announcements/ethereum-classic-launch/)). Le 2016-07-28, elle a activé le trading sur marge pour ETCBTC et ETCUSD ([Bitfinex](https://blog.bitfinex.com/announcements/etc-margin-trading/)). Le même jour, [[coincheck]] a ouvert les échanges d’ETC au Japon, en créditant à chaque client autant d’ETC qu’il détenait d’ETH avant le fork, et Yunbi a lancé ETC/CNY après un report de 24 heures qu’elle a attribué aux attaques par rejeu ([Coincheck](https://coincheck.blog/1730), [Coincheck](https://coincheck.blog/1735), [Steemit](https://steemit.com/ethereum/@alexander1/chinese-yunbi-exchange-launched-trading-ethereum-classic)).

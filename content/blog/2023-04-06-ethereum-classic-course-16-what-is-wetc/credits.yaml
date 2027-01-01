@@ -1,0 +1,3 @@
+- { person: donald-mcintyre, role: author, origin: git, hash: 8b2cd9 }
+- { person: donald-mcintyre, role: editor, from: 2023-04-06, to: 2023-04-06, edits: 4, origin: git, hash: 0dbd85 }
+- { person: r0n1n, role: editor, from: 2023-04-08, to: 2023-04-08, edits: 3, origin: git, hash: 3ed19b }

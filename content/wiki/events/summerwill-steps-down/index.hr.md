@@ -1,0 +1,10 @@
+---
+title: Summerwill odstupa, a Cooperative napušta Grants DAO
+summary: Bob Summerwill objavio je 2024-12-05 da će krajem 2024. napustiti ETC Cooperative, nakon što su njegove rezerve pale s 4,2 milijuna na 2,25 milijuna dolara, a Cooperative je napustio ETC Grants DAO.
+caption: Summerwill odlazi, a Cooperative napušta Grants DAO.
+translation: machine
+---
+
+[[bob-summerwill|Bob Summerwill]] objavio je 2024-12-05 da krajem godine odlazi s mjesta izvršnog direktora [[etc-cooperative|ETC Cooperativea]], koje je obnašao od siječnja 2019. Između ožujka i kolovoza 2024. rezerve Cooperativea u USD i ETC-u pale su s 4,2 milijuna na 2,25 milijuna dolara. Mjesečna potrošnja smanjena je sa 147 tisuća na 99 tisuća dolara, a zatim na 72 tisuće uoči 2025., a uz rast cijene ETC-a u četvrtom tromjesečju Summerwill je procijenio da sredstva mogu potrajati do rujna 2027. Osoblje je smanjeno nakon konferencije [[pow-summit-2024|PoW Summit 2024]], a sredinom studenoga temeljni razvojni tim spao je s tri programera na dva. [[ziogaschr|ziogaschr]] i [[diego-ll|Diego LL]] ostali su temeljni razvojni programeri ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)).
+
+U istoj objavi stoji da Cooperative više nije dio organizacije [[etc-grants-dao|ETC Grants DAO]]. Od 10 milijuna dolara koje su [[antpool|AntPool]] i [[bitmain|Bitmain]] obećali više od dvije godine ranije „tek je oko 500 tisuća dolara tih sredstava ikada stiglo do projektnih timova”, a otvoreni program potpora „bio je uglavnom neučinkovit, pri čemu su se neki projekti pokazali otvorenim prijevarama tipa rug pull”. Nepotrošena sredstva ostala su pod isključivom kontrolom Bitmaina i iznosila su više od 11 milijuna dolara. Upravni odbor poručio je da „procjenjuje sljedeće korake za Ethereum Classic Cooperative, uključujući planove nasljeđivanja” ([ETC Cooperative](https://etccooperative.org/posts/2024-12-05-q2-q3-reports)). Retrospektiva Cooperativea za 2024., objavljena 2025-03-14, navodi iste brojke, a izlazak iz Grants DAO-a datira riječima „od 5. prosinca” ([ETC Cooperative](https://etccooperative.org/etc-cooperative-retrospective-2024.pdf)).

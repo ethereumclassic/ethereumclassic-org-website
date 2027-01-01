@@ -1,0 +1,1091 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-31T03:59:32.493Z",
+  "figures": {
+    "priceUsd": {
+      "value": 4.84,
+      "source": {
+        "id": "coingecko",
+        "name": "CoinGecko",
+        "url": "https://www.coingecko.com/en/coins/ethereum-classic"
+      },
+      "fetchedAt": "2026-12-31T03:58:59.379Z",
+      "change": {
+        "abs": 0.25048777506610964,
+        "pct": 5.45783,
+        "period": "24h",
+        "from": "2026-12-30T03:58:59.379Z",
+        "source": {
+          "id": "coingecko",
+          "name": "CoinGecko",
+          "url": "https://www.coingecko.com/en/coins/ethereum-classic"
+        }
+      }
+    },
+    "priceChange24h": {
+      "value": 5.45783,
+      "source": {
+        "id": "coingecko",
+        "name": "CoinGecko",
+        "url": "https://www.coingecko.com/en/coins/ethereum-classic"
+      },
+      "fetchedAt": "2026-12-31T03:58:59.379Z"
+    },
+    "marketCapUsd": {
+      "value": 771012347,
+      "source": {
+        "id": "coingecko",
+        "name": "CoinGecko",
+        "url": "https://www.coingecko.com/en/coins/ethereum-classic"
+      },
+      "fetchedAt": "2026-12-31T03:58:59.379Z",
+      "change": {
+        "abs": 39848668,
+        "pct": 5.450033849397489,
+        "period": "24h",
+        "from": "2026-12-30T03:58:59.127Z",
+        "source": {
+          "id": "coingecko",
+          "name": "CoinGecko's 24 h market cap change",
+          "url": "https://www.coingecko.com/en/coins/ethereum-classic"
+        }
+      }
+    },
+    "height": {
+      "value": 26031267,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "difficulty": {
+      "value": 2105175243008545,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        }
+      ],
+      "change": {
+        "abs": -54404660530603,
+        "pct": -2.5192242454860745,
+        "period": "24h",
+        "from": "2026-12-30T03:58:23.000Z",
+        "source": {
+          "id": "rpc",
+          "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev, block 26024885",
+          "url": "https://etc.blockscout.com/block/26024885"
+        }
+      }
+    },
+    "totalDifficulty": {
+      "value": 2.7575543741638754e+22,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        }
+      ]
+    },
+    "blockTime": {
+      "value": 13.539,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ],
+      "change": {
+        "abs": 0.3309999999999995,
+        "pct": 2.5060569351907898,
+        "period": "24h",
+        "from": "2026-12-30T03:58:23.000Z",
+        "source": {
+          "id": "rpc",
+          "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev, block 26024885",
+          "url": "https://etc.blockscout.com/block/26024885"
+        }
+      }
+    },
+    "blockTimeMax": {
+      "value": 123,
+      "source": {
+        "id": "blockscout:blocks",
+        "name": "Block list from Blockscout and public nodes",
+        "url": "https://etc.blockscout.com/blocks"
+      },
+      "fetchedAt": "2026-12-31T03:59:32.492Z",
+      "note": "The longest gap between the timestamps of two consecutive blocks in the last 24 hours",
+      "days": []
+    },
+    "gasPrice": {
+      "value": 1,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "blockFullness": {
+      "value": 0.41605279899796693,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ],
+      "note": "eth_feeHistory mean over the last 6,382 blocks (about 24 h, 26,024,886 to 26,031,267)"
+    },
+    "transactions24h": {
+      "value": 7467,
+      "source": {
+        "id": "blockscout",
+        "name": "Blockscout",
+        "url": "https://etc.blockscout.com/"
+      },
+      "fetchedAt": "2026-12-31T03:59:00.184Z",
+      "change": {
+        "abs": -166.99154541666667,
+        "pct": -2.187473544124186,
+        "period": "24h",
+        "from": "2026-12-30T03:58:59.127Z",
+        "source": {
+          "id": "blockscout",
+          "name": "Blockscout daily counts for 2026-12-29 and 2026-12-30, prorated",
+          "url": "https://etc.blockscout.com/stats/newTxns"
+        }
+      }
+    },
+    "transactionsTotal": {
+      "value": 144777787,
+      "source": {
+        "id": "blockscout",
+        "name": "Blockscout",
+        "url": "https://etc.blockscout.com/"
+      },
+      "fetchedAt": "2026-10-29T14:43:47.915Z",
+      "stale": true
+    },
+    "addresses": {
+      "value": 714028883,
+      "source": {
+        "id": "blockscout",
+        "name": "Blockscout",
+        "url": "https://etc.blockscout.com/"
+      },
+      "fetchedAt": "2026-10-29T14:43:47.915Z",
+      "stale": true
+    },
+    "accounts": {
+      "value": 11769128,
+      "source": {
+        "id": "blockscout",
+        "name": "Blockscout",
+        "url": "https://etc.blockscout.com/"
+      },
+      "fetchedAt": "2026-12-31T03:59:00.184Z"
+    },
+    "pendingTransactions": {
+      "value": 180,
+      "source": {
+        "id": "mempool",
+        "name": "etc.etcdesktop.com, geth-at.etc-network.info, rpc.swiftnodes.io",
+        "url": "https://etc.blockscout.com/txs?tab=pending"
+      },
+      "fetchedAt": "2026-12-31T03:59:00.401Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:geth-at.etc-network.info",
+          "name": "geth-at.etc-network.info",
+          "url": "https://geth-at.etc-network.info"
+        },
+        {
+          "id": "rpc:rpc.swiftnodes.io",
+          "name": "rpc.swiftnodes.io",
+          "url": "https://rpc.swiftnodes.io/rpc/etc"
+        }
+      ],
+      "note": "Transactions waiting in the pools of these nodes, the middle of their answers, one sample so far",
+      "days": []
+    },
+    "nodes": {
+      "value": 542,
+      "source": {
+        "id": "etcnodes",
+        "name": "etcnodes.org",
+        "url": "https://etcnodes.org/"
+      },
+      "fetchedAt": "2026-10-29T14:43:47.850Z",
+      "stale": true,
+      "breakdown": {
+        "core-geth": 508,
+        "besu": 15,
+        "getc": 5,
+        "nethermind": 4
+      }
+    },
+    "nodeCountries": {
+      "value": 38,
+      "source": {
+        "id": "etcnodes",
+        "name": "etcnodes.org",
+        "url": "https://etcnodes.org/"
+      },
+      "fetchedAt": "2026-10-29T14:43:47.850Z",
+      "stale": true,
+      "breakdown": {
+        "SG": 40,
+        "FR": 27,
+        "US": 83,
+        "CZ": 8,
+        "DE": 58,
+        "RU": 14,
+        "NL": 89,
+        "BG": 24,
+        "KR": 14,
+        "JP": 35,
+        "MY": 13,
+        "AU": 2,
+        "GB": 18,
+        "SE": 5,
+        "BY": 4,
+        "VN": 2,
+        "HK": 21,
+        "FI": 7,
+        "AT": 3,
+        "TW": 2,
+        "BA": 1,
+        "CA": 12,
+        "PL": 8,
+        "IE": 24,
+        "AR": 2,
+        "IN": 3,
+        "ID": 1,
+        "CN": 11,
+        "TH": 1,
+        "BE": 2,
+        "MO": 1,
+        "CH": 1,
+        "JE": 1,
+        "TR": 1,
+        "MX": 1,
+        "PT": 1,
+        "UA": 1,
+        "LU": 1
+      }
+    },
+    "nodeVersions": {
+      "value": 19,
+      "source": {
+        "id": "etcnodes",
+        "name": "etcnodes.org",
+        "url": "https://etcnodes.org/"
+      },
+      "fetchedAt": "2026-10-29T14:43:47.850Z",
+      "stale": true,
+      "breakdown": {
+        "core-geth/v1.12.23": 190,
+        "besu/v26.6.1": 1,
+        "core-geth/v1.12.18": 24,
+        "core-geth/v1.12.19": 29,
+        "core-geth/v1.12.20": 63,
+        "besu/v24.8.0": 3,
+        "core-geth/v1.12.22": 122,
+        "core-geth/v1.13.0": 12,
+        "core-geth/v1.12.21": 46,
+        "besu/v24.5.2": 1,
+        "getc/v1.17.4": 5,
+        "core-geth/v1.12.17": 16,
+        "core-geth/v1.12.24": 6,
+        "besu/v25.11.0": 6,
+        "nethermind/v1.37.2": 1,
+        "nethermind/v1.39.1": 3,
+        "besu/v25.9.0": 1,
+        "besu/v25.1.0": 1,
+        "besu/v26.3.0": 1,
+        "besu/other": 1
+      }
+    },
+    "hashrate": {
+      "value": 155489714381309.2,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ],
+      "change": {
+        "abs": -8015729557148.406,
+        "pct": -4.902423652735059,
+        "period": "24h",
+        "from": "2026-12-30T03:58:23.000Z",
+        "source": {
+          "id": "rpc",
+          "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev, block 26024885",
+          "url": "https://etc.blockscout.com/block/26024885"
+        }
+      }
+    },
+    "era": {
+      "value": 6,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "blocksToNextEra": {
+      "value": 3968734,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "daysToNextEra": {
+      "value": 622,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "blockReward": {
+      "value": 1.6384,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        },
+        {
+          "id": "rpc:rpc.classix.dev",
+          "name": "rpc.classix.dev",
+          "url": "https://rpc.classix.dev"
+        }
+      ]
+    },
+    "supply": {
+      "value": 159352628.7848124,
+      "source": {
+        "id": "ecip-1017",
+        "name": "Genesis allocation plus ECIP-1017 rewards to this block, uncles counted in BigQuery to block 25,630,013",
+        "url": "https://ecips.ethereumclassic.org/ECIPs/ecip-1017"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z"
+    },
+    "supplyCapShare": {
+      "value": 75.63010383712026,
+      "source": {
+        "id": "ecip-1017",
+        "name": "Genesis allocation plus ECIP-1017 rewards to this block, uncles counted in BigQuery to block 25,630,013",
+        "url": "https://ecips.ethereumclassic.org/ECIPs/ecip-1017"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z"
+    },
+    "workShareOfEthFreeze": {
+      "value": 46.937095730448945,
+      "source": {
+        "id": "rpc",
+        "name": "etc.etcdesktop.com, rpc.etcmc.xyz",
+        "url": "https://etc.blockscout.com/block/26031267"
+      },
+      "fetchedAt": "2026-12-31T03:59:02.433Z",
+      "sources": [
+        {
+          "id": "rpc:etc.etcdesktop.com",
+          "name": "etc.etcdesktop.com",
+          "url": "https://etc.etcdesktop.com"
+        },
+        {
+          "id": "rpc:rpc.etcmc.xyz",
+          "name": "rpc.etcmc.xyz",
+          "url": "https://rpc.etcmc.xyz"
+        }
+      ]
+    },
+    "daysSinceGenesis": {
+      "value": 4171,
+      "source": {
+        "id": "genesis",
+        "name": "Block 1",
+        "url": "https://etc.blockscout.com/block/1"
+      },
+      "fetchedAt": "2026-12-31T03:59:32.493Z"
+    }
+  },
+  "failed": [
+    "blockscout:stats",
+    "etcnodes"
+  ],
+  "disagreed": [
+    "rpc:rpc.classix.dev block 26031267 differs"
+  ],
+  "pools": {
+    "source": {
+      "id": "blockscout:blocks",
+      "name": "Block list from Blockscout and public nodes",
+      "url": "https://etc.blockscout.com/blocks"
+    },
+    "fetchedAt": "2026-12-31T03:59:32.492Z",
+    "window": {
+      "blocks": 6658,
+      "from": 26024610,
+      "to": 26031267,
+      "fromAt": "2026-12-30T03:00:04.000Z",
+      "toAt": "2026-12-31T03:58:37.000Z"
+    },
+    "pools": [
+      {
+        "id": "2miners",
+        "name": "2Miners",
+        "addresses": [
+          "0x3ed06473cb75744b4196af5e0b631f1a58bf6ed8",
+          "0x5ae3d4b684e7359cb75f144c195a61520d998379"
+        ],
+        "blocks": 2763,
+        "share": 41.49894863322319,
+        "hashrate": 64526596701044.96,
+        "balance": {
+          "value": 4041.1209999999996,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        },
+        "reported": {
+          "value": 69442816036082,
+          "source": {
+            "id": "pool:2miners",
+            "name": "2Miners API",
+            "url": "https://etc.2miners.com/"
+          },
+          "fetchedAt": "2026-12-31T03:59:00.285Z"
+        }
+      },
+      {
+        "id": "f2pool",
+        "name": "F2Pool",
+        "addresses": [
+          "0x406177b983c28eb720827985ef5953e8430d4e95"
+        ],
+        "blocks": 2718,
+        "share": 40.82306999098829,
+        "hashrate": 63475674930669.63,
+        "balance": {
+          "value": 149506.668,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "k1pool",
+        "name": "K1Pool",
+        "addresses": [
+          "0x6f093829c3a16b801f8b67299cc03c1077a4ba75",
+          "0x79ef7a976cc5711d651af1d16f469b485be4c188"
+        ],
+        "blocks": 828,
+        "share": 12.436167017122258,
+        "hashrate": 19336960574905.977,
+        "balance": {
+          "value": 1848.779,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "gtpool",
+        "name": "GTPool",
+        "addresses": [
+          "0xfad4a236c87880035497043f24ea58d73c3e50de"
+        ],
+        "blocks": 210,
+        "share": 3.1541003304295585,
+        "hashrate": 4904301595084.85,
+        "balance": {
+          "value": 19142.565,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "kryptexpool",
+        "name": "Kryptex Pool",
+        "addresses": [
+          "0x66b64504341874105e989d9a9402d8e2350d48fa"
+        ],
+        "blocks": 99,
+        "share": 1.4869330129167917,
+        "hashrate": 2312027894825.715,
+        "balance": {
+          "value": 789.485,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "antpool",
+        "name": "AntPool",
+        "addresses": [
+          "0x981217f3fcc2cd5128e01bcffaa14f0c7e729bdc"
+        ],
+        "blocks": 22,
+        "share": 0.33042955842595373,
+        "hashrate": 513783976627.93665,
+        "balance": {
+          "value": 0,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "coolpool",
+        "name": "CoolPool",
+        "addresses": [
+          "0x0992f223b1d94403c4055c7ec2c6a8c648d49a11",
+          "0xd5c6ecd40e1237f30a466023d935e8fc8bf6ce2d"
+        ],
+        "blocks": 6,
+        "share": 0.09011715229798738,
+        "hashrate": 140122902716.71,
+        "balance": {
+          "value": 58.126,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "baikalmine",
+        "name": "BaikalMine",
+        "addresses": [
+          "0x2f7cc3e6a842c591ec57a7079dfb6db2365b5b0f",
+          "0xc7ea38218beb2b28f2221ae88ba90c5c94d1277d"
+        ],
+        "blocks": 4,
+        "share": 0.06007810153199159,
+        "hashrate": 93415268477.80666,
+        "balance": {
+          "value": 23.337,
+          "source": {
+            "id": "rpc",
+            "name": "etc.etcdesktop.com, rpc.etcmc.xyz, rpc.classix.dev",
+            "url": "https://etc.blockscout.com/block/26031267"
+          },
+          "fetchedAt": "2026-12-31T03:59:02.433Z"
+        }
+      },
+      {
+        "id": "okminer",
+        "name": "OKMINER",
+        "addresses": [
+          "0xd306153d4a973694d60d25a7fffde13f2c0f606b"
+        ],
+        "blocks": 2,
+        "share": 0.030039050765995796,
+        "hashrate": 46707634238.90333,
+        "balance": {
+          "value": 136.115,
+          "source": {
+            "id": "rpc",
+            "name": "rpc.etcmc.xyz, etc.etcdesktop.com",
+            "url": "https://etc.blockscout.com/block/26030626"
+          },
+          "fetchedAt": "2026-12-31T01:39:37.126Z",
+          "stale": true
+        }
+      },
+      {
+        "id": "herominers",
+        "name": "HeroMiners",
+        "addresses": [
+          "0xbcf9af410cf09bdf81a73fe5def32457b0e469ac"
+        ],
+        "blocks": 1,
+        "share": 0.015019525382997898,
+        "hashrate": 23353817119.451664,
+        "balance": {
+          "value": 458.412,
+          "source": {
+            "id": "rpc",
+            "name": "rpc.etcmc.xyz, etc.etcdesktop.com",
+            "url": "https://etc.blockscout.com/block/26030626"
+          },
+          "fetchedAt": "2026-12-31T01:39:37.126Z",
+          "stale": true
+        },
+        "reported": {
+          "value": 64453142555,
+          "source": {
+            "id": "pool:herominers",
+            "name": "HeroMiners API",
+            "url": "https://etc.herominers.com/"
+          },
+          "fetchedAt": "2026-12-31T03:59:00.285Z"
+        }
+      }
+    ],
+    "other": {
+      "blocks": 5,
+      "share": 0.07509762691498949,
+      "addresses": 2
+    }
+  },
+  "rpcs": {
+    "list": {
+      "url": "https://chainlist.org/rpcs.json",
+      "fetchedAt": "2026-12-31T01:39:26.872Z",
+      "etag": "W/\"6b291476-25bc09\""
+    },
+    "checkedAt": "2026-12-31T03:58:59.127Z",
+    "networks": {
+      "mainnet": {
+        "chainId": 61,
+        "endpoints": [
+          {
+            "url": "https://lb.routeme.sh/rpc/evm/61",
+            "tracking": "limited",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "rate limited",
+            "lastUpAt": "2026-12-29T07:00:05.692Z"
+          },
+          {
+            "url": "https://etc.etcdesktop.com",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 1149,
+            "archive": false,
+            "archiveAt": "2026-12-31T01:39:26.872Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://rpc.etcmc.xyz",
+            "tracking": "none",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 996,
+            "archive": false,
+            "archiveAt": "2026-12-31T01:39:26.872Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://ethereum-classic-mainnet.gateway.tatum.io",
+            "tracking": "none",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 498,
+            "archive": true,
+            "archiveAt": "2026-12-31T02:11:04.284Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://rpc.swiftnodes.io/rpc/etc",
+            "tracking": "limited",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "chainId": 61,
+            "error": "rate limited",
+            "archive": false,
+            "archiveAt": "2026-12-31T01:39:26.872Z",
+            "lastUpAt": "2026-12-31T03:58:06.102Z"
+          },
+          {
+            "url": "https://rpc.classix.dev",
+            "tracking": "yes",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 348,
+            "archive": true,
+            "archiveAt": "2026-12-31T01:39:26.872Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://etc.rivet.link",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "no answer"
+          },
+          {
+            "url": "https://besu-at.etc-network.info",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "http 404"
+          },
+          {
+            "url": "https://geth-at.etc-network.info",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 936,
+            "archive": true,
+            "archiveAt": "2026-12-31T01:43:29.707Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://etc.mytokenpocket.vip",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "timeout"
+          },
+          {
+            "url": "https://61.rpc.thirdweb.com",
+            "tracking": "yes",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 61,
+            "height": 26031267,
+            "latencyMs": 323,
+            "archive": true,
+            "archiveAt": "2026-12-31T01:43:29.707Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://etc.blockscout.com/api/eth-rpc",
+            "openSource": true,
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "http 403",
+            "archive": true,
+            "archiveAt": "2026-12-01T08:00:06.937Z",
+            "lastUpAt": "2026-12-01T08:00:06.937Z"
+          }
+        ],
+        "best": 26031267
+      },
+      "mordor": {
+        "chainId": 63,
+        "endpoints": [
+          {
+            "url": "https://lb.routeme.sh/rpc/evm/63",
+            "tracking": "limited",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "rate limited",
+            "lastUpAt": "2026-10-29T14:43:46.922Z"
+          },
+          {
+            "url": "https://rpc.mordor.etccooperative.org",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 63,
+            "height": 17702444,
+            "latencyMs": 540,
+            "archive": true,
+            "archiveAt": "2026-12-31T01:39:26.872Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://geth-mordor.etc-network.info",
+            "tracking": "limited",
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": true,
+            "chainId": 63,
+            "height": 17702444,
+            "latencyMs": 933,
+            "archive": true,
+            "archiveAt": "2026-12-31T01:43:29.707Z",
+            "lastUpAt": "2026-12-31T03:58:59.127Z"
+          },
+          {
+            "url": "https://etc-mordor.blockscout.com/api/eth-rpc",
+            "openSource": true,
+            "checkedAt": "2026-12-31T03:58:59.127Z",
+            "up": false,
+            "error": "rate limited",
+            "archive": true,
+            "archiveAt": "2026-12-29T07:00:05.692Z",
+            "lastUpAt": "2026-12-29T07:00:53.615Z"
+          }
+        ],
+        "best": 17702444
+      }
+    }
+  },
+  "releases": {
+    "checkedAt": "2026-12-31T03:58:59.127Z",
+    "clients": {
+      "besu": {
+        "tag": "26.12.1",
+        "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1",
+        "date": "2026-12-21"
+      },
+      "besu-etc-plugin": {
+        "tag": "26.6.1-etc",
+        "url": "https://github.com/besu-etc/besu-etc-plugin/releases/tag/26.6.1-etc",
+        "date": "2026-07-03",
+        "file": "besu-etc-26.6.1-etc.tar.gz",
+        "sums": "besu-etc-26.6.1-etc.tar.gz.sha256"
+      },
+      "core-geth": {
+        "tag": "v1.12.23",
+        "url": "https://github.com/etclabscore/core-geth/releases/tag/v1.12.23",
+        "date": "2026-08-14",
+        "file": "core-geth-linux-v1.12.23.zip",
+        "sums": "core-geth-linux-v1.12.23.zip.sha256",
+        "hash": "sha256-osw+2zuSxt736J1zLBNrinWf8BEm27b2DLnhEyJk5KA="
+      },
+      "fukuii": {
+        "tag": "v1.0.1",
+        "url": "https://github.com/chippr-robotics/fukuii/releases/tag/v1.0.1",
+        "date": "2026-12-31",
+        "file": "fukuii-1.0.1.tgz",
+        "sums": "SHA256SUMS.txt",
+        "hash": "sha256-G3lf2TvNsSuWXr/x2EzUqjjTGqUI5i/cE2ezmdnhd6g="
+      },
+      "geth-classic": {
+        "tag": "v1.17.12-etc.1",
+        "url": "https://github.com/go-ethereum-classic/go-ethereum-classic/releases/tag/v1.17.12-etc.1",
+        "date": "2026-12-23",
+        "file": "geth-linux-amd64-1.17.12-etc.1-5a7af0c0.tar.gz",
+        "sums": "checksums.txt",
+        "hash": "sha256-+RlRvCSjdW+Gq0Ium2OJyFSAz1G3EiDbH9R5LnArd5E="
+      },
+      "nethermind-etc-plugin": {
+        "tag": "v2.3.0.2",
+        "url": "https://github.com/nethermindEtc/nethermind-etc-plugin/releases/tag/v2.3.0.2",
+        "date": "2026-12-09",
+        "file": "nethermind-etc-v2.3.0.2-linux-x64.zip",
+        "sums": "SHA256SUMS",
+        "hash": "sha256-cX8XcxXyZ9KvlwvQ13xOLPz1bKCvsOkQ85xm56F6ENs="
+      },
+      "retc": {
+        "tag": "v0.1.0",
+        "url": "https://github.com/reth-etc/retc/releases/tag/v0.1.0",
+        "date": "2026-12-31",
+        "file": "retc-v0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+        "hash": "sha256-S6pOL/TDkQmaswAll5xCio6NSu2c9FBz2whcBRAJ6XY="
+      }
+    }
+  },
+  "clientNodes": {
+    "checkedAt": "2026-12-31T06:56:23.000Z",
+    "counts": {
+      "core-geth": 449,
+      "fukuii": 3,
+      "getc": 3,
+      "nethermind": 3,
+      "retc": 1,
+      "besu": 6,
+      "other-core-geth": 21,
+      "other": 1
+    }
+  }
+}

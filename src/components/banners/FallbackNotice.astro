@@ -1,0 +1,15 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { Notice } from "../ui/primitives";
+
+interface Props {
+  locale: string;
+}
+
+const t = ui(Astro.props.locale);
+---
+
+<Notice variant="info" lead={t.chrome.lead.translation} spacing="none" className="mt-v-3" data-fallback-notice="">
+  {t.entity.fallback}
+</Notice>

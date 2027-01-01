@@ -1,0 +1,8 @@
+title: Ethereum Classic in BigQuery (Classix)
+url: https://console.cloud.google.com/bigquery?p=classix-etc-data&d=crypto_ethereum_classic&page=dataset
+kind: tool
+date: 2026-09-24
+creators: [Classix]
+summary: Public BigQuery dataset classix-etc-data.crypto_ethereum_classic with every ETC block, transaction, log, token transfer and trace from genesis to the current head, in the crypto_ethereum schema. Any Google account can query it and pays for its own scans. Google's own crypto_ethereum_classic dataset stopped at block 11,661,234 on 2020-11-22.
+about: [developer-tools]
+tags: [node-deployment]

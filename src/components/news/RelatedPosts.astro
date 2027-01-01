@@ -1,0 +1,35 @@
+---
+
+import { localizePath } from "../../i18n/paths";
+import { uiNews } from "../../i18n/ui-news";
+import { TagGlyph } from "../ui/MetaGlyphs";
+import { MoreLink } from "../ui/MoreLink";
+import { EntityRow, Kicker, RowList } from "../ui/primitives";
+import type { LinkItem } from "../wiki/items";
+
+interface Props {
+  items: readonly LinkItem[];
+  locale: string;
+  place: "rail" | "foot";
+}
+
+const { items, locale, place } = Astro.props;
+const tn = uiNews(locale);
+const blogHref = localizePath("/news/blog/", locale);
+const rail = place === "rail";
+const hook = rail ? { "data-rail-more": "" } : { "data-related-foot": "" };
+---
+
+{
+  items.length > 0 && (
+    <nav aria-label={tn.post.related} {...hook} data-pagefind-ignore class={rail ? "mt-v-10 first:mt-0 max-rail:hidden" : "mt-section rail:hidden"}>
+      <Kicker tone="dim" className="mt-0 mb-v-2 flex items-center gap-1.5"><TagGlyph />{tn.post.related}</Kicker>
+      <RowList className="m-0">
+        {items.map((r) => (
+          <EntityRow size="dense" title={r.title} href={r.url} date={r.date} />
+        ))}
+      </RowList>
+      <MoreLink size="sm" href={blogHref} className="mt-v-3">{tn.post.all}</MoreLink>
+    </nav>
+  )
+}

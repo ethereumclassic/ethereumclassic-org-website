@@ -1,0 +1,12 @@
+---
+title: Laura Shin Melaporkan tentang Penyerang DAO yang Didakwa
+summary: Pada 2022-02-22, pada hari bukunya The Cryptopians diterbitkan, Laura Shin menyatakan bahawa beliau dan sumbernya telah mengenal pasti orang yang didakwa sebagai penyerang DAO, menggunakan jejak yang bermula dengan pertukaran ETC penyerang di ShapeShift. Orang yang ditudingnya menafikannya.
+caption: Jejak daripada ETC melalui ShapeShift membawa seorang wartawan kepada orang yang didakwa menyerang DAO.
+translation: machine
+---
+
+Pada 2022-02-22, Laura Shin menulis tweet "Dengan penerbitan buku saya hari ini, saya akhirnya boleh mengumumkan" bahawa "sumber saya dan saya percaya kami telah membongkar identiti penggodam DAO Ethereum pada 2016". Buku itu ialah The Cryptopians ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Bersama firma analisis Chainalysis, beliau mengikuti dana yang tinggal di Ethereum Classic selepas [[dao-hack]]. Penyerang telah menukar ETC kepada bitcoin di ShapeShift, mencampurkannya dengan Wasabi dan mengeluarkannya sebagai syiling privasi Grin ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)). Crypto Briefing menyifatkan buktinya sebagai bukti mengikut keadaan ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)).
+
+Beliau menamakan seseorang, yang menafikannya. Crypto Briefing melaporkan bahawa lelaki itu memberitahu Forbes dalam e-mel, "Kenyataan dan kesimpulan anda tidak tepat dari segi fakta" ([Crypto Briefing](https://cryptobriefing.com/has-the-dao-hacker-that-almost-killed-ethereum-been-identified/)). Shin menyatakan bahawa dia tidak pernah membuat susulan dengan butiran yang dijanjikannya ([Stockhead](https://stockhead.com.au/cryptocurrency/journalist-laura-shin-says-she-knows-who-is-behind-infamous-2016-crypto-hack/)).
+
+Pertukaran di ShapeShift itu ialah [[dao-attacker-cashout]] pada 2016. Alamat yang dipautkan oleh CoinDesk pada 2016 sebagai penyimpan ETC daripada baki DAO asal ([CoinDesk](https://www.coindesk.com/markets/2016/10/27/the-plot-thickens-as-dao-attacker-trades-stolen-funds-for-bitcoin)) masih memegang kira-kira 3,360,332 ETC pada 2026-11-30 ([Blockscout](https://etc.blockscout.com/address/0x5e8f0e63e7614c47079a41ad4c37be7def06df5a)).

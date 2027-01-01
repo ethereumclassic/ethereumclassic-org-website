@@ -1,0 +1,71 @@
+---
+// The page lists thousands of rows, so a row is a bare <li> and <a> with no per-row classes.
+
+import type { TreeNode } from "../../layouts/site-tree";
+import { isCategory, type TreeIconName, treeIcon } from "../../layouts/tree-icons";
+import { CategoryIcon } from "../ui/CategoryIcon";
+import { cx } from "../ui/primitives";
+
+interface Props {
+  nodes: TreeNode[];
+  top?: boolean;
+  narrow?: boolean;
+}
+
+const SMALL = 30;
+
+const { nodes, top = false, narrow = false } = Astro.props;
+const pagesUnder = (node: TreeNode): number =>
+  node.children.reduce((sum, child) => sum + (child.route ? 1 : 0) + pagesUnder(child), 0);
+
+const leaves = nodes.filter((node) => node.children.length === 0);
+const branches = nodes.filter((node) => node.children.length > 0);
+const runs: { packed: boolean; nodes: TreeNode[] }[] = [];
+for (const node of branches) {
+  const small = !narrow && !top && pagesUnder(node) <= SMALL;
+  const last = runs.at(-1);
+  if (small && last?.packed) last.nodes.push(node);
+  else runs.push({ packed: small, nodes: [node] });
+}
+for (const run of runs) if (run.nodes.length < 2) run.packed = false;
+
+const list = "m-0 list-none p-0";
+const iconClass = "me-[0.4em] text-dim";
+const leafIcon = (node: TreeNode) => (isCategory(node) ? treeIcon(node) : undefined);
+const flow = "columns-[17rem] gap-x-8 *:break-inside-avoid";
+---
+
+<div class={cx(top ? "font-semibold" : "mt-v-1 mb-v-2 ms-1.5 border-s border-line ps-4 font-normal")}>
+  {
+    leaves.length > 0 && (
+      <ul class={cx(list, !narrow && flow)}>
+        {leaves.map((node) => (
+          <li>
+            {leafIcon(node) && <CategoryIcon name={leafIcon(node) as TreeIconName} className={iconClass} />}
+            {node.href ? <a href={node.href}>{node.title}</a> : node.title}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    runs.map((run) => (
+      <ul class={cx(list, run.packed && flow)}>
+        {run.nodes.map((node) => {
+          const name = treeIcon(node);
+          return (
+          <li>
+            <details open>
+              <summary>
+                {name && <CategoryIcon name={name} className={iconClass} />}
+                {node.href ? <a href={node.href}>{node.title}</a> : node.title} <small>{pagesUnder(node)}</small>
+              </summary>
+              <Astro.self nodes={node.children} narrow={narrow || run.packed} />
+            </details>
+          </li>
+          );
+        })}
+      </ul>
+    ))
+  }
+</div>

@@ -1,0 +1,10 @@
+---
+title: Kraken, Bittrex, Bitfinex, Yunbi e Coincheck quotano ETC
+summary: Tra il 2016-07-26 e il 2016-07-28 Kraken, Bittrex, Bitfinex, Yunbi e Coincheck hanno aperto i mercati ETC e la maggior parte ha accreditato agli utenti gli ETC corrispondenti agli ETH che detenevano al momento del fork.
+caption: Altri cinque exchange quotano ETC nella settimana dopo Poloniex.
+translation: machine
+---
+
+Alle 18:48 UTC del 2016-07-26 [[kraken]] ha scritto che “I clienti che detenevano $ETH al momento del fork riceveranno $ETC” ([X](https://x.com/krakenfx/status/758011228304257024)). Pochi minuti dopo ha aperto ETC/XBT, ETC/ETH, ETC/USD ed ETC/EUR e ha accreditato su ogni account gli ETH detenuti al blocco 1920000. Depositi e prelievi erano attesi “24-48 ore dopo l'apertura dei mercati ETC” ([Kraken](http://blog.kraken.com/post/147999952772/kraken-opens-classic-ether-etc-markets-and)). [[bittrex]] ha aperto le contrattazioni di ETC il 2016-07-26 accreditando i saldi del fork, notizia che Barry Silbert ha pubblicato lo stesso giorno. [[coinbase]] ha dichiarato che non avrebbe supportato ETC ([NewsBTC](http://www.newsbtc.com/2016/07/27/major-exchanges-add-support-ethereum-classic/)).
+
+[[bitfinex]] ha annunciato il 2016-07-27 che i depositi di ETC avrebbero aperto entro tre ore, con i saldi ETH delle 13:20:40 UTC del 2016-07-20 accreditati come ETC ([Bitfinex](https://blog.bitfinex.com/announcements/ethereum-classic-launch/)). Il 2016-07-28 ha attivato il margin trading per ETCBTC ed ETCUSD ([Bitfinex](https://blog.bitfinex.com/announcements/etc-margin-trading/)). Lo stesso giorno [[coincheck]] ha aperto le contrattazioni di ETC in Giappone, accreditando a ogni cliente ETC pari ai suoi ETH prima del fork, e Yunbi ha lanciato ETC/CNY dopo un ritardo di 24 ore che ha attribuito agli attacchi replay ([Coincheck](https://coincheck.blog/1730), [Coincheck](https://coincheck.blog/1735), [Steemit](https://steemit.com/ethereum/@alexander1/chinese-yunbi-exchange-launched-trading-ethereum-classic)).

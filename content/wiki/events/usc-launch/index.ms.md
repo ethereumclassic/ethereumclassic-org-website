@@ -1,0 +1,10 @@
+---
+title: Classic USD Dilancarkan di ETC
+summary: Pada 2024-05-09, Brale memperkenalkan Classic USD (USC), diterbitkan bersama EthereumClassic.com sebagai stablecoin natif pertama bersandarkan mata wang fiat di Ethereum Classic.
+caption: Brale menerbitkan USC, stablecoin natif pertama bersandarkan fiat di ETC.
+translation: machine
+---
+
+[[brale-company|Brale]] memperkenalkan [[classic-usd-usc-stablecoin|Classic USD (USC)]] pada 2024-05-09, diterbitkan bersama EthereumClassic.com sebagai "stablecoin natif pertama bersandarkan fiat di Ethereum Classic". Brale berkata USC disandarkan pada tunai, setara tunai dan bon kerajaan AS jangka pendek, dan [[chris-mercer]], yang dipetik dalam hantaran itu sebagai pengasas EthereumClassic.com, berkata setiap token "boleh ditebus 1:1 dengan dolar AS". Perniagaan AS di negeri yang disokong boleh mencetaknya dengan USD, USDC atau USDP daripada akaun Brale, dan ia juga boleh dibeli dengan ETC di [[etcswap|ETCswap]] ([Brale](https://brale.xyz/blog/introducing-classic-usd)). Kontrak token itu telah diwujudkan pada blok 19,674,708 pada 2024-04-10 ([Blockscout](https://etc.blockscout.com/tx/0x5683fcfae55a07243668adea2c8224af9a586ae5519f2ff922a482c0c2111f51)).
+
+Satu siaran akhbar dari Des Moines pada 2024-05-14 menyifatkan USC sebagai "stablecoin terkawal selia pertama untuk rangkaian EVM asal". Mercer, yang dinamakan di situ sebagai CEO EthereumClassic.com, berkata "Brale mampu melaksanakan blockchain Ethereum Classic dalam masa beberapa minggu dan melancarkan USC dalam masa beberapa jam selepas pelaksanaan itu", dan bahawa penempatan secara natif "menghapuskan risiko pihak ketiga yang berkaitan dengan aset yang dijambatankan". Ben Milne, CEO Brale, berkata "Pelaksanaan stablecoin jenis ini mewakili peluang yang amat besar bagi blockchain yang sedang muncul" ([PR Newswire](https://www.prnewswire.com/news-releases/brale-releases-support-for-ethereum-classic-and-usc-the-premier-regulated-stablecoin-on-the-ethereum-classic-network-302145157.html)).

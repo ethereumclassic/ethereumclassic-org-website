@@ -1,0 +1,12 @@
+---
+title: Dana DAO Dibuka Kunci di ETC
+summary: Dari 2016-08-30 hingga 2016-09-06, ether DAO milik White Hat Group di rantaian tanpa fork masuk ke dalam kontrak pengeluaran Bity untuk pemegang token, dan penyerang mendapat kawalan ke atas ETC DAO anaknya.
+caption: Bayaran balik dibuka untuk pemegang token DAO, dan ETC penyerang dibuka kunci.
+translation: machine
+---
+
+Rantaian ETC tidak pernah membalikkan [[dao-hack]], jadi ether yang dikeluarkan oleh penyerang dan [[white-hat-group]] daripada The DAO masih ada di situ sebagai ETC ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)). Bity, yang menguruskan bayaran balik untuk White Hat Group, menyatakan pada 2016-08-26 bahawa kontrak pengeluarannya akan dilancarkan pada 2016-08-30 ([Bity](https://blog.bity.com/2016/08/26/whitehat-withdrawal-contract-update-and-next-steps/)). Pemegang token dibayar mengikut baki DAO mereka pada masa hard fork ([GitHub](https://github.com/BitySA/whetcwithdraw)). BitMEX Research mengira kira-kira 4.2 juta ETC dipindahkan ke dalam kontrak itu pada hari tersebut dan kira-kira 0.6 juta dituntut ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Sebahagian daripada ETC kumpulan itu masih dibekukan di bursa selepas [[whitehat-dump]]. Poloniex memegang 28 peratus daripada dana White Hat DAO dan Kraken 16 peratus ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). Poloniex menyatakan pada 2016-09-01 03:34 UTC bahawa ia telah "melepaskan ETC whitehat ke kontrak pengeluaran" ([Poloniex](https://x.com/poloniex/status/771189384708104192)). Pada 2016-09-06, kira-kira 4.3 juta ETC lagi masuk daripada akaun bursa dan multisig kumpulan itu ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)).
+
+Bitcoin Magazine menjangkakan penyerang akan menguasai sepenuhnya DAO anaknya, kira-kira 5 peratus daripada semua ETC, pada 2016-09-02. Arvicco, yang bercakap bagi pihak projek ETC, berkata "Saya tidak melihat potensi besar untuk jualan besar-besaran secara mendadak" ([Bitcoin Magazine](https://bitcoinmagazine.com/articles/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)). Penyerang memindahkan kira-kira 3.6 juta ETC keluar daripadanya pada 2016-09-06 ([BitMEX Research](https://blog.bitmex.com/revisiting-the-dao/)) dan mula menjual pada bulan Oktober, dalam [[dao-attacker-cashout]].

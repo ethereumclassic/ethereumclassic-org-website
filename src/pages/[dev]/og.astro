@@ -1,0 +1,17 @@
+---
+
+import DevPage from "../../components/dev/DevPage.astro";
+import OgCard from "../../components/dev/OgCard.astro";
+import { ogPages } from "../../components/dev/og";
+import { devPaths } from "../../components/dev/paths";
+
+export function getStaticPaths() {
+  return devPaths(import.meta.env.DEV);
+}
+---
+
+<DevPage current="og" title="OG Images" dek="What a link to each kind of page shows when it is shared, read from the page's own tags.">
+  <div class="grid gap-x-6 gap-v-12 sm:grid-cols-2 lg:grid-cols-3">
+    {ogPages.map((page) => <OgCard page={page} />)}
+  </div>
+</DevPage>

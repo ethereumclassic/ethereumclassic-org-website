@@ -1,0 +1,18 @@
+---
+
+import { HistoryGlyph } from "./MetaGlyphs";
+
+interface Props {
+  label: string;
+  date: string;
+  title?: string;
+  [hook: `data-${string}`]: string | boolean | undefined;
+}
+
+const { label, date, title, ...hooks } = Astro.props;
+---
+
+<span {...hooks} title={title} class="inline-flex items-baseline gap-1">
+  <HistoryGlyph />
+  {label} <time datetime={date}>{date}</time>
+</span>

@@ -1,0 +1,292 @@
+---
+
+import type { ImageMetadata } from "astro";
+import type { ComponentProps } from "astro/types";
+import { fill, formatCount } from "../../i18n/format";
+import { localizePath } from "../../i18n/paths";
+import { ui } from "../../i18n/ui";
+import { uiNews } from "../../i18n/ui-news";
+import { uiWiki } from "../../i18n/ui-wiki";
+import { creditProps } from "../../layouts/credit-data";
+import {
+  entityNoticeProps,
+  lifecycleBanner,
+  linksFor,
+  postItems,
+  seriesInfoProps,
+} from "../../layouts/entity-data";
+import { providerNames } from "../../links/video";
+// biome-ignore lint/style/useImportType: the template renders Banners
+import Banners from "../banners/Banners.astro";
+import FallbackNotice from "../banners/FallbackNotice.astro";
+import type { DisclaimerProps } from "../banners/Notices";
+import NewsHeader from "../news/NewsHeader.astro";
+// biome-ignore lint/style/useImportType: the template renders PostHeader
+import PostHeader from "../news/PostHeader.astro";
+import PostNotes from "../news/PostNotes.astro";
+// biome-ignore lint/style/useImportType: the template renders VideoHeader
+import VideoHeader from "../news/VideoHeader.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import { linkQuiet, Notice, Panel } from "../ui/primitives";
+// biome-ignore lint/style/useImportType: the template renders EntityHeader
+import EntityHeader from "../wiki/EntityHeader.astro";
+
+const locale = "en";
+const t = ui(locale);
+const w = uiWiki(locale);
+const tn = uiNews(locale);
+const credits = (people: string[]) =>
+  creditProps(
+    people.map((person) => ({ person, role: "editor" })),
+    locale,
+  );
+const disclaimer = (kind: string): DisclaimerProps | undefined => {
+  const copy = t.disclaimers[kind];
+  return copy ? { kind, ...copy } : undefined;
+};
+
+const postId = "2017-08-27-the-rise-and-rise-of-social-coins";
+const postAuthors = await linksFor(["prophet-daniel", "tyler-west"], locale);
+const postEntry = (await postItems(locale)).find((item) => item.node.id === postId)?.entry;
+const postImage = (postEntry?.data as { image?: ImageMetadata } | undefined)?.image;
+const post: ComponentProps<typeof PostHeader> = {
+  locale,
+  title: "The Rise and Rise of Social Coins",
+  summary:
+    "Never before in history mankind had as much available computing power, and also never had as much available human intelligence we have now.",
+  date: "2017-08-27",
+  updated: "2017-09-03",
+  kind: "opinion",
+  authors: postAuthors,
+  disclaimers: [
+    {
+      kind: "opinion",
+      title: t.opinion.title,
+      text: t.opinion.text,
+      link: { href: `${localizePath("/legal/", locale)}#posts`, label: t.opinion.policy },
+    },
+    ...[disclaimer("debate")].filter((d) => d !== undefined),
+  ],
+  unlisted: true,
+  fallback: false,
+  series: await seriesInfoProps(
+    "post/2023-02-23-ethereum-classic-course-10-proof-of-work-explained",
+    locale,
+  ),
+  minutes: 7,
+  tags: ["education", "opinion", "philosophy"],
+};
+
+const bylinePost: ComponentProps<typeof PostHeader> = {
+  locale,
+  title: "Securing Proof-of-Work Ledgers via Checkpointing",
+  date: "2020-02-13",
+  kind: "post",
+  authors: [],
+  byline: "Dimitris Karakostas and Aggelos Kiayias",
+  disclaimers: [],
+  unlisted: false,
+  fallback: false,
+  minutes: 2,
+  tags: ["development", "mining"],
+};
+
+const project: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "ghostNFT",
+  dek: "GHOST's ERC721Envious NFT standard and app for asset-backed NFTs, with Ethereum Classic among its 20-plus supported networks.",
+  credits: await credits(["istora-mandiri", "r0n1n", "chris-mercer"]),
+  updated: "2026-08-25",
+  main: {
+    url: "https://app.nft.ghostchain.io/#/classic",
+    kind: "app",
+    label: w.app.launch,
+    app: true,
+  },
+  notices: { locale, status: "draft", app: true },
+};
+
+const retiredData = {
+  lifecycle: { status: "retired", since: "2023-12-05" },
+  links: [{ kind: "app", url: "https://exchang.io/exchange-pairs/btc-to-etc" }],
+  reports: [
+    {
+      by: "ktechmidas",
+      url: "https://github.com/ethereumclassic/ethereumclassic.github.io/pull/1105",
+      date: "2023-02-24",
+      reason:
+        "Their terms of use are a direct rip from ChangeNOW's terms of use, including the address.",
+      outcome: "cleared",
+    },
+  ],
+};
+const retiredNotices = await entityNoticeProps("exchangio", retiredData, locale);
+const retiredBanner = lifecycleBanner("project", retiredData, retiredNotices, locale);
+const retired: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "Exchangio",
+  credits: await credits(["istora-mandiri"]),
+  updated: "2026-11-02",
+  chip: retiredBanner?.chip,
+  notices: { locale, status: "stub", banner: retiredBanner, reports: retiredNotices },
+};
+
+const essay: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "Code is Law",
+  dek: 'An explanation of the concept of "Code is Law", and how Ethereum Classic is one of the few blockchain projects that allow this bright future to unfold.',
+  essay: true,
+  series: await seriesInfoProps("essay/why-code-is-law", locale),
+  credits: await credits(["istora-mandiri", "arvicco"]),
+  updated: "2026-10-14",
+  authors: await linksFor(["istora-mandiri", "arvicco"], locale),
+  notices: {
+    locale,
+    status: "draft",
+    disclaimers: [disclaimer("opinion")].filter((d) => d !== undefined),
+  },
+};
+
+const ecip: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "Precompiled contract for verification of Merkle Inclusion Proofs",
+  dek: "Draft precompile at address 0x9 that checks Bitcoin-style Merkle inclusion proofs cheaply, to help cross-chain proofs such as NIPoPoWs on ETC.",
+  credits: [],
+  updated: "2026-09-18",
+  ecip: "https://ecips.ethereumclassic.org/ECIPs/ecip-1046",
+  notices: { locale, status: "stub" },
+};
+
+const call: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "Community Call 5: Q&A with Bob Summerwill, ETC Coop",
+  dek: "Q&A with Bob Summerwill, ETC Coop",
+  credits: await credits(["istora-mandiri", "bob-summerwill"]),
+  updated: "2026-07-30",
+  callPage: "https://cc.ethereumclassic.org/calls/5",
+  notices: { locale, status: "draft" },
+};
+
+const hub: ComponentProps<typeof EntityHeader> = {
+  locale,
+  title: "Apps and Protocols",
+  dek: "Decentralized apps and protocols built on top of Ethereum Classic; NFTs, Games, Identity Systems, DEXs, Finance Products and more...",
+  credits: await credits(["istora-mandiri", "r0n1n", "chris-mercer", "alex"]),
+  updated: "2026-11-12",
+};
+const hubNotices: ComponentProps<typeof Banners> = {
+  locale,
+  status: "draft",
+  disclaimers: [disclaimer("verify")].filter((d) => d !== undefined),
+  submitKind: "app",
+};
+
+const video: ComponentProps<typeof VideoHeader> = {
+  locale,
+  title: "What makes Ethereum Classic valuable? Why should you HODL?",
+  date: "2017-01-10",
+  channel: "Savage Profits",
+  channelUrl: "https://www.youtube.com/@SavageProfits",
+  watch: {
+    href: "https://www.youtube.com/watch?v=ZS9mICog9cU",
+    label: `${t.video.watchOn} ${providerNames.youtube}`,
+  },
+};
+
+const note = "mt-0 mb-v-4 text-meta text-dim";
+---
+
+<h2 id="headers">Page Headers</h2>
+<p class={note}>Each frame holds one header as its page draws it. The trail is the one over this page, and the page actions are in the rail and under the foot.</p>
+
+<h3 id="header-post">A Post</h3>
+<p class={note}>The Opinion label, the series, the date, the update, the reading time, authors with and without an avatar, tags, the unlisted, opinion and Under Consideration notes, the site disclaimer and the banner.</p>
+<Panel tone="ink" padding="lg" data-kit-header="post">
+  <PostHeader {...post} />
+  <PostNotes locale={locale} banner={postImage ? { src: postImage, alt: "" } : undefined} />
+</Panel>
+
+<h3 id="header-post-byline">A Post With a Byline</h3>
+<p class={note}>No summary and no linked author, the byline as written.</p>
+<Panel tone="ink" padding="lg" data-kit-header="post-byline">
+  <PostHeader {...bylinePost} />
+  <PostNotes locale={locale} />
+</Panel>
+
+<h3 id="header-project">A Project With an App</h3>
+<p class={note}>The editors, the last update, the app warning and the Launch App button.</p>
+<Panel tone="ink" padding="lg" data-kit-header="project">
+  <EntityHeader {...project} />
+</Panel>
+
+<h3 id="header-retired">A Retired Stub</h3>
+<p class={note}>The lifecycle chip, the stub note, the retired banner with its archived homepage and the reports.</p>
+<Panel tone="ink" padding="lg" data-kit-header="retired">
+  <EntityHeader {...retired} />
+</Panel>
+
+<h3 id="header-essay">An Essay in a Series</h3>
+<p class={note}>The series, the authors and the Opinionated Content note.</p>
+<Panel tone="ink" padding="lg" data-kit-header="essay">
+  <EntityHeader {...essay} />
+</Panel>
+
+<h3 id="header-ecip">A Stub ECIP</h3>
+<p class={note}>A page with little text of its own links its source.</p>
+<Panel tone="ink" padding="lg" data-kit-header="ecip">
+  <EntityHeader {...ecip} />
+</Panel>
+
+<h3 id="header-call">A Community Call</h3>
+<p class={note}>The button opens the call's page.</p>
+<Panel tone="ink" padding="lg" data-kit-header="call">
+  <EntityHeader {...call} />
+</Panel>
+
+<h3 id="header-hub">A Hub</h3>
+<p class={note}>A hub's notices stack at the head of its body, under the header.</p>
+<Panel tone="ink" padding="lg" data-kit-header="hub">
+  <EntityHeader {...hub} />
+  <div class="pt-v-8 *:last:mb-0">
+    <Banners stacked {...hubNotices} />
+  </div>
+</Panel>
+
+<h3 id="header-news">The News</h3>
+<p class={note}>The feeds button beside the title.</p>
+<Panel tone="ink" padding="lg" data-kit-header="news">
+  <NewsHeader locale={locale} title={tn.views.news} dek={fill(tn.deks.news, { year: 2015 })} />
+</Panel>
+
+<h3 id="header-video">A Video</h3>
+<p class={note}>The date, the channel and the link to the provider.</p>
+<Panel tone="ink" padding="lg" data-kit-header="video">
+  <VideoHeader {...video} />
+</Panel>
+
+<h3 id="header-page">A Plain Page</h3>
+<p class={note}>A title, a dek and one quiet link in the meta line.</p>
+<Panel tone="ink" padding="lg" data-kit-header="page">
+  <PageHeader title={t.footer.sitemap} dek={fill(t.sitemap.dek, { n: formatCount(3184, locale) })} locale={locale}>
+    <a slot="meta" href="/sitemap-index.xml" class={linkQuiet}>{t.sitemap.xml}</a>
+  </PageHeader>
+</Panel>
+
+<h3 id="header-page-note">A Page With a Note</h3>
+<p class={note}>A title, a dek and a note.</p>
+<Panel tone="ink" padding="lg" data-kit-header="page-note">
+  <PageHeader title={w.stubs.title} dek={fill(w.stubs.dek, { n: formatCount(412, locale) })} locale={locale}>
+    <Notice variant="note" lead={w.stubs.lead}>
+      {w.stubs.invite}
+    </Notice>
+  </PageHeader>
+</Panel>
+
+<h3 id="header-fallback">A Page With No Translation</h3>
+<p class={note}>The English title and dek on a German page, and the note that says so.</p>
+<Panel tone="ink" padding="lg" data-kit-header="fallback">
+  <div lang="de">
+    <EntityHeader locale="de" title="Core-Geth" dek="The Go client for Ethereum Classic, run by most of the network's nodes." fallback credits={await credits(["meowsbits", "istora-mandiri"])} updated="2026-10-29" notices={{ locale: "de", status: "draft" }} />
+    <FallbackNotice locale="de" />
+  </div>
+</Panel>

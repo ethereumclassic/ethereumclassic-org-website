@@ -1,0 +1,22 @@
+# A change to anything that decides what a build runs needs a review from a
+# named maintainer before it merges: the hosting config and its functions,
+# the dependencies and their lockfile, the build and framework config, the
+# build's own steps, and the workflows. Content and page changes need no
+# code owner. The last matching line wins, so keep these below any wider rule.
+
+/netlify.toml           @IstoraMandiri @realcodywburns
+/netlify/               @IstoraMandiri @realcodywburns
+/package.json           @IstoraMandiri @realcodywburns
+/pnpm-lock.yaml         @IstoraMandiri @realcodywburns
+/pnpm-workspace.yaml    @IstoraMandiri @realcodywburns
+/.nvmrc                 @IstoraMandiri @realcodywburns
+/astro.config.ts        @IstoraMandiri @realcodywburns
+/tsconfig.json          @IstoraMandiri @realcodywburns
+/vitest.config.ts       @IstoraMandiri @realcodywburns
+/playwright.config.ts   @IstoraMandiri @realcodywburns
+/biome.json             @IstoraMandiri @realcodywburns
+/nix/                   @IstoraMandiri @realcodywburns
+/scripts/               @IstoraMandiri @realcodywburns
+/src/integrations/      @IstoraMandiri @realcodywburns
+/src/security/          @IstoraMandiri @realcodywburns
+/.github/               @IstoraMandiri @realcodywburns

@@ -1,0 +1,225 @@
+---
+
+import { getCollection } from "astro:content";
+import { chartSources, sourceNames } from "../../../components/data/figure-sources";
+import { HistoryChart } from "../../../components/data/HistoryChart";
+import { LiveFigures } from "../../../components/data/LiveFigures";
+import { formatTime } from "../../../components/data/live-format";
+import { statGlyphs } from "../../../components/data/stat-glyphs";
+import { VictoryDay } from "../../../components/data/VictoryDay";
+import RailLinks from "../../../components/layout/RailLinks.astro";
+import { MoreLink } from "../../../components/ui/MoreLink";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import { RuledGrid, Stat } from "../../../components/ui/primitives";
+import { PortalHead } from "../../../components/wiki/Portal";
+import { getGraph } from "../../../graph/index";
+import { listed } from "../../../graph/select";
+import { fill, formatCount } from "../../../i18n/format";
+import { landingUi } from "../../../i18n/landing";
+import { localizePath } from "../../../i18n/paths";
+import { localePaths } from "../../../i18n/static-paths";
+import { pageTitle, ui } from "../../../i18n/ui";
+import { uiPages } from "../../../i18n/ui-pages";
+import Page from "../../../layouts/Page.astro";
+import { packPoints } from "../../../live/chart-points";
+import {
+  backfillPoints,
+  type ChartId,
+  chartAnchor,
+  chartPoints,
+  chartSpecs,
+  chartsPath,
+  figureSparks,
+  historyKeys,
+  readBackfill,
+  SPARK_DAYS,
+} from "../../../live/history-view";
+import { buildSnapshot } from "../../../live/snapshot";
+import type { FigureKey } from "../../../live/types";
+import type { TrafficDay } from "../../../traffic/day";
+import { trafficView } from "../../../traffic/view";
+
+export function getStaticPaths() {
+  return localePaths();
+}
+
+const { locale } = Astro.props;
+const t = ui(locale);
+const p = uiPages(locale).stats;
+const o = p.overview;
+const { heading, stale } = p.attribution;
+const attribution = { heading, stale };
+const names = sourceNames(p.sourceNames, locale);
+const titles = p.history.titles;
+const notes: Partial<Record<ChartId, string>> = p.history.notes;
+const labels = { ...landingUi(locale).figures, supply: p.etcSupply };
+const liveNotes = locale === "en" ? undefined : p.liveNotes;
+const live = await buildSnapshot();
+const workHistory = backfillPoints(await readBackfill("totalDifficulty")).filter(
+  (_, i, a) => i % 14 === 0 || i === a.length - 1,
+);
+const charts = localizePath(chartsPath, locale);
+const networkHref = localizePath("/stats/network/", locale);
+const websiteHref = localizePath("/stats/website/", locale);
+const count = (n: number) => formatCount(Math.round(n), locale);
+
+const hero: FigureKey[] = ["priceUsd", "marketCapUsd", "hashrate", "transactions24h"];
+const more: FigureKey[] = ["blockTime", "nodes", "supplyCapShare", "daysToNextEra"];
+const chartOf = (keys: FigureKey[]) =>
+  Object.fromEntries(
+    keys.filter((k) => historyKeys.includes(k)).map((k) => [k, `${charts}#${chartAnchor(k)}`]),
+  );
+const sparks = await figureSparks([...hero, ...more]);
+const trends = { ...sparks, days: SPARK_DAYS, words: p.trend };
+
+const FEATURED_DAYS = 365;
+const featured = await Promise.all(
+  (["priceUsd", "hashrate"] as const)
+    .flatMap((id) => {
+      const spec = chartSpecs.find((s) => s.id === id);
+      return spec ? [spec] : [];
+    })
+    .map(async (spec) => {
+      const file = await readBackfill(spec.file ?? spec.series);
+      return {
+        spec,
+        data: packPoints(chartPoints(spec, file).slice(-FEATURED_DAYS)),
+        about: {
+          sources: chartSources(file?.sources, live.figures[spec.id as FigureKey], names),
+          note: notes[spec.id],
+          words: attribution,
+        },
+      };
+    }),
+);
+
+const sitePages = [...(await getGraph()).nodes.values()].filter(listed).length;
+const traffic = trafficView(
+  (await getCollection("traffic")).map((entry) => entry.data as TrafficDay),
+);
+const tv = p.trafficView;
+const websiteTiles = [
+  { key: "pages", label: o.websitePages, value: count(sitePages) },
+  ...(traffic
+    ? [
+        { key: "views", label: tv.viewsWindow, value: count(traffic.pageViews) },
+        ...(traffic.visitorDaysKnown > 0
+          ? [
+              {
+                key: "visitors",
+                label: tv.visitorsDay,
+                value: count(traffic.visitorDays / traffic.visitorDaysKnown),
+              },
+            ]
+          : []),
+        ...(traffic.countries.length > 0
+          ? [{ key: "countries", label: tv.countriesCount, value: count(traffic.countries.length) }]
+          : []),
+      ]
+    : []),
+];
+
+const rail = {
+  title: p.title,
+  items: [
+    { key: "network", href: networkHref, label: p.networkTitle },
+    { key: "charts", href: charts, label: p.history.page },
+    { key: "website", href: websiteHref, label: p.websiteTitle },
+  ],
+  cut: false,
+};
+---
+
+<Page shape="doc" title={pageTitle(p.title, t)} description={p.description} locale={locale}>
+  <PageHeader slot="header" title={p.title} dek={fill(p.dek, { time: formatTime(live.generatedAt, locale) })} locale={locale} />
+  <Fragment slot="rail">
+    <RailLinks links={rail} locale={locale} />
+  </Fragment>
+  <div data-stats-overview>
+    <section data-section="live">
+      <PortalHead
+        id="network"
+        title={p.tabs.network}
+        icon={statGlyphs.network}
+        href={networkHref}
+      />
+      <LiveFigures
+        client:visible
+        ground="inset"
+        snapshot={live}
+        keys={hero}
+        size="lg"
+        cols={{ base: 1, sm: 2 }}
+        history={chartOf(hero)}
+        trends={trends}
+        labels={labels}
+        notes={liveNotes}
+        pages={{ providers: [], byId: {}, names }}
+        words={p.attribution}
+        locale={locale}
+      />
+      <div class="mt-v-4">
+        <LiveFigures
+          client:visible
+          ground="inset"
+          snapshot={live}
+          keys={more}
+          cols={{ base: 2, lg: 4 }}
+          breakdown={false}
+          history={chartOf(more)}
+          trends={trends}
+          labels={labels}
+          notes={liveNotes}
+          pages={{ providers: [], byId: {}, names }}
+          words={p.attribution}
+          locale={locale}
+        />
+      </div>
+      <VictoryDay history={workHistory} client:visible snapshot={live} locale={locale} strings={p.victory} words={p.history.chart} attribution={attribution} />
+      <p class="mt-v-4 mb-0"><MoreLink href={networkHref}>{o.allFigures}</MoreLink></p>
+    </section>
+    <section data-section="charts" class="mt-section">
+      <PortalHead
+        id="charts"
+        title={o.charts}
+        icon={statGlyphs.charts}
+        href={charts}
+      />
+      {featured.map(({ spec, data, about }, i) => (
+        <div data-chart-section={spec.id} class:list={[i > 0 && "mt-v-10"]}>
+          <h3 class="mt-0 mb-v-3"><a href={`${charts}#${spec.id}`}>{titles[spec.id]}</a></h3>
+          <HistoryChart
+            client:visible
+            id={spec.id}
+            series={spec.series}
+            label={titles[spec.id]}
+            data={data}
+            words={p.history.chart}
+            about={about}
+            format={spec.format}
+            locale={locale}
+          />
+        </div>
+      ))}
+      <p class="mt-v-4 mb-0"><MoreLink href={charts}>{o.allCharts}</MoreLink></p>
+    </section>
+    <section data-section="website" class="mt-section">
+      <PortalHead
+        id="website"
+        title={p.tabs.website}
+        icon={statGlyphs.website}
+        href={websiteHref}
+      />
+      <RuledGrid as="dl" rules="cells" cols={{ base: 2 }} ground="inset" className="*:justify-between" data-website-tiles="">
+        {websiteTiles.map((f) => (
+          <Stat label={f.label} value={f.value} data-metric={f.key} />
+        ))}
+      </RuledGrid>
+      <p class="mt-v-4 mb-0"><MoreLink href={websiteHref}>{o.allWebsite}</MoreLink></p>
+    </section>
+  </div>
+</Page>
+
+<script>
+  import "../../../components/ui/attribution-hover";
+</script>

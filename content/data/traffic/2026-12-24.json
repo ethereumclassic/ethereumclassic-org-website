@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-24",
+  "pageViews": 122861,
+  "visitors": 13412,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 88349
+    },
+    {
+      "path": "/",
+      "count": 5226
+    },
+    {
+      "path": "/news/",
+      "count": 298
+    },
+    {
+      "path": "/knowledge/foundation/",
+      "count": 237
+    },
+    {
+      "path": "/why-classic/",
+      "count": 102
+    },
+    {
+      "path": "/knowledge/history/",
+      "count": 82
+    },
+    {
+      "path": "/mining/",
+      "count": 77
+    },
+    {
+      "path": "/services/apps/",
+      "count": 77
+    },
+    {
+      "path": "/about/",
+      "count": 71
+    },
+    {
+      "path": "/blog/2026-12-05-security-advisory-website-build-pipeline-incident/",
+      "count": 70
+    },
+    {
+      "path": "/zh/",
+      "count": 68
+    },
+    {
+      "path": "/faqs/",
+      "count": 61
+    },
+    {
+      "path": "/network/",
+      "count": 61
+    },
+    {
+      "path": "/community/channels/",
+      "count": 60
+    },
+    {
+      "path": "/blog/2025-12-16-the-etc-fee-market-debate/",
+      "count": 54
+    },
+    {
+      "path": "/knowledge/",
+      "count": 53
+    },
+    {
+      "path": "/why-classic/genesis/",
+      "count": 52
+    },
+    {
+      "path": "/hr/services/apps/",
+      "count": 51
+    },
+    {
+      "path": "/de/",
+      "count": 49
+    },
+    {
+      "path": "/nl/",
+      "count": 48
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 115957
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 2418
+    },
+    {
+      "referrer": "google.com",
+      "count": 82
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 22
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 17
+    },
+    {
+      "referrer": "t.co",
+      "count": 15
+    },
+    {
+      "referrer": "ya.ru",
+      "count": 12
+    },
+    {
+      "referrer": "bing.com",
+      "count": 6
+    },
+    {
+      "referrer": "aocr.org",
+      "count": 6
+    },
+    {
+      "referrer": "yandex.ru",
+      "count": 5
+    },
+    {
+      "referrer": "cryptonisation.com",
+      "count": 4
+    },
+    {
+      "referrer": "forum.ethereumclassic.org",
+      "count": 3
+    },
+    {
+      "referrer": "stg.nbv-staging.com",
+      "count": 3
+    },
+    {
+      "referrer": "yandex.com.tr",
+      "count": 2
+    },
+    {
+      "referrer": "krypto-guru.de",
+      "count": 2
+    },
+    {
+      "referrer": "bitcointalk.org",
+      "count": 2
+    },
+    {
+      "referrer": "baidu.com",
+      "count": 2
+    },
+    {
+      "referrer": "pool.kryptex.com",
+      "count": 2
+    },
+    {
+      "referrer": "wordpress.ethereumclassic.org",
+      "count": 2
+    },
+    {
+      "referrer": "ethereumclassic.github.io",
+      "count": 2
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.well-known/security.txt",
+      "count": 147
+    },
+    {
+      "path": "/security",
+      "count": 130
+    },
+    {
+      "path": "/security.txt",
+      "count": 130
+    },
+    {
+      "path": "/bug-bounty",
+      "count": 129
+    },
+    {
+      "path": "/responsible-disclosure",
+      "count": 127
+    },
+    {
+      "path": "/vulnerability-disclosure",
+      "count": 127
+    },
+    {
+      "path": "/bugbounty",
+      "count": 127
+    },
+    {
+      "path": "/robots.txt",
+      "count": 92
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 89
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 78
+    },
+    {
+      "path": "/Alvin9999/https/fanfan1.net/daohang/",
+      "count": 52
+    },
+    {
+      "path": "/manyvoices",
+      "count": 52
+    },
+    {
+      "path": "/officialsite",
+      "count": 52
+    },
+    {
+      "path": "/manyvoices/zh",
+      "count": 52
+    },
+    {
+      "path": "/favicon.png",
+      "count": 51
+    },
+    {
+      "path": "/img/logo_512.png",
+      "count": 47
+    },
+    {
+      "path": "/theme/Bob-Theme-Argon/favicon.ico",
+      "count": 46
+    },
+    {
+      "path": "/nl/blog/2016-10-17-gas-reprice-hard-fork",
+      "count": 45
+    },
+    {
+      "path": "/images/favicon-196x196.png",
+      "count": 45
+    },
+    {
+      "path": "/favicon.ico.png",
+      "count": 45
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 43070
+    },
+    {
+      "country": "DE",
+      "count": 24536
+    },
+    {
+      "country": "GB",
+      "count": 14852
+    },
+    {
+      "country": "CA",
+      "count": 10284
+    },
+    {
+      "country": "CN",
+      "count": 9585
+    },
+    {
+      "country": "AT",
+      "count": 3438
+    },
+    {
+      "country": "NL",
+      "count": 3411
+    },
+    {
+      "country": "JP",
+      "count": 3267
+    },
+    {
+      "country": "SG",
+      "count": 1670
+    },
+    {
+      "country": "CZ",
+      "count": 1483
+    },
+    {
+      "country": "FR",
+      "count": 1162
+    },
+    {
+      "country": "BR",
+      "count": 1020
+    },
+    {
+      "country": "RU",
+      "count": 459
+    },
+    {
+      "country": "UA",
+      "count": 445
+    },
+    {
+      "country": "IR",
+      "count": 221
+    },
+    {
+      "country": "PK",
+      "count": 219
+    },
+    {
+      "country": "CH",
+      "count": 201
+    },
+    {
+      "country": "AR",
+      "count": 195
+    },
+    {
+      "country": "FI",
+      "count": 157
+    },
+    {
+      "country": "MX",
+      "count": 147
+    },
+    {
+      "country": "ID",
+      "count": 143
+    },
+    {
+      "country": "BD",
+      "count": 143
+    },
+    {
+      "country": "TR",
+      "count": 137
+    },
+    {
+      "country": "HK",
+      "count": 132
+    },
+    {
+      "country": "IN",
+      "count": 127
+    },
+    {
+      "country": "IL",
+      "count": 105
+    },
+    {
+      "country": "KR",
+      "count": 105
+    },
+    {
+      "country": "BE",
+      "count": 98
+    },
+    {
+      "country": "CO",
+      "count": 95
+    },
+    {
+      "country": "PE",
+      "count": 90
+    },
+    {
+      "country": "KZ",
+      "count": 89
+    },
+    {
+      "country": "ZA",
+      "count": 86
+    },
+    {
+      "country": "IT",
+      "count": 80
+    },
+    {
+      "country": "MA",
+      "count": 78
+    },
+    {
+      "country": "AE",
+      "count": 77
+    },
+    {
+      "country": "ES",
+      "count": 76
+    },
+    {
+      "country": "VE",
+      "count": 70
+    },
+    {
+      "country": "SC",
+      "count": 64
+    },
+    {
+      "country": "AM",
+      "count": 59
+    },
+    {
+      "country": "SE",
+      "count": 58
+    },
+    {
+      "country": "PL",
+      "count": 57
+    },
+    {
+      "country": "IE",
+      "count": 57
+    },
+    {
+      "country": "VN",
+      "count": 56
+    },
+    {
+      "country": "PH",
+      "count": 52
+    },
+    {
+      "country": "MY",
+      "count": 49
+    },
+    {
+      "country": "CL",
+      "count": 49
+    },
+    {
+      "country": "EC",
+      "count": 44
+    },
+    {
+      "country": "UZ",
+      "count": 43
+    },
+    {
+      "country": "AU",
+      "count": 42
+    },
+    {
+      "country": "TN",
+      "count": 39
+    }
+  ],
+  "bandwidth": 12389339161
+}

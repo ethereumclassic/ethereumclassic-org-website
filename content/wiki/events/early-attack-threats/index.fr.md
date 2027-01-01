@@ -1,0 +1,11 @@
+---
+title: Chandler Guo et 51Pool menacent ETC d’une attaque à 51 %
+summary: Le 2016-07-24, le mineur Chandler Guo a annoncé qu’il mènerait une attaque à 51 % contre ETC avec 98 GH/s ; au 2016-07-31, il s’était mis à protéger la chaîne, tandis que le 51Pool anonyme réunissait trop peu de hashrate pour attaquer.
+aliases: [51Pool]
+caption: Deux menaces d’attaque à 51 % contre ETC restent sans suite.
+translation: machine
+---
+
+Quelques heures après le référencement d’ETC par Poloniex ([[etc-trading]]), Chandler Guo a publié le 2016-07-24 à 12:33 UTC : « Je suis Chandler Guo, une attaque à 51 % contre Ethereum Classic (ETC) arrive avec mon hashrate de 98G » ([X](https://x.com/ChandlerGuo/status/757191880740184064)). Il a déclaré à CoinDesk qu’il essayait de coordonner d’autres mineurs. Bitbank, qui gérait le pool BW.com qu’il représentait, a indiqué que ses propos « ne représentent ni Bitbank ni BW » ([CoinDesk](http://www.coindesk.com/ethereum-hard-fork-creates-competing-currencies-support-ethereum-classic-rises/)). Le 2016-07-26, il a écrit : « Il est facile d’attaquer ETC, mais cela affectera certainement les détenteurs d’ETC innocents. Mon principe est de ne pas faire le mal » ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)).
+
+Une deuxième menace est venue de 51Pool, annoncé sur le forum Ethereum par « blckeagls » avec pour objectif de « réunir assez de hashrate pour réaliser une prise de contrôle du consensus à 51 % sur ETC » ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). Le pool devait miner de l’ETH jusqu’à disposer d’assez de hashrate ([NewsBTC](http://www.newsbtc.com/2016/07/31/51pool-attack-plans-51-network-attack-ethereum-classic/)). Le 2016-07-31, Guo a annoncé qu’il déplacerait 1200 GH/s vers ETC « pour protéger cette chaîne contre toute attaque à 51 % », et 51Pool a été visé par des attaques DDoS le 2016-08-01 ([Live Bitcoin News](https://www.livebitcoinnews.com/ethereum-classic-attack-pool-under-ddos-attacks/)). À ce moment-là, 51Pool disposait de 432 MH/s face à un réseau ETC de 667 GH/s ([CoinJournal](https://coinjournal.net/news/miner-attack-ethereum-classic-now-supporting/)). Guo a dit plus tard qu’il avait demandé à BW et à [[f2pool]] de miner de l’ETC ([CoinJournal](https://coinjournal.net/news/guo-and-ethereum-classic/)).

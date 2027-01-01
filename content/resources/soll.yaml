@@ -1,0 +1,6 @@
+title: SOLL
+url: https://github.com/second-state/soll
+kind: tool
+summary: The LLVM compiler is finally coming to Solidity. With it, we can easily create smart contracts across multiple blockchain VMs. The EVM on Ethereum Classic and ETH 2.0's eWASM are among the first we support.
+about: [developer-tools]
+tags: [development-experience]

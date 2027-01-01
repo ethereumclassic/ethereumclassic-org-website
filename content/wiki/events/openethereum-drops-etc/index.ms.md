@@ -1,0 +1,10 @@
+---
+title: OpenEthereum dan Multi-Geth Menggugurkan ETC
+summary: Pada 2020-07-16 OpenEthereum menggabungkan pull request untuk membuang Ethereum Classic, dan Multi-Geth membuangnya pada 2020-07-31, meninggalkan Core-Geth dan Besu sebagai klien yang boleh mengikuti fork ETC pada masa hadapan.
+caption: Dua klien yang menjalankan kebanyakan nod ETC meninggalkan rantaian.
+translation: machine
+---
+
+Pembangun OpenEthereum vorot93 membuka "Remove Ethereum Classic" pada 2020-07-15, dengan memetik "publisiti negatif berterusan daripada pihak berkepentingan ETC" dan mengakhiri dengan "Mungkin sudah tiba masanya untuk bercerai." [[wei-tang]] meluluskannya pada hari yang sama, sambil menambah bahawa sokongan ETC dalam Multi-Geth "juga dalam proses ditamatkan". Georgi87 meluluskannya supaya Gnosis boleh "menumpukan usaha pembangunan kami pada mainnet Ethereum", dan ia digabungkan pada 16:54 UTC pada 2020-07-16. [[bob-summerwill]] menjawab bahawa pangkalan kod itu "masih digunakan oleh hampir 50% pengguna akhir di ETC" dan bahawa Cooperative akan mengesyorkan [[core-geth]] dan Hyperledger Besu ([GitHub](https://github.com/openethereum/parity-ethereum/pull/11821)). OpenEthereum mengumumkannya di X pada 2020-07-21 ([OpenEthereum](https://x.com/OpenEthereumOrg/status/1285555754775322626)).
+
+CoinDesk mengira 615 nod ETC, dengan 294 daripadanya menggunakan OpenEthereum dan 131 menggunakan Multi-Geth, maka 425 tidak akan mengikuti fork akan datang. Tiga nod menggunakan Besu dan 187 menggunakan Core-Geth ([CoinDesk](https://www.coindesk.com/tech/2020/07/20/openethereum-supported-50-of-ethereum-classic-nodes-now-its-leaving-the-project)). Multi-Geth v1.9.18 membuang ETC pada 2020-07-31, dengan menyatakan Ethereum Classic "melanggar prinsip terasnya" tentang ketakbolehubahan dalam Phoenix dan merujuk kepada "ketoksikan komuniti yang berlebihan" ([GitHub](https://github.com/multi-geth/multi-geth/releases/tag/v1.9.18)). [[attack-2020-08-a]] bermula pada hari yang sama. OpenEthereum v3.1.0 menggugurkan Classic daripada kodnya pada 2020-11-03 ([GitHub](https://github.com/openethereum/openethereum/releases/tag/v3.1.0)).

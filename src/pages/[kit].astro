@@ -1,0 +1,14 @@
+---
+// The route is a parameter because Astro skips files whose names start with an underscore.
+
+import KitSheet from "../components/dev/KitSheet.astro";
+import { kitPaths } from "../components/dev/kit-paths";
+
+export function getStaticPaths() {
+  return kitPaths();
+}
+
+const { shape } = Astro.props;
+---
+
+<KitSheet shape={shape} knobs={false} />

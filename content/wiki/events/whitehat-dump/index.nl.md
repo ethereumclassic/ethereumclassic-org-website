@@ -1,0 +1,12 @@
+---
+title: De White Hat Group probeert haar DAO-ETC te verkopen
+summary: Op 2016-08-09 en 2016-08-10 stuurde de White Hat Group ongeveer 2,99 miljoen ETC die uit The DAO was geborgen naar vier exchanges om die om te ruilen voor ETH, en Poloniex en Kraken bevroren het grootste deel.
+caption: White hats sturen DAO-ETC naar exchanges, en het meeste wordt bevroren.
+translation: machine
+---
+
+De [[white-hat-group]] had de resterende ether van The DAO bij de [[white-hat-drain|white-hat-actie]] naar haar eigen child DAO's verplaatst, en na de [[dao-fork]] bevatten dezelfde contracten ETC. White Hat DAO #78 bevatte ongeveer 7,2 miljoen ETC ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). Vanaf 2016-08-09 verliet, zonder voorafgaande openbare aankondiging, ongeveer 2.987.009 ETC de multisig `0x1ac729d2db43103faf213cb9371d6b42ea7a830f` van de groep richting Poloniex, Kraken, Bittrex en Yunbi ([ethereumclassic.com](https://ethereumclassic.com/research/dao-fork)). Bity, een Zwitserse exchange, verstuurde ze vanaf zijn geverifieerde accounts.
+
+Poloniex bevroor de stortingen voordat de transacties van de groep werden uitgevoerd, en Kraken liet de handel beginnen en blokkeerde daarna de opnames ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). De coins bij Bittrex en Yunbi werden samen op 2016-08-10 om 06:00 UTC tegen marktprijs verkocht ([WhalePanda](https://medium.com/@WhalePanda/ethereum-chain-of-liars-thieves-b04aaa0762cb)). Bity schatte het omgezette deel op ongeveer 14% van de 7,2 miljoen ETC.
+
+Bity schreef dat het "ervan overtuigd was dat het omzetten van ten minste een aanzienlijk deel van de ETC in ETH in het beste belang van de DAO-tokenhouders was", en wees op het risico op replay, ontbrekende ETC-tools en dreigende 51%-aanvallen. WhalePanda noemde de verkopen een dump "die de ETC-markt probeerde te laten crashen". Op 2016-08-14 zei Bity dat de groep in plaats daarvan ETC zou uitbetalen aan de houders van DAO-tokens bij blok 1,919,999. Bitcoin Magazine meldde dat 28% van de gelden van de groep nog bij Poloniex stond en 16% bij Kraken toen op 2016-08-30 bij de [[dao-funds-unlock|vrijgave van het DAO-geld]] ongeveer 4,1 miljoen ETC beschikbaar werd gemaakt voor opname ([Bitcoin Magazine](https://bitcoinmagazine.com/business/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)).

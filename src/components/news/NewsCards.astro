@@ -1,0 +1,75 @@
+---
+
+import { createElement } from "react";
+import { ui } from "../../i18n/ui";
+import { uiNews } from "../../i18n/ui-news";
+import { cardThumb, thumbSizes } from "../../images/thumb";
+import { type ActivityEntry, callAhead, callClock } from "../../layouts/news-data";
+import { Card, type CardImage } from "../ui/Card";
+import { Collection } from "../ui/primitives";
+import { ReleaseThumb } from "./ReleaseThumb";
+
+interface Props {
+  items: readonly ActivityEntry[];
+  locale: string;
+  pictures?: boolean;
+  class?: string;
+}
+
+const { items, locale, pictures = true, class: className } = Astro.props;
+const t = ui(locale);
+const { labels } = uiNews(locale);
+const now = callClock();
+
+const picture = async (e: ActivityEntry) => {
+  if (!pictures) return {};
+  const image: CardImage | undefined = e.image ? await cardThumb(e.image) : e.thumbnail;
+  return {
+    placeholder: true,
+    sizes: thumbSizes,
+    ...(image ? { image } : {}),
+    ...(e.release
+      ? {
+          thumb: createElement(ReleaseThumb, {
+            release: e.release,
+            ...(e.newestRelease ? { latest: labels.latest } : {}),
+          }),
+        }
+      : {}),
+  };
+};
+
+const kindProps = (e: ActivityEntry) => {
+  if (e.kind === "event" || e.kind === "fork") return { label: labels[e.kind] };
+  if (e.kind !== "call") return {};
+  if (!callAhead(e, now)) return { label: labels.call };
+  const time = e.call?.time;
+  return {
+    label: time ? `${labels.upcomingCall} ${time} ${t.infobox.utc}` : labels.upcomingCall,
+    ...(e.call?.join ? { aside: t.news.joinCall, asideHref: e.call.join } : {}),
+  };
+};
+
+const cards = await Promise.all(
+  items.map(async (e) => ({
+    title: e.series?.title ?? e.item.title,
+    series: e.series?.line,
+    href: e.item.url,
+    date: e.item.date,
+    aside: e.aside,
+    asideHref: e.asideUrl,
+    external: e.item.external,
+    ...(await picture(e)),
+    ...kindProps(e),
+    hooks: {
+      "data-kind": e.item.kind,
+      "data-subkind": e.item.subkind,
+      "data-upcoming": callAhead(e, now) ? "" : undefined,
+    },
+  })),
+);
+---
+
+<Collection count={cards.length} layout="grid" breakout={false} maxCols={4} inColumn={4} align className={className}>
+  {cards.map((card) => <Card {...card} />)}
+</Collection>

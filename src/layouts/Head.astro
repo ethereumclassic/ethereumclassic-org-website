@@ -1,0 +1,132 @@
+---
+
+import { type JsonLd, jsonLdScript } from "../graph/jsonld";
+import { landingJsonLd } from "../graph/organization";
+import { defaultLocale, enabledLocales, getLocale, type Locale } from "../i18n/locales";
+import { localizePath } from "../i18n/paths";
+import { uiNews } from "../i18n/ui-news";
+import { type OgImage, siteCardImage } from "../og/paths";
+import { feedPath } from "../surfaces/feed";
+import {
+  articleMeta,
+  type HeadCrumb,
+  iconPaths,
+  indexingFor,
+  ogLocale,
+  pageJsonLd,
+  robotsContent,
+  shareOrigin,
+  shareTitle,
+  themeColors,
+  twitterSite,
+} from "./head";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  siteName: string;
+  noindex?: boolean;
+  fallback: boolean;
+  own: readonly string[];
+  crumbs: readonly HeadCrumb[];
+  markdown?: string;
+  jsonld?: JsonLd;
+  ogImage?: OgImage;
+  ogType?: string;
+  page?: "landing";
+}
+
+const p = Astro.props;
+const site = Astro.site ?? Astro.url;
+const siteUrl = String(site);
+const pathname = Astro.url.pathname;
+const english = new URL(localizePath(pathname, defaultLocale), site);
+const indexing = indexingFor({ noindex: p.noindex, fallback: p.fallback, pathname });
+const canonical = indexing === "fallback" ? english : new URL(pathname, site);
+const alternates = enabledLocales
+  .filter((l) => p.own.includes(l.code))
+  .map((l) => ({ hreflang: l.hreflang, href: new URL(localizePath(pathname, l.code), site).href }));
+const robots = robotsContent(indexing);
+const textLocale = p.fallback ? getLocale(defaultLocale) : p.locale;
+const ogAlternates =
+  indexing === "page"
+    ? enabledLocales.filter((l) => l.code !== p.locale.code && p.own.includes(l.code))
+    : [];
+const graph =
+  p.page === "landing"
+    ? await landingJsonLd({
+        site: siteUrl,
+        name: p.siteName,
+        url: canonical.href,
+        locale: p.locale.code,
+      })
+    : p.jsonld;
+const jsonld =
+  indexing === "none"
+    ? undefined
+    : pageJsonLd({
+        jsonld: graph,
+        crumbs: p.crumbs,
+        site: siteUrl,
+        siteName: p.siteName,
+        canonical: canonical.href,
+      });
+const article = p.ogType === "article" ? articleMeta(jsonld) : { authors: [] };
+const image = p.ogImage ?? siteCardImage;
+const ownOrigin = shareOrigin(siteUrl);
+const ogImage = new URL(image.src, ownOrigin).href;
+const ogImages = [image, image.square].filter((i) => i !== undefined);
+const ogTitle = shareTitle(p.title, p.siteName);
+---
+
+<title>{p.title}</title>
+<meta name="description" content={p.description} />
+{robots && <meta name="robots" content={robots} />}
+{indexing !== "none" && indexing !== "follow" && <link rel="canonical" href={canonical.href} />}
+{
+  indexing === "page" && (
+    <>
+      {alternates.map((a) => (
+        <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={english.href} />
+    </>
+  )
+}
+{indexing === "page" && p.markdown && <link rel="alternate" type="text/markdown" href={p.markdown} />}
+<meta property="og:type" content={p.ogType ?? "website"} />
+<meta property="og:site_name" content={p.siteName} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={p.description} />
+{indexing !== "none" && <meta property="og:url" content={new URL(canonical.pathname, ownOrigin).href} />}
+<meta property="og:locale" content={ogLocale(textLocale.hreflang)} />
+{ogAlternates.map((l) => <meta property="og:locale:alternate" content={ogLocale(l.hreflang)} />)}
+{
+  ogImages.map((i) => (
+    <>
+      <meta property="og:image" content={new URL(i.src, ownOrigin).href} />
+      <meta property="og:image:width" content={String(i.width)} />
+      <meta property="og:image:height" content={String(i.height)} />
+      <meta property="og:image:alt" content={ogTitle} />
+    </>
+  ))
+}
+{article.published && <meta property="article:published_time" content={article.published} />}
+{article.modified && <meta property="article:modified_time" content={article.modified} />}
+{article.section && <meta property="article:section" content={article.section} />}
+{article.authors.map((author) => <meta property="article:author" content={author} />)}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={twitterSite} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={p.description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogTitle} />
+<link rel="icon" href={iconPaths.ico} sizes="32x32" />
+<link rel="icon" href={iconPaths.svg} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={iconPaths.appleTouch} />
+<link rel="manifest" href={iconPaths.manifest} />
+<meta name="theme-color" content={themeColors.dark} />
+<link rel="alternate" type="application/rss+xml" title={uiNews(p.locale.code).feed.title} href={feedPath(p.locale.code)} />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+{jsonld && <script type="application/ld+json" set:html={jsonLdScript(jsonld)} />}

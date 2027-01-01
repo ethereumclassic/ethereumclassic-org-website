@@ -1,0 +1,61 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { entityItems, refsIn, relatedPosts, relationProps } from "../../layouts/entity-data";
+import type { EntityType } from "../../schemas/entity-types";
+import RelatedPosts from "../news/RelatedPosts.astro";
+import PageActions from "../ui/PageActions.astro";
+import type { InfoboxProps } from "../wiki/infobox";
+import { infoboxFor } from "../wiki/infobox/index";
+
+interface Props {
+  actions: { title: string; source?: string; markdown?: string; feeds?: boolean; locale?: string };
+}
+
+const { actions } = Astro.props;
+const locale = "en";
+const t = ui(locale);
+const related = await relatedPosts(
+  "2023-02-23-ethereum-classic-course-10-proof-of-work-explained",
+  locale,
+);
+const ids = [
+  "etcswap-v3",
+  "core-geth",
+  "0xrpc",
+  "diego-ll",
+  "ecip-1099",
+  "mordor",
+  "community-call-5",
+  "flexpool",
+];
+const items = await entityItems(locale);
+const boxes = (
+  await Promise.all(
+    ids.map(async (id) => {
+      const item = items.find((i) => i.node.id === id);
+      if (!item) return undefined;
+      const type = item.node.kind as EntityType;
+      const data = item.entry.data as Record<string, unknown>;
+      const props: InfoboxProps = {
+        id,
+        type,
+        locale,
+        title: item.title,
+        data,
+        relations: await relationProps(item.node.key, locale),
+        refs: await refsIn(data, locale),
+        // Each box is a landmark, so each needs its own name.
+        heading: `${t.entity.infobox}, ${item.title}`,
+      };
+      return { Infobox: infoboxFor(type), props };
+    }),
+  )
+).filter((box) => box !== undefined);
+---
+
+<RelatedPosts items={related.slice(0, 5)} locale={locale} place="rail" />
+<PageActions place="rail" {...actions} />
+<div data-kit-infoboxes class="mt-v-8">
+  {boxes.map(({ Infobox, props }) => <Infobox {...props} />)}
+</div>

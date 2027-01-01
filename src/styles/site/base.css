@@ -1,0 +1,241 @@
+@layer base {
+  :root {
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+    -webkit-tap-highlight-color: var(--color-accent-line);
+    text-underline-offset: var(--theme-underline-offset);
+  }
+
+  :root:has([data-page-bar]) {
+    scroll-padding-top: calc(var(--spacing-header) + 4.5rem);
+  }
+
+  :focus-visible {
+    outline: var(--theme-focus) solid var(--green);
+    outline-offset: var(--theme-focus-offset);
+    border-radius: var(--radius-xs);
+  }
+
+  :root:not([data-page="landing"]) {
+    background: var(--ink);
+    color: var(--body);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+
+    & body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ink);
+    }
+
+    & ::selection {
+      background: var(--color-accent-line);
+      color: var(--head);
+    }
+
+    & h1,
+    & h2,
+    & h3,
+    & h4,
+    & h5,
+    & h6 {
+      @apply text-head text-balance;
+    }
+
+    & h1 {
+      margin: 0 0 calc(1rem * var(--theme-air));
+      @apply heading-h1;
+    }
+
+    & h2 {
+      margin: var(--spacing-section) 0 calc(1rem * var(--theme-air));
+      @apply heading-h2;
+    }
+
+    & h3 {
+      margin: var(--spacing-section-sm) 0 calc(0.5rem * var(--theme-air));
+      @apply heading-h3;
+    }
+
+    & h4,
+    & h5,
+    & h6 {
+      margin: var(--spacing-section-xs) 0 calc(0.5rem * var(--theme-air));
+      font-size: var(--text-h4);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    & p,
+    & ul,
+    & ol,
+    & dl,
+    & table,
+    & pre,
+    & blockquote,
+    & figure {
+      margin-block: 0 calc(var(--spacing-flow) * 0.8);
+    }
+
+    & ul,
+    & ol {
+      padding-inline-start: 1.5rem;
+    }
+
+    & ul {
+      list-style: disc;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li::marker {
+      color: var(--dim);
+    }
+
+    & li + li {
+      margin-top: calc(var(--spacing-item) * 0.67);
+    }
+
+    & dt {
+      color: var(--head);
+      font-weight: 600;
+    }
+
+    & dd {
+      margin: 0 0 calc(0.5rem * var(--theme-air));
+    }
+
+    & strong,
+    & b {
+      color: var(--head);
+      font-weight: 600;
+    }
+
+    & small {
+      color: var(--dim);
+      font-size: var(--text-meta);
+    }
+
+    & a {
+      color: var(--head);
+      text-decoration: none;
+      transition: color var(--default-transition-duration) var(--default-transition-timing-function);
+    }
+
+    & a:hover {
+      color: var(--green);
+    }
+
+    & code,
+    & kbd,
+    & pre,
+    & samp {
+      @apply font-mono text-[0.875em];
+    }
+
+    & :not(pre) > code {
+      @apply code-inline;
+    }
+
+    & kbd {
+      @apply key-cap;
+    }
+
+    & pre {
+      padding: var(--spacing-tile-y-sm) 1rem;
+      border: var(--theme-border) solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--deep);
+      color: var(--head);
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+
+    & time,
+    & data {
+      font-variant-numeric: tabular-nums;
+    }
+
+    & blockquote {
+      @apply quote-rule;
+    }
+
+    & hr {
+      @apply section-hr;
+    }
+
+    & mark {
+      padding: 0 0.125em;
+      border-radius: var(--radius-xs);
+      background: --theme(--color-accent-wash);
+      color: var(--head);
+    }
+
+    & table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-ui);
+      display: block;
+      overflow-x: auto;
+    }
+
+    & th,
+    & td {
+      @apply cell-rule;
+      text-align: start;
+    }
+
+    & thead th {
+      @apply cell-head;
+    }
+
+    & img,
+    & video,
+    & iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    & img {
+      border-radius: var(--radius-sm);
+    }
+
+    & summary {
+      cursor: pointer;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root:not([data-page="landing"]) {
+      scroll-behavior: auto;
+
+      & *,
+      & *::before,
+      & *::after {
+        /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component and island rule */
+        transition: none !important;
+        /* biome-ignore lint/complexity/noImportantStyles: as above */
+        animation: none !important;
+        /* biome-ignore lint/complexity/noImportantStyles: as above */
+        scroll-behavior: auto !important;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+
+    :root:not([data-page="landing"]) {
+      & [aria-current] {
+        outline: var(--theme-border) solid CanvasText;
+      }
+    }
+  }
+}

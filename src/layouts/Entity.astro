@@ -1,0 +1,302 @@
+---
+
+import type { ComponentProps } from "astro/types";
+import { createElement } from "react";
+// biome-ignore lint/style/useImportType: the template renders Banners
+import Banners from "../components/banners/Banners.astro";
+import type { DisclaimerProps } from "../components/banners/Notices";
+import { LocalGraph } from "../components/graph/LocalGraph";
+import { localGraphStrings } from "../components/graph/strings";
+import FragmentRedirect from "../components/legacy/FragmentRedirect.astro";
+import VideoScript from "../components/media/VideoScript.astro";
+import { SearchMeta } from "../components/search/SearchMeta";
+import ContentFooter from "../components/ui/ContentFooter.astro";
+import Listing from "../components/ui/Listing.astro";
+import { InfoGlyph } from "../components/ui/MetaGlyphs";
+import PageActions from "../components/ui/PageActions.astro";
+import PrevNext from "../components/ui/PrevNext.astro";
+import { cx, disclosureSummary, type EntityRowProps } from "../components/ui/primitives";
+import Toc from "../components/ui/Toc.astro";
+import { hasToc, withUnder } from "../components/ui/toc";
+// biome-ignore lint/style/useImportType: the template renders EntityHeader
+import EntityHeader from "../components/wiki/EntityHeader.astro";
+import { Relations, Sources, sectionHeading } from "../components/wiki/EntityParts";
+import { dropSummary } from "../components/wiki/entity-body";
+import { InlineList } from "../components/wiki/InlineList";
+import {
+  type CreditProps,
+  itemKindLabel,
+  type LinkItem,
+  type RelationGroupProps,
+  type SourceProps,
+} from "../components/wiki/items";
+import { KindMark } from "../components/wiki/KindMark";
+import { PageFacts } from "../components/wiki/PageFacts";
+import type { JsonLd } from "../graph/jsonld";
+import type { LocalGraphData } from "../graph/local";
+import { plannedYear, timelineYearId, timelineYearsIn } from "../graph/timeline";
+import { fill } from "../i18n/format";
+import { capitalise, pageTitle, ui, valueLabel } from "../i18n/ui";
+import { uiWiki } from "../i18n/ui-wiki";
+import type { OgImage } from "../og/paths";
+import { twinPath } from "../surfaces/twin";
+import type { BacklinkRow } from "./backlink-data";
+import { partTile, type SeriesProps } from "./entity-data";
+import Page from "./Page.astro";
+
+interface Props {
+  locale: string;
+  title: string;
+  heading?: string;
+  summary?: string;
+  type: string;
+  category?: string;
+  dek?: string;
+  aliases: readonly string[];
+  keywords?: readonly string[];
+  date?: string;
+  status: string;
+  fallback?: boolean;
+  locales: readonly string[];
+  disclaimer?: DisclaimerProps;
+  header?: Pick<
+    ComponentProps<typeof EntityHeader>,
+    "chip" | "authors" | "ecip" | "main" | "callPage"
+  >;
+  notices?: Pick<
+    ComponentProps<typeof Banners>,
+    "announcements" | "app" | "banner" | "reports" | "submitKind"
+  >;
+  headings: readonly { depth: number; slug: string; text: string }[];
+  shape?: "doc" | "essay" | "wide";
+  relations: RelationGroupProps[];
+  listedIn: LinkItem[];
+  series: { parent?: LinkItem; previous?: LinkItem; next?: LinkItem };
+  seriesInfo?: SeriesProps;
+  continueReading?: LinkItem;
+  video: boolean;
+  backlinks: BacklinkRow[];
+  seeAlso: LinkItem[];
+  sources: SourceProps[];
+  credits: CreditProps[];
+  jsonld: JsonLd;
+  graph?: LocalGraphData;
+  ogImage?: OgImage;
+  description?: string;
+  retiredSince?: string;
+  searchCard?: Readonly<Record<string, string>>;
+  updated?: string;
+  file?: string;
+  reviewed?: string;
+  indexed: boolean;
+}
+
+const p = Astro.props;
+const t = ui(p.locale);
+const w = uiWiki(p.locale);
+const shape = p.shape ?? "doc";
+const kindName = p.category
+  ? capitalise(valueLabel(t, "category", p.category))
+  : t.types[p.type as keyof typeof t.types]?.[0];
+const titleKind = p.type === "essay" ? t.types.essay?.[0] : undefined;
+const facts = [kindName, p.retiredSince && fill(t.retired.since, { date: p.retiredSince })]
+  .filter(Boolean)
+  .join(" · ");
+const wideHub = shape === "wide" && p.type === "hub";
+const indexed = p.indexed ? { "data-pagefind-body": "" } : {};
+const part = p.seriesInfo;
+const continues = !part?.next && p.continueReading;
+const next = part?.next ?? p.continueReading ?? p.series.next;
+const previous = part ? part.previous : p.type !== "hub" ? p.series.previous : undefined;
+const tile = (item?: LinkItem) => item && { title: item.title, href: item.url };
+const prevNext = {
+  label: part
+    ? part.title
+    : p.continueReading
+      ? t.entity.continueReading
+      : (t.types[p.type as keyof typeof t.types]?.[1] ?? t.entity.series),
+  previous: part?.previous ? partTile(part, part.previous, p.locale) : tile(previous),
+  next: part?.next ? partTile(part, part.next, p.locale) : tile(next),
+  ...(part?.previous && p.type !== "event" ? { previousLabel: t.entity.previousPart } : {}),
+  ...(part?.next && p.type !== "event"
+    ? { nextLabel: t.entity.nextPart }
+    : continues
+      ? { nextLabel: t.entity.continueReading }
+      : {}),
+};
+
+const subjectOf = p.relations.find((g) => g.name === "subjectOf");
+const relations = p.relations.filter((g) => g.name !== "subjectOf");
+const pageFacts = [
+  { label: t.entity.backlinks, count: p.backlinks.length },
+  { label: w.listedIn, count: p.listedIn.length },
+  { label: w.subjectOf, count: subjectOf?.items.length ?? 0 },
+  { label: t.entity.relations, count: relations.reduce((n, g) => n + g.items.length, 0) },
+  { label: t.entity.sources, count: p.sources.length },
+];
+const row = (item: LinkItem, dates = false): EntityRowProps => ({
+  title: item.title,
+  href: item.url,
+  ...(dates && item.date ? { date: item.date } : {}),
+  ...(item.summary ? { summary: item.summary } : {}),
+  external: item.external,
+  stub: item.stub,
+  ...(item.popular ? { popular: item.popular } : {}),
+  hooks: { "data-kind": item.kind, ...(item.subkind ? { "data-subkind": item.subkind } : {}) },
+});
+const kindLabel = (item: LinkItem): string | undefined => itemKindLabel(t, item);
+const backlinkRow = (item: BacklinkRow): EntityRowProps => ({
+  ...row(item),
+  trail: createElement(KindMark, {
+    kind: item.kind,
+    label: kindLabel(item) ?? t.kinds[item.kind],
+    title: item.title,
+    picture: item.picture,
+  }),
+});
+
+const body = dropSummary(await Astro.slots.render("default"), p.summary);
+const hasInfobox = Astro.slots.has("infobox");
+const hasRailExtra = Astro.slots.has("rail-extra");
+const years = timelineYearsIn(body);
+const firstYear = years[0] ? body.indexOf(`id="${timelineYearId(years[0])}"`) : -1;
+const yearsUnder = p.headings.findLast(
+  (h) => h.depth === 2 && body.lastIndexOf(`id="${h.slug}"`, firstYear) >= 0,
+);
+const headings = withUnder(
+  p.headings,
+  yearsUnder?.slug,
+  years.map((year) => ({
+    depth: 3,
+    slug: timelineYearId(year),
+    text: year === plannedYear ? t.timeline.planned : year,
+  })),
+);
+const hasRail =
+  shape === "wide" ? years.length > 0 : hasInfobox || hasRailExtra || hasToc(headings);
+const actions = {
+  title: p.title,
+  source: p.file,
+  markdown: p.fallback ? undefined : twinPath(Astro.url.pathname),
+  locale: p.locale,
+};
+const prevNextShown = p.type !== "hub" || p.continueReading !== undefined;
+const notices = {
+  locale: p.locale,
+  status: p.status,
+  disclaimers: p.disclaimer ? [p.disclaimer] : [],
+  directories: p.listedIn,
+  hasSources: p.sources.length > 0,
+  ...p.notices,
+};
+---
+
+<Page shape={shape} article measureHead={wideHub} siblingRail wideRail={wideHub && hasRail} hooks={{ "data-entity-type": p.type, ...indexed }} title={pageTitle(p.title, t, titleKind)} description={p.description ?? p.summary ?? pageTitle(p.title, t, facts)} locale={p.locale} fallback={p.fallback} locales={p.locales} markdown={twinPath(Astro.url.pathname)} jsonld={p.jsonld} ogImage={p.ogImage} section="explore">
+  <Fragment slot="head">
+    <FragmentRedirect path={Astro.url.pathname} />
+    {p.video && <VideoScript />}
+  </Fragment>
+  <EntityHeader slot="header" locale={p.locale} title={p.heading ?? p.title} dek={p.dek ?? p.summary} fallback={p.fallback} essay={p.type === "essay"} series={part} credits={p.credits} updated={p.updated} {...p.header} notices={wideHub ? undefined : notices}>
+    <SearchMeta type={p.type} locale={p.locale} date={p.date} aliases={p.aliases} keywords={p.keywords} card={p.heading ? { ...p.searchCard, title: p.title } : p.searchCard} />
+  </EntityHeader>
+  {
+    hasRail && (
+      <Fragment slot="rail">
+        {hasInfobox && <slot name="infobox" />}
+        <Toc headings={headings} locale={p.locale} />
+        {hasRailExtra && <slot name="rail-extra" />}
+        {hasRail && <PageActions place="rail" {...actions} />}
+      </Fragment>
+    )
+  }
+  {
+    wideHub && <Banners stacked {...notices} />
+  }
+  {
+    body.trim() &&
+      (wideHub ? (
+        // The wrapper holds the width, since prose.css's max-width: none is unlayered.
+        <div class="max-w-measure">
+          <div class="prose">
+            <Fragment set:html={body} />
+          </div>
+        </div>
+      ) : (
+        <div class="prose">
+          <Fragment set:html={body} />
+        </div>
+      ))
+  }
+  {!wideHub && <slot name="after-body" />}
+  {!wideHub && prevNextShown && <div data-entity-prev-next class="[&_[data-prev-next]]:mt-section"><PrevNext {...prevNext} locale={p.locale} /></div>}
+  {
+    wideHub && (
+      <Fragment slot="below">
+        <slot name="after-body" />
+        {prevNextShown && <div data-entity-prev-next class="[&_[data-prev-next]]:mt-section"><PrevNext {...prevNext} locale={p.locale} /></div>}
+      </Fragment>
+    )
+  }
+  <Fragment slot="foot">
+    <details data-page-details data-pagefind-ignore class="mt-section text-meta/[1.6] text-dim">
+      <summary data-page-details-toggle title={t.entity.pageDetails} class={cx(disclosureSummary, "flex! items-baseline")}>
+        <InfoGlyph className="flex-none self-start mt-[0.3em]" />
+        <PageFacts label={t.entity.pageDetails} facts={pageFacts} />
+      </summary>
+      <div data-entity-links class="mt-v-8 text-body">
+        {
+          p.listedIn.length > 0 && (
+            <section data-section="listed-in" class="mb-v-4 text-meta text-dim">
+              <h2 id="listed-in" class={sectionHeading}>{w.listedIn}</h2>
+              <Listing items={p.listedIn.map((i) => row(i))} limit={10} locale={p.locale} />
+            </section>
+          )
+        }
+        {
+          subjectOf && subjectOf.items.length > 0 && (
+            <section data-section="subject-of">
+              <h2 id="subject-of" class={sectionHeading}>{w.subjectOf}</h2>
+              <Listing items={subjectOf.items.map((i) => ({ ...row(i, true), label: kindLabel(i) }))} limit={10} locale={p.locale} />
+            </section>
+          )
+        }
+        <div id="relations">
+          <Relations title={t.entity.relations} groups={relations} />
+        </div>
+        {
+          p.backlinks.length > 0 && (
+            <section data-section="backlinks">
+              <h2 id="backlinks" class={sectionHeading}>{t.entity.backlinks}</h2>
+              <Listing items={p.backlinks.map(backlinkRow)} limit={10} locale={p.locale} />
+            </section>
+          )
+        }
+        {
+          p.seeAlso.length > 0 && (
+            <section data-section="see-also">
+              <h2 id="see-also" class={sectionHeading}>{t.entity.seeAlso}</h2>
+              <InlineList items={p.seeAlso} />
+            </section>
+          )
+        }
+        <Sources title={t.entity.sources} sources={p.sources} />
+        {p.graph && <LocalGraph client:visible data={p.graph} strings={localGraphStrings(t)} />}
+      </div>
+      <ContentFooter bare credits={p.credits} source={p.file} title={p.title} reviewed={p.reviewed} locale={p.locale} />
+    </details>
+    <PageActions place="foot" railed={hasRail} {...actions} />
+  </Fragment>
+</Page>
+
+<script>
+  const reveal = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    const details = target?.closest<HTMLDetailsElement>("[data-page-details]");
+    if (!target || !details || details.open) return;
+    details.open = true;
+    target.scrollIntoView();
+  };
+  reveal();
+  window.addEventListener("hashchange", reveal);
+</script>

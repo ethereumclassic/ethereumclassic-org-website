@@ -1,0 +1,126 @@
+---
+
+import type { ImageMetadata } from "astro";
+import type { AttachmentProps } from "../attachments/props";
+import type { DisclaimerProps } from "../components/banners/Notices";
+import FragmentRedirect from "../components/legacy/FragmentRedirect.astro";
+import VideoScript from "../components/media/VideoScript.astro";
+import PostHeader from "../components/news/PostHeader.astro";
+import PostNotes from "../components/news/PostNotes.astro";
+import RelatedPosts from "../components/news/RelatedPosts.astro";
+import Relations from "../components/news/Relations.astro";
+import { SearchMeta } from "../components/search/SearchMeta";
+import { Attachments } from "../components/ui/Attachments";
+import PageActions from "../components/ui/PageActions.astro";
+import PrevNext from "../components/ui/PrevNext.astro";
+import Toc from "../components/ui/Toc.astro";
+import { hasToc as tocShows } from "../components/ui/toc";
+import type { LinkItem } from "../components/wiki/items";
+import type { JsonLd } from "../graph/jsonld";
+import { pageTitle, ui } from "../i18n/ui";
+import { uiNews } from "../i18n/ui-news";
+import type { OgImage } from "../og/paths";
+import { twinPath } from "../surfaces/twin";
+import { partTile, type SeriesProps } from "./entity-data";
+import Page from "./Page.astro";
+
+interface Props {
+  locale: string;
+  title: string;
+  heading: string;
+  summary?: string;
+  description?: string;
+  date: string;
+  updated?: string;
+  kind: string;
+  authors: LinkItem[];
+  byline?: string;
+  disclaimers: readonly DisclaimerProps[];
+  unlisted: boolean;
+  indexed: boolean;
+  keywords?: readonly string[];
+  fallback: boolean;
+  locales: readonly string[];
+  about: LinkItem[];
+  mentions: LinkItem[];
+  previous?: LinkItem;
+  next?: LinkItem;
+  related: readonly LinkItem[];
+  series?: SeriesProps;
+  video: boolean;
+  attachments: readonly AttachmentProps[];
+  jsonld: JsonLd;
+  ogImage: OgImage;
+  headings: readonly { depth: number; slug: string; text: string }[];
+  minutes?: number;
+  banner?: { src: ImageMetadata; alt: string };
+  tags: readonly string[];
+  file?: string;
+}
+
+const p = Astro.props;
+const t = ui(p.locale);
+const tn = uiNews(p.locale);
+const hooks: Record<string, string | undefined> = {
+  "data-post-kind": p.kind,
+  ...(p.indexed ? { "data-pagefind-body": "" } : {}),
+};
+const markdown = twinPath(Astro.url.pathname);
+const hasToc = tocShows(p.headings);
+const actions = {
+  title: p.title,
+  source: p.file,
+  markdown: p.fallback ? undefined : markdown,
+  feeds: true,
+  locale: p.locale,
+};
+const series = p.series;
+const tile = (item?: LinkItem) => item && { title: item.title, href: item.url };
+const sequence = {
+  label: series ? series.title : tn.post.sequence,
+  previous: series?.previous ? partTile(series, series.previous, p.locale) : tile(p.previous),
+  next: series?.next ? partTile(series, series.next, p.locale) : tile(p.next),
+  ...(series
+    ? {
+        previousLabel: series.previous ? t.entity.previousPart : t.post.previous,
+        nextLabel: series.next ? t.entity.nextPart : t.post.next,
+      }
+    : {}),
+};
+---
+
+<Page shape="essay" article hooks={hooks} title={pageTitle(p.title, t)} description={p.description ?? p.summary ?? pageTitle(p.title, t, t.kinds[p.kind])} locale={p.locale} fallback={p.fallback} locales={p.locales} markdown={markdown} jsonld={p.jsonld} ogImage={p.ogImage} ogType="article">
+  <Fragment slot="head">
+    <FragmentRedirect path={Astro.url.pathname} />
+    {p.video && <VideoScript />}
+  </Fragment>
+  <Fragment slot="header">
+    <SearchMeta type="post" locale={p.locale} kind={p.kind} date={p.date} keywords={p.keywords} card={p.heading === p.title ? undefined : { title: p.title }} />
+    <PostHeader locale={p.locale} title={p.heading} summary={p.summary} date={p.date} updated={p.updated} kind={p.kind} authors={p.authors} byline={p.byline} disclaimers={p.disclaimers} unlisted={p.unlisted} fallback={p.fallback} series={p.series} minutes={p.minutes} tags={p.tags} />
+  </Fragment>
+  <Fragment slot="notes">
+    <PostNotes locale={p.locale} banner={p.banner} />
+  </Fragment>
+  <Fragment slot="rail">
+    {hasToc && <Toc headings={p.headings} locale={p.locale} />}
+    <RelatedPosts items={p.related} locale={p.locale} place="rail" />
+    <PageActions place="rail" {...actions} />
+  </Fragment>
+  <div class="prose">
+    <slot />
+  </div>
+  <Attachments label={t.post.attachments.title} items={p.attachments} />
+  <Fragment slot="foot">
+    <div class="[&>[data-prev-next]]:mt-section [&>[data-relations]+[data-prev-next]]:mt-v-8">
+      <Relations
+        rows={[
+          { section: "about", label: t.post.about, items: p.about },
+          { section: "mentions", label: t.post.mentions, items: p.mentions },
+        ]}
+      />
+      <PrevNext {...sequence} locale={p.locale} />
+    </div>
+    <RelatedPosts items={p.related} locale={p.locale} place="foot" />
+    <PageActions place="foot" railed {...actions} />
+  </Fragment>
+</Page>

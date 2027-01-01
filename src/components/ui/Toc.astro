@@ -1,0 +1,137 @@
+---
+
+import { ui } from "../../i18n/ui";
+import { ChevronDownIcon, ContentsIcon } from "./Icons";
+import {
+  cx,
+  disclosureChevron,
+  disclosureSummary,
+  Kicker,
+  kickerClass,
+  linkNav,
+  railLink as railLinkLook,
+} from "./primitives";
+import { type TocHeading, tocCount, tocMin, tocTree } from "./toc";
+
+interface Props {
+  headings: readonly TocHeading[];
+  min?: number;
+  locale?: string;
+}
+
+const { headings, min = tocMin } = Astro.props;
+const t = ui(Astro.props.locale ?? Astro.currentLocale ?? "en").chrome;
+const items = tocTree(headings);
+const railLink = cx(railLinkLook, "block");
+const foldLink = cx("text-small/[1.4]", linkNav);
+---
+
+{
+  tocCount(items) >= min && (
+    <>
+      <nav aria-label={t.onThisPage} data-toc="rail" data-pagefind-ignore class="mt-v-8 hidden first:mt-0 rail:in-data-page-rail:block">
+        <Kicker tone="dim" data-kicker="" className="mt-0 mb-v-4">
+          <ContentsIcon className="me-1.5" />
+          {t.onThisPage}
+        </Kicker>
+        <ol class="m-0 list-none border-s border-line p-0">
+          {items.map((h) => (
+            <li class="m-0">
+              <a href={`#${h.slug}`} data-toc-link class:list={[railLink, "ps-3"]}>
+                <bdi>{h.text}</bdi>
+              </a>
+              {h.children.length > 0 && (
+                <ol class="m-0 list-none p-0">
+                  {h.children.map((c) => (
+                    <li class="m-0">
+                      <a href={`#${c.slug}`} data-toc-link data-toc-depth="3" class:list={[railLink, "ps-6"]}>
+                        <bdi>{c.text}</bdi>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <details data-toc="fold" data-pagefind-ignore class="mt-0 mb-v-6 border-y border-line py-v-3 rail:in-data-page-rail:hidden">
+        <summary class={cx(disclosureSummary, kickerClass({ tone: "dim" }), "leading-[inherit] fold-open:mb-v-2")}>
+          <ContentsIcon />
+          {t.onThisPage}
+          <ChevronDownIcon className={disclosureChevron} />
+        </summary>
+        <nav aria-label={t.onThisPage}>
+          <ol class="m-0 list-none p-0">
+            {items.map((h) => (
+              <li class="m-0 py-line-y-sm">
+                <a href={`#${h.slug}`} class={foldLink}>
+                  <bdi>{h.text}</bdi>
+                </a>
+                {h.children.length > 0 && (
+                  <ol class="m-0 mt-v-1 list-none p-0 ps-4">
+                    {h.children.map((c) => (
+                      <li class="m-0 py-line-y-sm">
+                        <a href={`#${c.slug}`} data-toc-depth="3" class={foldLink}>
+                          <bdi>{c.text}</bdi>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    </>
+  )
+}
+
+<script>
+  function spy() {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc="rail"] a[data-toc-link]')];
+    if (links.length === 0) return;
+    const targets = links
+      .map((a) => ({ a, el: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+      .filter((t): t is { a: HTMLAnchorElement; el: HTMLElement } => t.el !== null);
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const pad = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let next: HTMLAnchorElement | undefined;
+      let nextTop = Number.NEGATIVE_INFINITY;
+      for (const t of targets) {
+        if (t.el.getClientRects().length === 0) continue;
+        const top = t.el.getBoundingClientRect().top;
+        const margin = Number.parseFloat(getComputedStyle(t.el).scrollMarginTop) || 0;
+        const passed = (atEnd && window.scrollY > 0) || top <= pad + margin + 24;
+        if (passed && top >= nextTop) {
+          next = t.a;
+          nextTop = top;
+        }
+      }
+      if (next === current) return;
+      current?.removeAttribute("aria-current");
+      next?.setAttribute("aria-current", "location");
+      current = next;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule, { passive: true });
+    addEventListener("hashchange", schedule);
+    document.addEventListener("toc:refresh", schedule);
+    for (const t of targets)
+      t.a.addEventListener("click", () => {
+        current?.removeAttribute("aria-current");
+        t.a.setAttribute("aria-current", "location");
+        current = t.a;
+      });
+    update();
+  }
+  spy();
+</script>

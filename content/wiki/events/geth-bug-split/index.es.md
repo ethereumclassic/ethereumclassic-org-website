@@ -1,0 +1,10 @@
+---
+title: Un fallo de Geth divide la cadena de ETC
+summary: El 2021-09-03, el fallo de consenso de go-ethereum que había dividido Ethereum una semana antes dividió Ethereum Classic y dejó en la cadena equivocada a los nodos Core-Geth v1.12.0 sin parchear y alrededor del 20% del hashrate.
+caption: El exploit de Geth deja a los nodos sin parchear en una cadena minoritaria.
+translation: machine
+---
+
+Un fallo de corrupción de memoria en la EVM de Geth, CVE-2021-39137, hacía que los nodos vulnerables calcularan una raíz de estado distinta para una transacción manipulada. Se explotó en Ethereum en el bloque 13107518, lo que separó una cadena minoritaria ([aviso de GitHub](https://github.com/advisories/GHSA-9856-9gg9-qcmq)) el 2021-08-27 ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)). [[core-geth]] publicó la corrección ese día en la v1.12.1, que «corrige una vulnerabilidad de seguridad crítica para todas las redes admitidas» ([Core-Geth](https://github.com/etclabscore/core-geth/releases/tag/v1.12.1)). Su pull request decía que el cambio «corrige el problema de la EVM que causó la división de la mainnet» ([Core-Geth](https://github.com/etclabscore/core-geth/pull/407)).
+
+El 2021-09-03, el exploit llegó a Ethereum Classic. [[stevan-lohja]] escribió que «se había caído ~20% del hashrate de la mainnet de ETC», que a su juicio correspondía a mineros y pools que seguían en Core-Geth v1.12.0 sin parchear. Los operadores de Core-Geth tuvieron que pasar a la v1.12.1 o posterior. Los operadores de Hyperledger Besu no, ya que «la vulnerabilidad es específica de las distribuciones de Go-Ethereum». [[blockscout]], Ethercluster y [[expedition-explorer]] se mantuvieron en la cadena correcta, y una actualización del artículo decía que la red «se recuperó en 48 horas desde que se desplegó el exploit de Geth» ([Stevan Lohja](https://medium.com/@stevanlohja/ethereum-classic-chain-split-announcement-sept-03-2021-e5168e752305)). La emisión diaria cayó a 20.3k ETC, la más baja en dos meses ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)).

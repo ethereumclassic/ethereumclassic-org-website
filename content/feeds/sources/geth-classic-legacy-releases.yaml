@@ -1,0 +1,5 @@
+title: Geth Classic releases
+kind: github-releases
+repo: ethereumproject/go-ethereum
+trusted: true
+enabled: false

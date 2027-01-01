@@ -1,0 +1,17 @@
+---
+
+import PeoplePage from "../../../components/wiki/PeoplePage.astro";
+import { localeItemPaths } from "../../../i18n/static-paths";
+import { peopleFilters } from "../../../links/people";
+
+export function getStaticPaths() {
+  return localeItemPaths(
+    () => [...peopleFilters],
+    (view) => ({ view }),
+  );
+}
+
+const { locale, item } = Astro.props;
+---
+
+<PeoplePage locale={locale} view={item} />

@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-19",
+  "pageViews": 135060,
+  "visitors": 18847,
+  "topPages": [
+    {
+      "path": "/news/tag/blog/",
+      "count": 89310
+    },
+    {
+      "path": "/",
+      "count": 4310
+    },
+    {
+      "path": "/blog/2026-10-15-run-your-own-etc-node-part-1-build-core-geth-from-source/",
+      "count": 701
+    },
+    {
+      "path": "/blog/2026-11-18-run-your-own-etc-node-part-3-download-the-core-geth-binary/",
+      "count": 698
+    },
+    {
+      "path": "/blog/2026-10-28-run-your-own-etc-node-part-2-run-core-geth-with-docker/",
+      "count": 693
+    },
+    {
+      "path": "/services/exchanges/",
+      "count": 595
+    },
+    {
+      "path": "/news/",
+      "count": 591
+    },
+    {
+      "path": "/mining/",
+      "count": 438
+    },
+    {
+      "path": "/blog/2026-12-05-security-advisory-website-build-pipeline-incident/",
+      "count": 424
+    },
+    {
+      "path": "/vi/community/channels/",
+      "count": 403
+    },
+    {
+      "path": "/fr/community/channels/",
+      "count": 399
+    },
+    {
+      "path": "/zh/community/channels/",
+      "count": 396
+    },
+    {
+      "path": "/hi/community/channels/",
+      "count": 395
+    },
+    {
+      "path": "/he/community/channels/",
+      "count": 394
+    },
+    {
+      "path": "/zh-yue/community/channels/",
+      "count": 392
+    },
+    {
+      "path": "/ja/community/channels/",
+      "count": 391
+    },
+    {
+      "path": "/tr/community/channels/",
+      "count": 389
+    },
+    {
+      "path": "/nl/community/channels/",
+      "count": 389
+    },
+    {
+      "path": "/th/community/channels/",
+      "count": 388
+    },
+    {
+      "path": "/hr/community/channels/",
+      "count": 386
+    }
+  ],
+  "topReferrers": [
+    {
+      "referrer": "",
+      "count": 121008
+    },
+    {
+      "referrer": "ethereumclassic.org",
+      "count": 1170
+    },
+    {
+      "referrer": "etclabs.io",
+      "count": 233
+    },
+    {
+      "referrer": "google.com",
+      "count": 146
+    },
+    {
+      "referrer": "bing.com",
+      "count": 13
+    },
+    {
+      "referrer": "m.baidu.com",
+      "count": 12
+    },
+    {
+      "referrer": "t.co",
+      "count": 9
+    },
+    {
+      "referrer": "ledgerbrain.io",
+      "count": 6
+    },
+    {
+      "referrer": "guru99.com",
+      "count": 6
+    },
+    {
+      "referrer": "uniuit.com",
+      "count": 3
+    },
+    {
+      "referrer": "coingecko.com",
+      "count": 3
+    },
+    {
+      "referrer": "binance.com",
+      "count": 3
+    },
+    {
+      "referrer": "trademarketsnews.com",
+      "count": 2
+    },
+    {
+      "referrer": "etc.blockscout.com",
+      "count": 2
+    },
+    {
+      "referrer": "bitcointalk.org",
+      "count": 2
+    },
+    {
+      "referrer": "forbes.com",
+      "count": 2
+    },
+    {
+      "referrer": "evolutionboulders.com",
+      "count": 1
+    },
+    {
+      "referrer": "duckduckgo.com",
+      "count": 1
+    },
+    {
+      "referrer": "zz123.com",
+      "count": 1
+    },
+    {
+      "referrer": "cyberfishnews.com",
+      "count": 1
+    }
+  ],
+  "topMissing": [
+    {
+      "path": "/.well-known/security.txt",
+      "count": 121
+    },
+    {
+      "path": "/bug-bounty",
+      "count": 115
+    },
+    {
+      "path": "/security",
+      "count": 115
+    },
+    {
+      "path": "/security.txt",
+      "count": 115
+    },
+    {
+      "path": "/vulnerability-disclosure",
+      "count": 114
+    },
+    {
+      "path": "/bugbounty",
+      "count": 114
+    },
+    {
+      "path": "/responsible-disclosure",
+      "count": 114
+    },
+    {
+      "path": "/page-data/rss.xml/page-data.json",
+      "count": 96
+    },
+    {
+      "path": "/rss-blog.xml",
+      "count": 90
+    },
+    {
+      "path": "/robots.txt",
+      "count": 89
+    },
+    {
+      "path": "/rss-links.xml",
+      "count": 78
+    },
+    {
+      "path": "/zh/blog/2025-11-05-discord-migration",
+      "count": 42
+    },
+    {
+      "path": "/nl/blog/2024-06-25-why-you-should-mine-etc",
+      "count": 41
+    },
+    {
+      "path": "/de/blog/2023-02-09-ethereum-classic-course-8-ethereum-classics-monetary-policy",
+      "count": 41
+    },
+    {
+      "path": "/el/blog/2024-06-13-etc-proof-of-work-course-30-why-does-etc-have-value",
+      "count": 41
+    },
+    {
+      "path": "/ms/blog/2023-04-27-ethereum-classic-course-19-what-are-raw-private-keys-private-key-json-files-and-secret-passphrases",
+      "count": 41
+    },
+    {
+      "path": "/ko/blog/2023-06-08-ethereum-classic-course-25-what-are-erc-20-tokens",
+      "count": 39
+    },
+    {
+      "path": "/es/blog/2024-05-02-etc-roof-of-work-course-24-proof-of-work-is-not-voting",
+      "count": 39
+    },
+    {
+      "path": "/es/blog/2024-04-25-etc-proof-of-work-course-23-pow-security-model-and-ungovernance-explained",
+      "count": 39
+    },
+    {
+      "path": "/fr/blog/2017-02-10-proposal",
+      "count": 39
+    }
+  ],
+  "topCountries": [
+    {
+      "country": "US",
+      "count": 43252
+    },
+    {
+      "country": "DE",
+      "count": 22995
+    },
+    {
+      "country": "GB",
+      "count": 13892
+    },
+    {
+      "country": "AT",
+      "count": 12280
+    },
+    {
+      "country": "CA",
+      "count": 11381
+    },
+    {
+      "country": "CN",
+      "count": 7147
+    },
+    {
+      "country": "NL",
+      "count": 5889
+    },
+    {
+      "country": "SG",
+      "count": 2832
+    },
+    {
+      "country": "JP",
+      "count": 2634
+    },
+    {
+      "country": "VN",
+      "count": 1607
+    },
+    {
+      "country": "BR",
+      "count": 1359
+    },
+    {
+      "country": "CZ",
+      "count": 1300
+    },
+    {
+      "country": "BD",
+      "count": 865
+    },
+    {
+      "country": "UA",
+      "count": 714
+    },
+    {
+      "country": "FR",
+      "count": 501
+    },
+    {
+      "country": "MX",
+      "count": 477
+    },
+    {
+      "country": "ID",
+      "count": 454
+    },
+    {
+      "country": "FI",
+      "count": 407
+    },
+    {
+      "country": "RU",
+      "count": 382
+    },
+    {
+      "country": "IN",
+      "count": 225
+    },
+    {
+      "country": "IR",
+      "count": 218
+    },
+    {
+      "country": "PH",
+      "count": 213
+    },
+    {
+      "country": "TR",
+      "count": 212
+    },
+    {
+      "country": "CO",
+      "count": 199
+    },
+    {
+      "country": "AR",
+      "count": 183
+    },
+    {
+      "country": "TH",
+      "count": 162
+    },
+    {
+      "country": "HK",
+      "count": 138
+    },
+    {
+      "country": "MY",
+      "count": 130
+    },
+    {
+      "country": "MA",
+      "count": 126
+    },
+    {
+      "country": "ES",
+      "count": 124
+    },
+    {
+      "country": "VE",
+      "count": 103
+    },
+    {
+      "country": "IT",
+      "count": 93
+    },
+    {
+      "country": "BE",
+      "count": 92
+    },
+    {
+      "country": "SA",
+      "count": 92
+    },
+    {
+      "country": "SC",
+      "count": 88
+    },
+    {
+      "country": "KR",
+      "count": 87
+    },
+    {
+      "country": "AL",
+      "count": 79
+    },
+    {
+      "country": "PK",
+      "count": 77
+    },
+    {
+      "country": "IL",
+      "count": 76
+    },
+    {
+      "country": "ZA",
+      "count": 72
+    },
+    {
+      "country": "EC",
+      "count": 64
+    },
+    {
+      "country": "XK",
+      "count": 64
+    },
+    {
+      "country": "IE",
+      "count": 61
+    },
+    {
+      "country": "CL",
+      "count": 59
+    },
+    {
+      "country": "PE",
+      "count": 59
+    },
+    {
+      "country": "AU",
+      "count": 58
+    },
+    {
+      "country": "PA",
+      "count": 57
+    },
+    {
+      "country": "DO",
+      "count": 57
+    },
+    {
+      "country": "IQ",
+      "count": 56
+    },
+    {
+      "country": "UZ",
+      "count": 51
+    }
+  ],
+  "bandwidth": 12375383272
+}

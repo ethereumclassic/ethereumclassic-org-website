@@ -1,0 +1,71 @@
+/* A view-transition name may be on only one element of a page, or the browser drops the
+   transition. */
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  ::view-transition-old(site-header-bar),
+  ::view-transition-new(site-header-bar) {
+    block-size: 100%;
+    object-fit: none;
+    object-position: left center;
+  }
+
+  :root[dir="rtl"]::view-transition-old(site-header-bar),
+  :root[dir="rtl"]::view-transition-new(site-header-bar) {
+    object-position: right center;
+  }
+
+  ::view-transition-old(site-tools),
+  ::view-transition-new(site-tools) {
+    inline-size: auto;
+    block-size: auto;
+    inset-inline-end: 0;
+  }
+
+  ::view-transition-group(site-footer) {
+    animation: none;
+  }
+
+  ::view-transition {
+    background: var(--ink);
+  }
+
+  ::view-transition-old(root) {
+    animation: 90ms ease-in both motion-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 200ms cubic-bezier(0.2, 0, 0, 1) 90ms both motion-in;
+  }
+
+  ::view-transition-old(section-nav) {
+    animation: 90ms ease-in both motion-out;
+  }
+
+  ::view-transition-new(section-nav) {
+    animation: 120ms ease-out 90ms both motion-fade;
+  }
+
+  @keyframes motion-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motion-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes motion-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}

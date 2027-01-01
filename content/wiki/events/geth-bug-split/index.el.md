@@ -1,0 +1,11 @@
+---
+title: Σφάλμα του Geth διασπά την αλυσίδα ETC
+summary: Στις 2021-09-03 το σφάλμα συναίνεσης του go-ethereum που είχε διασπάσει το Ethereum μια εβδομάδα νωρίτερα διέσπασε το Ethereum Classic, αφήνοντας σε λάθος αλυσίδα τους κόμβους Core-Geth v1.12.0 που δεν είχαν διορθωθεί και περίπου το 20% του ρυθμού hash.
+aliases: [CVE-2021-39137]
+caption: Το exploit του Geth αφήνει σε μειοψηφική αλυσίδα τους κόμβους Core-Geth που δεν είχαν διορθωθεί.
+translation: machine
+---
+
+Ένα σφάλμα αλλοίωσης μνήμης στο EVM του Geth, το CVE-2021-39137, έκανε τους ευάλωτους κόμβους να υπολογίζουν διαφορετικό state root για μια ειδικά κατασκευασμένη συναλλαγή. Έγινε αντικείμενο εκμετάλλευσης στο Ethereum στο μπλοκ 13107518, αποσχίζοντας μια μειοψηφική αλυσίδα ([σύσταση ασφαλείας στο GitHub](https://github.com/advisories/GHSA-9856-9gg9-qcmq)) στις 2021-08-27 ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)). Το [[core-geth]] κυκλοφόρησε τη διόρθωση την ίδια ημέρα με την έκδοση v1.12.1, η οποία «διορθώνει μια κρίσιμη ευπάθεια ασφαλείας για όλα τα υποστηριζόμενα δίκτυα» ([Core-Geth](https://github.com/etclabscore/core-geth/releases/tag/v1.12.1)). Το pull request της ανέφερε ότι η αλλαγή «διορθώνει το ζήτημα του EVM που προκάλεσε τη διάσπαση στο mainnet» ([Core-Geth](https://github.com/etclabscore/core-geth/pull/407)).
+
+Στις 2021-09-03 το exploit έφτασε στο Ethereum Classic. Ο [[stevan-lohja]] έγραψε ότι «περίπου το 20% του ρυθμού hash του mainnet του ETC είχε αποκοπεί», κάτι που απέδωσε σε εξορύκτες και pools που έτρεχαν το Core-Geth v1.12.0 χωρίς διόρθωση. Όσοι λειτουργούσαν Core-Geth έπρεπε να περάσουν στην v1.12.1 ή νεότερη. Όσοι λειτουργούσαν Hyperledger Besu όχι, αφού «η ευπάθεια αφορά αποκλειστικά τις διανομές του Go-Ethereum». Τα [[blockscout]], Ethercluster και [[expedition-explorer]] παρέμειναν στη σωστή αλυσίδα, και μια ενημέρωση της ανάρτησης ανέφερε ότι το δίκτυο «ανέκαμψε 48 ώρες μετά την εκδήλωση του exploit του Geth» ([Stevan Lohja](https://medium.com/@stevanlohja/ethereum-classic-chain-split-announcement-sept-03-2021-e5168e752305)). Η ημερήσια έκδοση νομισμάτων έπεσε στα 20,3k ETC, το χαμηλότερο επίπεδο σε δύο μήνες ([AMBCrypto](https://ambcrypto.com/after-ethereum-it-was-ethereum-classics-turn-to-survive-the-geth-exploit/)).

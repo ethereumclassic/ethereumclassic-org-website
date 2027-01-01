@@ -1,0 +1,12 @@
+---
+title: Η White Hat Group επιχειρεί να πουλήσει το ETC του DAO
+summary: Στις 2016-08-09 και 2016-08-10 η White Hat Group έστειλε περίπου 2,99 εκατομμύρια ETC που είχαν διασωθεί από το The DAO σε τέσσερα ανταλλακτήρια για ανταλλαγή με ETH, και τα Poloniex και Kraken πάγωσαν το μεγαλύτερο μέρος τους.
+caption: Οι white hats στέλνουν ETC του DAO σε ανταλλακτήρια, και τα περισσότερα παγώνουν.
+translation: machine
+---
+
+Η [[white-hat-group]] είχε μεταφέρει το υπόλοιπο ether του The DAO σε δικά της θυγατρικά DAO ([[white-hat-drain]]), και μετά τη διάσπαση της αλυσίδας ([[dao-fork]]) τα ίδια συμβόλαια κατείχαν ETC. Το White Hat DAO #78 κατείχε περίπου 7,2 εκατομμύρια ETC ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). Από τις 2016-08-09, χωρίς προηγούμενη δημόσια ανακοίνωση, περίπου 2.987.009 ETC έφυγαν από το multisig της ομάδας `0x1ac729d2db43103faf213cb9371d6b42ea7a830f` προς τα Poloniex, Kraken, Bittrex και Yunbi ([ethereumclassic.com](https://ethereumclassic.com/research/dao-fork)). Η Bity, ένα ελβετικό ανταλλακτήριο, τα έστειλε από τους επαληθευμένους λογαριασμούς της.
+
+Το Poloniex πάγωσε τις καταθέσεις πριν εκτελεστούν οι συναλλαγές του, ενώ το Kraken άφησε τις συναλλαγές να ξεκινήσουν και μετά μπλόκαρε τις αναλήψεις ([Bity](https://blog.bity.com/2016/08/13/the-white-hats-and-dao-wars-behind-the-scenes/)). Τα νομίσματα στα Bittrex και Yunbi πουλήθηκαν μαζί στην τιμή της αγοράς στις 06:00 UTC στις 2016-08-10 ([WhalePanda](https://medium.com/@WhalePanda/ethereum-chain-of-liars-thieves-b04aaa0762cb)). Η Bity υπολόγισε ότι μετατράπηκε περίπου το 14% των 7,2 εκατομμυρίων ETC.
+
+Η Bity έγραψε ότι ήταν «πεπεισμένη ότι η μετατροπή τουλάχιστον ενός σημαντικού μέρους του ETC σε ETH ήταν προς το συμφέρον των κατόχων DAO tokens», επικαλούμενη τον κίνδυνο επανάληψης, την έλλειψη εργαλείων για το ETC και τις απειλές για επιθέσεις 51%. Ο WhalePanda χαρακτήρισε τις πωλήσεις ξεφόρτωμα, μια προσπάθεια «να γκρεμιστεί η αγορά του ETC». Στις 2016-08-14 η Bity είπε ότι η ομάδα θα κατέβαλλε αντ' αυτού ETC στους κατόχους DAO tokens στο μπλοκ 1.919.999. Το Bitcoin Magazine ανέφερε ότι το 28% των κεφαλαίων της ομάδας βρισκόταν ακόμη στο Poloniex και το 16% στο Kraken όταν περίπου 4,1 εκατομμύρια ETC έγιναν διαθέσιμα για ανάληψη στις 2016-08-30 ([[dao-funds-unlock]]) ([Bitcoin Magazine](https://bitcoinmagazine.com/business/millions-of-dollars-worth-of-etc-may-soon-be-dumped-on-the-market-1472567361)).

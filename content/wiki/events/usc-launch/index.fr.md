@@ -1,0 +1,10 @@
+---
+title: Lancement de Classic USD sur ETC
+summary: Le 2024-05-09, Brale a lancé Classic USD (USC), émis avec EthereumClassic.com comme le premier stablecoin natif adossé à une monnaie fiduciaire sur Ethereum Classic.
+caption: Brale émet USC, premier stablecoin natif adossé au dollar sur ETC.
+translation: machine
+---
+
+[[brale-company|Brale]] a lancé [[classic-usd-usc-stablecoin|Classic USD (USC)]] le 2024-05-09, émis avec EthereumClassic.com comme « le premier stablecoin natif adossé à une monnaie fiduciaire sur Ethereum Classic ». Brale a indiqué que l’USC est garanti par des liquidités, des équivalents de trésorerie et des obligations à court terme du gouvernement américain, et [[chris-mercer]], cité dans l’article comme fondateur d’EthereumClassic.com, a précisé que chaque jeton est « remboursable à raison de 1 pour 1 en dollars américains ». Les entreprises américaines des États pris en charge pouvaient le frapper avec des USD, des USDC ou des USDP depuis un compte Brale, et il pouvait aussi être acheté avec des ETC sur [[etcswap|ETCswap]] ([Brale](https://brale.xyz/blog/introducing-classic-usd)). Le contrat du jeton avait été créé au bloc 19,674,708 le 2024-04-10 ([Blockscout](https://etc.blockscout.com/tx/0x5683fcfae55a07243668adea2c8224af9a586ae5519f2ff922a482c0c2111f51)).
+
+Un communiqué de presse daté de Des Moines, le 2024-05-14, présentait l’USC comme « le premier stablecoin réglementé du réseau EVM d’origine ». Mercer, désigné comme directeur général d’EthereumClassic.com, y déclarait que « Brale a pu intégrer la blockchain Ethereum Classic en quelques semaines et déployer l’USC en quelques heures après cette intégration », et que le déploiement natif « supprime le risque tiers lié aux actifs passés par un pont ». Ben Milne, directeur général de Brale, a déclaré que « ce type de mise en œuvre d’un stablecoin représente d’immenses possibilités pour les blockchains émergentes » ([PR Newswire](https://www.prnewswire.com/news-releases/brale-releases-support-for-ethereum-classic-and-usc-the-premier-regulated-stablecoin-on-the-ethereum-classic-network-302145157.html)).

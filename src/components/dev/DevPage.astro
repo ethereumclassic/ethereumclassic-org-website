@@ -1,0 +1,27 @@
+---
+
+import Page from "../../layouts/Page.astro";
+import PageHeader from "../ui/PageHeader.astro";
+import DevNav from "./DevNav.astro";
+import { type LabId, labs } from "./paths";
+
+interface Props {
+  current: LabId;
+  title: string;
+  dek: string;
+  shape?: "doc" | "wide" | "ultra";
+  compact?: boolean;
+}
+
+const { current, title, dek, shape = "ultra", compact = false } = Astro.props;
+const lab = labs.find((l) => l.id === current);
+---
+
+<Page shape={shape} title={`${title} · Dev · Ethereum Classic`} description={lab?.about ?? dek} locale="en" noindex trail={false}>
+  <Fragment slot="header">
+    <DevNav current={current} />
+    {compact ? <h1 class="sr-only">{title}</h1> : <PageHeader title={title} dek={dek} />}
+    <slot name="header" />
+  </Fragment>
+  <slot />
+</Page>

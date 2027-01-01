@@ -1,0 +1,5 @@
+title: Multi-Geth releases
+kind: github-releases
+repo: multi-geth/multi-geth
+trusted: true
+enabled: false

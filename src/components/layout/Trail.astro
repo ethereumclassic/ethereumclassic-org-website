@@ -1,0 +1,232 @@
+---
+
+import type { CSSProperties } from "react";
+import { fill } from "../../i18n/format";
+import { ui, uiTrail } from "../../i18n/ui";
+import { type TrailCrumb, type TrailItem, type TreeNav, trailCrumbs } from "../../layouts/tree-nav";
+import { anchored } from "../ui/Attribution";
+import { CategoryIcon } from "../ui/CategoryIcon";
+import { showCurrentTab, tabClass, tabItemClass, tabListClass } from "../ui/filter-tabs";
+import { ChevronRightIcon } from "../ui/Icons";
+import { Button, cx, focusRing, IconButton, linkNav, menuLink, Panel } from "../ui/primitives";
+
+interface Props {
+  nav: TreeNav;
+  row?: boolean;
+  locale: string;
+}
+
+const { nav, row = true, locale } = Astro.props;
+const t = ui(locale);
+const crumbs = trailCrumbs(nav, row);
+const middle = crumbs.length >= 3 ? crumbs.slice(1, -1) : [];
+const rowItems = row ? nav.row : [];
+
+const menuId = (i: number | "between") => `trail-menu-${i}`;
+const anchor = (id: string) => ({ anchorName: `--${id}` }) as CSSProperties;
+const anchoredTo = (id: string) => ({ positionAnchor: `--${id}` }) as CSSProperties;
+const opens = (id: string) => ({ popoverTarget: id }) as object;
+
+const crumbClass = "m-0 flex min-w-0 items-center";
+const stepClass = "mx-1 shrink-0 text-dim";
+const menuClass = cx("m-auto w-max max-w-[min(20rem,calc(100vw-2rem))] text-start", anchored);
+const menuList = "m-0 flex list-none flex-col p-0";
+const menuItemClass = cx(menuLink, "truncate");
+const menuItem = (item: TrailItem) => ({
+  class: menuItemClass,
+  "aria-current": item.current ? ("true" as const) : undefined,
+});
+const iconClass = "me-[0.5em] text-dim";
+const iconGap = "me-[0.5em] inline-block w-[1em]";
+const hasIcons = (items: readonly TrailItem[]) => items.some((item) => item.icon);
+const isMiddle = (crumb: TrailCrumb) => middle.includes(crumb);
+
+const subId = (i: number, n: number) => `trail-sub-${i}-${n}`;
+const subChevron =
+  "transition-transform group-data-open/sub:rotate-90 rtl:group-data-open/sub:-rotate-90 flyout:group-data-open/sub:rotate-0";
+---
+
+<nav
+  aria-label={t.breadcrumbs}
+  data-breadcrumbs
+  data-pagefind-ignore
+  class="mb-v-6 text-meta text-dim motion-safe:[view-transition-name:section-nav]"
+>
+  <ol class="m-0 flex min-h-control-sm list-none items-center p-0">
+    {
+      crumbs.map((crumb, i) => (
+        <>
+          <li data-crumb={crumb.key} class={cx(crumbClass, isMiddle(crumb) && "max-sm:hidden")}>
+            {i > 0 && <ChevronRightIcon className={stepClass} />}
+            {crumb.menu.length > 0 ? (
+              <>
+                <Button
+                  variant="nav"
+                  size="sm"
+                  data-crumb-menu=""
+                  aria-current={crumb.current ? "page" : undefined}
+                  className="min-w-0"
+                  style={anchor(menuId(i))}
+                  {...opens(menuId(i))}
+                >
+                  <bdi data-crumb-label class="truncate">{crumb.label}</bdi>
+                </Button>
+                <Panel variant="popover" native="auto" padding="sm" id={menuId(i)} data-crumb-list="" style={anchoredTo(menuId(i))} className={menuClass}>
+                  <ul class={menuList}>
+                    {crumb.menu.map((item, n) => {
+                      const sub = item.children ?? [];
+                      const controls = { "aria-expanded": "false", "aria-controls": subId(i, n) } as const;
+                      const mark = item.icon ? <CategoryIcon name={item.icon} className={iconClass} /> : hasIcons(crumb.menu) && <span aria-hidden="true" class={iconGap} />;
+                      return (
+                        <li
+                          data-crumb-own={n === 0 ? "" : undefined}
+                          data-crumb-item={sub.length > 0 ? "" : undefined}
+                          class={cx("group/sub m-0", n === 1 && "mt-v-1 border-t border-line pt-v-1")}
+                          style={sub.length > 0 ? anchor(subId(i, n)) : undefined}
+                        >
+                          {sub.length === 0 ? (
+                            item.href ? <a href={item.href} {...menuItem(item)}>{mark}{item.label}</a> : <span {...menuItem(item)}>{mark}{item.label}</span>
+                          ) : item.href ? (
+                            <div class="flex items-center">
+                              <a href={item.href} aria-current={item.current ? "true" : undefined} class={cx(menuItemClass, "min-w-0 flex-1")}>{mark}{item.label}</a>
+                              <IconButton variant="bare" size="sm" label={fill(uiTrail.under, { page: item.label })} data-crumb-sub="" {...controls}>
+                                <ChevronRightIcon className={subChevron} />
+                              </IconButton>
+                            </div>
+                          ) : (
+                            <div class="flex items-center">
+                              <span aria-current={item.current ? "true" : undefined} class={cx(menuItemClass, "min-w-0 flex-1")}>{mark}{item.label}</span>
+                              <IconButton variant="bare" size="sm" label={fill(uiTrail.under, { page: item.label })} data-crumb-sub="" {...controls}>
+                                <ChevronRightIcon className={subChevron} />
+                              </IconButton>
+                            </div>
+                          )}
+                          {sub.length > 0 && (
+                            <ul id={subId(i, n)} data-crumb-children class="trail-sub" style={anchoredTo(subId(i, n))}>
+                              {sub.map((child) => (
+                                <li class="m-0">
+                                  <a href={child.href} class={menuItemClass}>{child.icon ? <CategoryIcon name={child.icon} className={iconClass} /> : hasIcons(sub) && <span aria-hidden="true" class={iconGap} />}{child.label}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {crumb.more && (
+                    <p class="mt-v-1 mb-0 border-t border-line pt-v-1">
+                      <a href={crumb.more.href} data-crumb-more class={menuItemClass}>
+                        {fill(uiTrail.more, { parent: crumb.more.label })}
+                      </a>
+                    </p>
+                  )}
+                </Panel>
+              </>
+            ) : crumb.href && !crumb.current ? (
+              <a href={crumb.href} class={cx("truncate", linkNav, focusRing)}>
+                <bdi data-crumb-label>{crumb.label}</bdi>
+              </a>
+            ) : (
+              <span aria-current={crumb.current ? "page" : undefined} class={cx("truncate", crumb.current && "text-head")}>
+                <bdi data-crumb-label>{crumb.label}</bdi>
+              </span>
+            )}
+          </li>
+          {i === 0 && middle.length > 0 && (
+            <li data-crumb-between class={cx(crumbClass, "sm:hidden")}>
+              <ChevronRightIcon className={stepClass} />
+              <IconButton
+                variant="bare"
+                size="sm"
+                label={uiTrail.between}
+                style={anchor(menuId("between"))}
+                {...opens(menuId("between"))}
+              >
+                <span aria-hidden="true">…</span>
+              </IconButton>
+              <Panel variant="popover" native="auto" padding="sm" id={menuId("between")} data-crumb-list="" style={anchoredTo(menuId("between"))} className={menuClass}>
+                <ul class={menuList}>
+                  {middle.map((item) => (
+                    <li class="m-0">
+                      {item.href ? (
+                        <a href={item.href} class={menuItemClass}>{item.icon ? <CategoryIcon name={item.icon} className={iconClass} /> : hasIcons(middle) && <span aria-hidden="true" class={iconGap} />}{item.label}</a>
+                      ) : (
+                        <span class={menuItemClass}>{item.icon ? <CategoryIcon name={item.icon} className={iconClass} /> : hasIcons(middle) && <span aria-hidden="true" class={iconGap} />}{item.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            </li>
+          )}
+        </>
+      ))
+    }
+  </ol>
+  {
+    rowItems.length > 0 && (
+      <ul data-crumb-row aria-label={fill(uiTrail.row, { page: nav.title })} class={cx(tabListClass, "mt-v-1 mb-v-10")}>
+        {rowItems.map((tab) => (
+          <li class={tabItemClass}>
+            <a href={tab.href} data-section-tab={tab.key} aria-current={tab.current ? "page" : undefined} class={tabClass}>
+              {tab.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</nav>
+
+{rowItems.length > 0 && <script is:inline set:html={showCurrentTab} />}
+<script is:inline>
+  // aria-expanded is written by script, so a page without script carries no stale value.
+  (() => {
+    const flyout = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 40rem)");
+    for (const list of document.querySelectorAll("[data-crumb-list]")) {
+      const set = (open) => {
+        for (const button of document.querySelectorAll(`[popovertarget="${list.id}"]`)) {
+          button.setAttribute("aria-expanded", String(open));
+        }
+      };
+      const show = (item, open) => {
+        for (const other of list.querySelectorAll("[data-crumb-item]")) {
+          const on = other === item && open;
+          other.toggleAttribute("data-open", on);
+          other.querySelector("[data-crumb-sub]").setAttribute("aria-expanded", String(on));
+        }
+      };
+      set(false);
+      list.addEventListener("toggle", (event) => {
+        set(event.newState === "open");
+        show(null, false);
+      });
+      list.addEventListener("click", (event) => {
+        const item = event.target.closest("[data-crumb-sub]")?.closest("[data-crumb-item]");
+        if (item) show(item, !item.hasAttribute("data-open"));
+      });
+      list.addEventListener("mouseover", (event) => {
+        const open = list.querySelector("[data-open]");
+        if (open && flyout.matches && !open.contains(event.target) && event.target.closest("li")) {
+          show(null, false);
+        }
+      });
+      list.addEventListener("keydown", (event) => {
+        const item = event.target.closest("[data-crumb-item]");
+        if (!item) return;
+        const inside = event.target.closest("[data-crumb-children]");
+        const rtl = getComputedStyle(list).direction === "rtl";
+        const [forward, back] = rtl ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+        if (!inside && event.key === forward) {
+          show(item, true);
+          item.querySelector("[data-crumb-children] a").focus();
+        } else if (item.hasAttribute("data-open") && (event.key === "Escape" || (inside && event.key === back))) {
+          show(item, false);
+          item.querySelector("[data-crumb-sub]").focus();
+        } else return;
+        event.preventDefault();
+      });
+    }
+  })();
+</script>

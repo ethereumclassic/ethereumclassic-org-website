@@ -1,0 +1,105 @@
+---
+
+import type { ComponentProps } from "astro/types";
+import { fill } from "../../i18n/format";
+import { ui } from "../../i18n/ui";
+import { uiWiki } from "../../i18n/ui-wiki";
+import type { SeriesProps } from "../../layouts/entity-data";
+// biome-ignore lint/style/useImportType: the template renders Banners
+import Banners from "../banners/Banners.astro";
+import { ArrowOutIcon } from "../ui/Icons";
+import { PenGlyph } from "../ui/MetaGlyphs";
+import PageHeader from "../ui/PageHeader.astro";
+import { Button, Chip } from "../ui/primitives";
+import SeriesMeta from "../ui/SeriesMeta.astro";
+import UpdatedItem from "../ui/UpdatedItem.astro";
+import type { CreditProps } from "./items";
+
+interface Props {
+  locale: string;
+  title: string;
+  dek?: string;
+  fallback?: boolean;
+  essay?: boolean;
+  series?: SeriesProps;
+  credits: readonly CreditProps[];
+  updated?: string;
+  chip?: string;
+  authors?: readonly { title: string; url: string }[];
+  ecip?: string;
+  main?: { url: string; kind: string; label: string; app: boolean };
+  callPage?: string;
+  notices?: ComponentProps<typeof Banners>;
+}
+
+const p = Astro.props;
+const t = ui(p.locale);
+const w = uiWiki(p.locale);
+const people = p.credits.filter((c, i) => p.credits.findIndex((d) => d.name === c.name) === i);
+const editors =
+  people.length > 0
+    ? fill(w.editors[people.length === 1 ? 0 : 1], { n: people.length })
+    : undefined;
+const authors = p.authors ?? [];
+const hasActions = Boolean(p.ecip || p.main || p.callPage);
+---
+
+<PageHeader title={p.title} fallback={p.fallback} dek={p.dek} essay={p.essay} locale={p.locale}>
+  {p.series && !p.essay && <Fragment slot="series"><SeriesMeta series={p.series} locale={p.locale} /></Fragment>}
+  <Fragment slot="meta">
+    {p.series && p.essay && <SeriesMeta series={p.series} locale={p.locale} />}
+    {editors && <span data-editors class="inline-flex items-baseline gap-1"><PenGlyph />{editors}</span>}
+    {p.updated && <UpdatedItem data-last-updated="" label={t.entity.lastUpdated} date={p.updated} />}
+    {
+      p.chip && (
+        <Chip tone="caution" className="self-center">
+          {p.chip}
+        </Chip>
+      )
+    }
+    {
+      authors.length > 0 && (
+        <span data-byline>
+          {authors.map((a, i) => (
+            <>
+              {i > 0 && ", "}
+              <a href={a.url}>{a.title}</a>
+            </>
+          ))}
+        </span>
+      )
+    }
+  </Fragment>
+  {
+    hasActions && (
+      <Fragment slot="actions">
+        {
+          p.ecip && (
+            <Button as="a" variant="primary" size="md" href={p.ecip} rel="noopener" data-read-ecip="">
+              {w.readSource}
+              <ArrowOutIcon />
+            </Button>
+          )
+        }
+        {
+          p.main && (
+            <Button as="a" variant="primary" size="md" href={p.main.url} rel="noopener" data-main-link={p.main.kind} data-launch-app={p.main.app ? "" : undefined}>
+              {p.main.label}
+              <ArrowOutIcon />
+            </Button>
+          )
+        }
+        {
+          p.callPage && (
+            <Button as="a" variant="primary" size="md" href={p.callPage} rel="noopener" data-call-page="">
+              {w.callPage}
+              <ArrowOutIcon />
+            </Button>
+          )
+        }
+      </Fragment>
+    )
+  }
+  <slot />
+  {p.notices && <Banners {...p.notices} />}
+</PageHeader>

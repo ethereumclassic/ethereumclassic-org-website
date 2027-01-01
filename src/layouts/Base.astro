@@ -1,0 +1,180 @@
+---
+import { Font, fontData } from "astro:assets";
+import { knobsScript } from "../components/dev/knob-css";
+import Announcement from "../components/layout/Announcement.astro";
+import { siteChrome } from "../components/layout/chrome";
+import { Footer } from "../components/layout/Footer";
+import { Header } from "../components/layout/Header";
+import { keepPlaceScript } from "../components/layout/keep-place";
+import { LangMenu } from "../components/layout/LangMenu";
+import { progressScript } from "../components/layout/progress";
+import { ThemeToggle, themeScript } from "../components/layout/ThemeToggle";
+import { HeaderSearch } from "../components/search/HeaderSearch";
+import { buttonClass, cx } from "../components/ui/primitives";
+import type { JsonLd } from "../graph/jsonld";
+import { defaultLocale, enabledLocales, getLocale } from "../i18n/locales";
+import { isEnglishOnly, localizePath, showsEnglish } from "../i18n/paths";
+import { ui } from "../i18n/ui";
+import "../styles/global.css";
+import "../styles/motion.css";
+import type { OgImage } from "../og/paths";
+import { bodyFace, latinVariant } from "../styles/fonts";
+import { scriptFontsFor } from "../styles/script-fonts";
+import { announcement, announcementFor, dismissedScript } from "./announcement";
+import Head from "./Head.astro";
+import type { Crumb } from "./tree-nav";
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: string;
+  noindex?: boolean;
+  fallback?: boolean;
+  locales?: readonly string[];
+  crumbs?: Crumb[];
+  headerSearch?: boolean;
+  markdown?: string;
+  jsonld?: JsonLd;
+  ogImage?: OgImage;
+  ogType?: string;
+  page?: "landing";
+  section?: "explore" | "news";
+  shape?: "doc" | "essay" | "wide" | "narrow" | "ultra";
+}
+
+const { title, description, crumbs = [], headerSearch = true, page, shape } = Astro.props;
+const landing = page === "landing";
+const locale = getLocale(Astro.props.locale ?? Astro.currentLocale);
+const t = ui(locale.code);
+const scriptFonts = scriptFontsFor(locale.code, landing);
+const bodyLatin = fontData[bodyFace.cssVariable]?.[latinVariant(bodyFace.stylesheet)]?.src[0]?.url;
+const href = (path: string) => localizePath(path, locale.code);
+const englishOnly = isEnglishOnly(Astro.url.pathname);
+const fallback = showsEnglish({
+  locale: locale.code,
+  fallback: Astro.props.fallback === true,
+  pathname: Astro.url.pathname,
+  landing,
+});
+const own = englishOnly
+  ? [defaultLocale]
+  : (Astro.props.locales ?? enabledLocales.map((l) => l.code));
+const bar = announcementFor(announcement, { locale: locale.code, landing });
+const chrome = siteChrome({
+  locale: locale.code,
+  pathname: Astro.url.pathname,
+  noindex: Astro.props.noindex,
+  section: Astro.props.section,
+  dev: import.meta.env.DEV,
+  t,
+});
+---
+
+<!doctype html>
+<html lang={locale.hreflang} dir={locale.dir} data-page={page} class="has-[[data-search-dialog][open]]:overflow-hidden">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={themeScript} />
+    {import.meta.env.DEV && <script is:inline set:html={knobsScript} />}
+    {bar && <script is:inline set:html={dismissedScript(bar.id)} />}
+    <noscript><style is:inline set:html={"[data-theme-toggle]{display:none}"} /></noscript>
+    {/* The view-transition opt-in is inline because Chromium checks it before the stylesheet
+       applies. */}
+    <style is:inline set:html="@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}" />
+    <link rel="expect" href="#site-content" blocking="render" />
+    <Head
+      title={title}
+      description={description}
+      locale={locale}
+      siteName={t.siteName}
+      noindex={Astro.props.noindex}
+      fallback={fallback}
+      own={own}
+      crumbs={crumbs}
+      markdown={Astro.props.markdown}
+      jsonld={Astro.props.jsonld}
+      ogImage={Astro.props.ogImage}
+      ogType={Astro.props.ogType}
+      page={page}
+    />
+    {
+      // The body font is preloaded because a late swap shifts the layout (the fallback's
+      // metric match is Arial, which Android and Linux lack).
+      !landing && (
+        <>
+          {bodyLatin && <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />}
+          <Font cssVariable="--font-newsreader" />
+          <Font cssVariable="--font-red-hat-text" />
+          <Font cssVariable="--font-jetbrains-mono" />
+          <Font cssVariable="--font-poppins" />
+        </>
+      )
+    }
+    {
+      scriptFonts.map((cssVariable) => <Font cssVariable={cssVariable} />)
+    }
+    <slot name="head" />
+  </head>
+  <body data-page-shape={shape}>
+    <div
+      data-progress
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 z-progress h-strong origin-top-left bg-accent opacity-0 [box-shadow:0_0_10px_var(--color-accent),0_0_5px_var(--color-accent)] [transform:scaleX(0)] [view-transition-name:progress] data-[p=done]:[transform:none] data-[p=run]:opacity-100 data-[p=run]:[transform:scaleX(0.8)] motion-safe:data-[p=done]:[transition:transform_0.2s_ease-out,opacity_0.3s_ease_0.2s] motion-safe:data-[p=run]:[transition:transform_8s_cubic-bezier(0.08,0.7,0.2,1)] rtl:origin-top-right"
+    ></div>
+    <script is:inline set:html={progressScript} />
+    <script is:inline set:html={keepPlaceScript} />
+    <a
+      href="#site-content"
+      data-skip-link
+      class={cx(buttonClass("default", "md", true), "absolute start-2 -top-12 z-skip focus:top-2")}
+    >{t.skip}</a>
+    <Header
+      home={href("/")}
+      siteName={t.nav.home}
+      links={chrome.nav}
+      current={Astro.url.pathname}
+      navLabel={t.mainNav}
+      landing={landing}
+      menu={chrome.menu}
+    >
+      <Fragment slot="tools">
+        {
+          headerSearch ? (
+            <HeaderSearch client:idle {...chrome.search} />
+          ) : (
+            <HeaderSearch {...chrome.search} overlay={false} />
+          )
+        }
+        <ThemeToggle client:idle toLight={t.theme.toLight} toDark={t.theme.toDark} />
+        <LangMenu label={t.language} current={locale.code} options={chrome.languages} squeeze={!landing} />
+      </Fragment>
+      <Fragment slot="menuTools">
+        <ThemeToggle client:idle toLight={t.theme.toLight} toDark={t.theme.toDark} />
+      </Fragment>
+    </Header>
+    <div id="site-content" data-content class="w-full flex-1">
+      {
+        bar && (
+          <Announcement
+            announcement={bar}
+            label={t.chrome.announcement}
+            dismiss={t.chrome.dismissAnnouncement}
+            landing={landing}
+          />
+        )
+      }
+      <slot />
+    </div>
+    <Footer
+      home={href("/")}
+      siteName={t.nav.home}
+      netlify={t.footer.netlify}
+      groups={chrome.footer.groups}
+      social={chrome.footer.social}
+      signOff={t.footer.signOff}
+      disclaimer={t.footer.disclaimer}
+      landing={landing}
+    />
+  </body>
+</html>
