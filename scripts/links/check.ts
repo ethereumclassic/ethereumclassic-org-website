@@ -186,7 +186,9 @@ export function foldResults(
     if (!record || record.origin === "manual" || result.kind === "skip") continue;
     if (result.kind === "ok") {
       state.checks[url] = { failDays: [], lastOk: today };
-      if (record.status === "unknown" || record.status === "dead" || record.status === "blocked") {
+      // A parked domain answers too, so a dead link that a review pinned stays dead.
+      const revived = record.status === "dead" && !record.pinned;
+      if (revived || record.status === "unknown" || record.status === "blocked") {
         transitions.push({ url, from: record.status, to: "alive" });
       }
       continue;

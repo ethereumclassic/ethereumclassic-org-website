@@ -80,6 +80,7 @@ describe("daily check", () => {
       { url: "https://dies.example.net/", status: "alive" },
       { url: "https://wall.example.net/", status: "unknown" },
       { url: "https://back.example.net/", status: "dead", since: "2026-01-01" },
+      { url: "https://parked.example.net/", status: "dead", pinned: "2026-11-20" },
       { url: "https://rot.example.net/", status: "rotted" },
       { url: "https://pin.example.net/", status: "alive", origin: "manual" },
     );
@@ -99,6 +100,7 @@ describe("daily check", () => {
         ["https://wall.example.net/", wall],
         ["https://back.example.net/", { kind: "ok" }],
         ["https://rot.example.net/", { kind: "ok" }],
+        ["https://parked.example.net/", { kind: "ok" }],
         ["https://pin.example.net/", fail],
       ]),
     ).toEqual([{ url: "https://back.example.net/", from: "dead", to: "alive" }]);

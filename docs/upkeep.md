@@ -66,7 +66,7 @@ Every external link has a record in `content/data/archive/`. Content keeps the a
 - A link is `dead` after failing on three separate days. A bot wall makes it `blocked`, and it keeps its original link.
 - `rotted` means the address answers with something else. Only a person or an agent sets it, since an honest redesign looks the same to a script.
 - Captures are chosen by the date the link was cited. The newest capture of a dead domain is often a parking page.
-- A `pinned` capture was chosen by a review, and the automatic jobs leave it alone.
+- A `pinned` capture was chosen by a review, and the automatic jobs leave it alone. A dead link with a pin stays dead when its address answers again, since parked and sold domains answer too. Take the pin off to bring it back.
 
 ## Model Jobs
 
