@@ -30,7 +30,9 @@ import { uiNews } from "../../../i18n/ui-news";
 import { uiPages } from "../../../i18n/ui-pages";
 import { uiWiki } from "../../../i18n/ui-wiki";
 import { categoryBlocks } from "../../../layouts/categories";
+import { newsHref, newsStream, newsViews } from "../../../layouts/news-data";
 import Page from "../../../layouts/Page.astro";
+import { peopleCounts, peopleData, peopleHref } from "../../../layouts/people-data";
 import { commitHistoryUrl, recentChanges } from "../../../layouts/recent-changes";
 import { listedTree, siteTree } from "../../../layouts/site-tree";
 
@@ -49,7 +51,15 @@ const recent = await recentChanges(locale, 10);
 const n = (count: number) => formatCount(count, locale);
 const types = t.types as Record<string, [string, string]>;
 const tree = listedTree(await siteTree(locale));
-const categories = tree ? categoryBlocks(tree) : [];
+const listed = new Map<string, number>([
+  [peopleHref("all", locale), peopleCounts(await peopleData(locale)).all],
+  ...(await Promise.all(
+    newsViews.map(
+      async (view) => [newsHref(view, locale), (await newsStream(locale, view)).length] as const,
+    ),
+  )),
+]);
+const categories = tree ? categoryBlocks(tree, listed) : [];
 const section = "mt-section";
 const faqIcons = new Map(
   categories

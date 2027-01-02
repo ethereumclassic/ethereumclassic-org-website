@@ -93,7 +93,7 @@ export function Picture({
 const beside = "max-rail:float-start max-rail:me-4 max-rail:mb-v-2";
 const besideImage = cx(beside, "max-rail:w-1/3");
 const rowColumns =
-  "max-rail:grid max-rail:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] max-rail:gap-x-4";
+  "max-rail:grid max-rail:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] max-rail:gap-x-4 max-rail:[&>div:only-child]:col-span-full max-xs:[&>div:last-child:nth-child(odd)]:col-span-full";
 
 const afterChecklist =
   "[[data-infobox-group=trust]:has(dd)+&]:mt-v-3 [[data-infobox-group=trust]:has(dd)+&]:border-t [[data-infobox-group=trust]:has(dd)+&]:pt-v-3";

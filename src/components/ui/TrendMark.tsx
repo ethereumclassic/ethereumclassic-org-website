@@ -25,7 +25,7 @@ export function TrendMark({ trend, text, said, title, className, ...hooks }: Tre
       title={title}
       className={cx("whitespace-nowrap", trendClass[trend], className)}
     >
-      <span aria-hidden="true">
+      <span aria-hidden="true" dir="ltr">
         <TrendIcon trend={trend} /> {text}
       </span>
       <span data-visually-hidden="" className="sr-only">

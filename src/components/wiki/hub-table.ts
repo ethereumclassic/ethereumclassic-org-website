@@ -134,7 +134,7 @@ export function ecipTable(
     })),
     columns: [
       { key: "number", label: t.types.ecip[0], nowrap: true },
-      { key: "name", label: uiWiki(locale).columns.name },
+      { key: "name", label: uiWiki(locale).columns.name, class: "min-w-56" },
       { key: "status", label: t.infobox.ecipStatus, nowrap: true },
       { key: "type", label: t.infobox.ecipType, nowrap: true },
       { key: "created", label: t.infobox.created, nowrap: true },

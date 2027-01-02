@@ -38,8 +38,14 @@ function dropAttr(tag: string, name: string): string {
   return tag.replace(new RegExp(`\\s${name}\\s*=\\s*(?:"[^"]*"|'[^']*')`, "i"), "");
 }
 
-const mark = (text: string) =>
-  `<small class="archive-mark" data-pagefind-ignore>(${escapeText(text)})</small>`;
+const mark = (text: string, tone = "") =>
+  `<small class="archive-mark whitespace-nowrap${tone}" data-pagefind-ignore>(${escapeText(text)})</small>`;
+
+/** A tile is one link, so its mark goes inside, where the tile's border is. */
+function marked(anchor: string, text: string): string {
+  if (!/\sdata-row-title\b/.test(anchor)) return `${anchor} ${mark(text)}`;
+  return anchor.replace(/<\/a\s*>$/i, (end) => ` ${mark(text, " text-meta text-dim")}${end}`);
+}
 
 const anchorPattern = /<a\b[^>]*>[\s\S]*?<\/a\s*>/gi;
 
@@ -83,12 +89,12 @@ function rewriteAnchors(
       if (inSources) counts.sources++;
       else counts.swapped++;
       const swapped = swapAnchor(anchor, href, record, t);
-      if (!inSources) return `${swapped} ${mark(archivedLabel(t, record))}`;
+      if (!inSources) return marked(swapped, archivedLabel(t, record));
       return `${swapped} ${mark(archivedLabel(t, record))} <a href="${escapeHtml(href)}" rel="noopener" data-archive-link class="archive-link">${escapeText(t.archive.original)}</a>`;
     }
     if (marksDead(record)) {
       counts.dead++;
-      return `${anchor} ${mark(t.archive.dead)}`;
+      return marked(anchor, t.archive.dead);
     }
     if (inSources && record.snapshot) {
       counts.sources++;
@@ -135,7 +141,7 @@ function rewriteVideos(html: string, lookup: Lookup, t: Ui, counts: RewriteCount
  */
 export function undoRewrite(html: string): string {
   return html
-    .replace(/ <small class="archive-mark" data-pagefind-ignore>[^<]*<\/small>/g, "")
+    .replace(/ <small class="archive-mark[^"]*" data-pagefind-ignore>[^<]*<\/small>/g, "")
     .replace(/<p class="video-unavailable" data-pagefind-ignore>[\s\S]*?<\/p>/g, "")
     .replace(/ <a\b[^>]*\sdata-archive-link\b[^>]*>[^<]*<\/a>/g, "")
     .replace(/<a\b[^>]*\sdata-original="[^"]*"[^>]*>/gi, (tag) => {

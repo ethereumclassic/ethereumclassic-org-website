@@ -9,6 +9,7 @@ import type { Records } from "../../scripts/links/lib/records";
 import { emptyState } from "../../scripts/links/lib/state";
 import { scanSite, syncRecords } from "../../scripts/links/scan";
 import { answered } from "../../scripts/links/weekly";
+import { ui } from "../../src/i18n/ui";
 import {
   type ArchiveRecord,
   archiveFile,
@@ -17,6 +18,7 @@ import {
   readArchive,
 } from "../../src/links/archive";
 import { editUrl } from "../../src/links/repo";
+import { rewriteHtml, undoRewrite } from "../../src/links/rewrite";
 import { workDir } from "./helpers";
 
 const slock = "https://blog.slock.it/hard-fork-specification-24b889e70703";
@@ -189,4 +191,18 @@ describe("reading the live site", () => {
       expect(answered(now, path)).toBe(true);
     expect(answered(now, "/nowhere/")).toBe(false);
   });
+});
+
+test("an archived link is marked after it, and a tile inside its border", () => {
+  const snapshot = "https://web.archive.org/web/20220522153326/https://gone.example.net/";
+  const records = recordsOf({ url: "https://gone.example.net/", status: "dead", snapshot });
+  const rewrite = (html: string) => rewriteHtml(html, (url) => records.get(url), ui("en")).html;
+  const inline = `<p>See <a href="https://gone.example.net/">this</a>.</p>`;
+  const tile = `<li><a href="https://gone.example.net/"><span data-row-title="">Gone</span></a></li>`;
+  expect(rewrite(inline)).toMatch(/<\/a> <small class="archive-mark[^>]*>\(archived 2022-05-22\)/);
+  expect(rewrite(tile)).toMatch(/<small class="archive-mark[^>]*>[^<]*<\/small><\/a><\/li>$/);
+  for (const html of [inline, tile]) {
+    expect(undoRewrite(rewrite(html))).toBe(html);
+    expect(rewrite(rewrite(html))).toBe(rewrite(html));
+  }
 });

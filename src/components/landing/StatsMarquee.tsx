@@ -100,6 +100,7 @@ function Figure({
     >
       <span className={cx("mq-label", figureLabel)}>{item.label}</span>{" "}
       <data
+        dir="auto"
         className={`mq-value font-medium ${figure.stale ? "text-dim" : "text-head"}`}
         value={String(figure.value)}
       >

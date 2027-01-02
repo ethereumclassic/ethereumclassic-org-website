@@ -212,7 +212,7 @@
   }
 
   table {
-    @apply block w-full border-separate border-spacing-0 overflow-x-auto inset-frame text-ui sm:table sm:overflow-hidden;
+    @apply block w-full border-separate border-spacing-0 overflow-x-auto inset-frame text-ui max-sm:scroll-shade sm:table sm:overflow-hidden;
   }
 
   table > tbody:first-child > tr:first-child > :is(th, td) {

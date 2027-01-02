@@ -95,7 +95,6 @@ export function NetworkSection({
         </h2>
         <Attribution
           icon
-          note={fill(strings.releasesText, { client })}
           time={view.figure.fetchedAt}
           timeText={formatTime(view.figure.fetchedAt, locale)}
           sources={sources}
@@ -189,15 +188,26 @@ export function NetworkSection({
 
         {view.releases.length > 0 ? (
           <div data-network-releases="">
-            <Heading level={3} id="releases" className="mb-v-4">
-              {links.releasesOf?.href ? (
-                <a href={links.releasesOf.href} className={linkTitle}>
-                  {fill(strings.releasesHeading, { client })}
-                </a>
-              ) : (
-                fill(strings.releasesHeading, { client })
-              )}
-            </Heading>
+            <div className="mb-v-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-v-2">
+              <Heading level={3} id="releases" className="m-0">
+                {links.releasesOf?.href ? (
+                  <a href={links.releasesOf.href} className={linkTitle}>
+                    {fill(strings.releasesHeading, { client })}
+                  </a>
+                ) : (
+                  fill(strings.releasesHeading, { client })
+                )}
+              </Heading>
+              <Attribution
+                icon
+                note={fill(strings.releasesText, { client })}
+                time={view.figure.fetchedAt}
+                timeText={formatTime(view.figure.fetchedAt, locale)}
+                sources={sources}
+                words={words}
+                stale={view.figure.stale}
+              />
+            </div>
             <ul className="m-0 list-none p-0">
               {view.releases.map((r) => (
                 <li
