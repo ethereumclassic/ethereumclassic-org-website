@@ -177,7 +177,7 @@ export async function main(argv: string[]): Promise<void> {
           { length: 10 },
           () => new Polite({ gapMs: 300, retries: 1, timeoutMs: 15_000 }),
         ),
-        wayback: new Polite({ gapMs: 1500 }),
+        wayback: new Polite({ gapMs: 1500, retries: 1, timeoutMs: 15_000, maxWaitMs: 30_000 }),
         github: new Polite({ gapMs: 1000, retries: 1 }),
         slice: number(values.slice, 150),
         notFoundFile: values["not-found"],

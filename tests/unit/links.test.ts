@@ -8,7 +8,7 @@ import { Polite } from "../../scripts/links/lib/http";
 import type { Records } from "../../scripts/links/lib/records";
 import { emptyState } from "../../scripts/links/lib/state";
 import { scanSite, syncRecords } from "../../scripts/links/scan";
-import { answered } from "../../scripts/links/weekly";
+import { answered, weeklyPass } from "../../scripts/links/weekly";
 import { ui } from "../../src/i18n/ui";
 import {
   type ArchiveRecord,
@@ -205,4 +205,36 @@ test("an archived link is marked after it, and a tile inside its border", () => 
     expect(undoRewrite(rewrite(html))).toBe(html);
     expect(rewrite(rewrite(html))).toBe(rewrite(html));
   }
+});
+
+test("the weekly pass stops asking a Wayback Machine that refuses, and still looks at every link", async () => {
+  const root = await workDir("links-weekly-");
+  const urls = Array.from({ length: 12 }, (_, i) => `https://site${i}.example.net/`);
+  const records = recordsOf(
+    ...urls.map((url) => ({
+      url,
+      status: "alive" as const,
+      snapshot: `https://web.archive.org/web/20220522153326/${url}`,
+    })),
+  );
+  const answering = (status: number) =>
+    new Polite({
+      gapMs: 0,
+      retries: 0,
+      fetch: (async () => new Response("<title>Mining</title>", { status })) as typeof fetch,
+    });
+  const wayback = answering(429);
+  const proposals = await weeklyPass({
+    contentRoot: root,
+    pages: [],
+    publicDir: root,
+    records,
+    today: "2027-01-02",
+    web: [answering(200)],
+    wayback,
+    github: answering(404),
+    slice: 150,
+  });
+  expect(proposals.looked).toBe(12);
+  expect(wayback.sent).toBe(3);
 });

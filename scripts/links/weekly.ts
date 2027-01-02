@@ -122,6 +122,9 @@ async function githubRename(http: Polite, url: string): Promise<string | undefin
   return `https://github.com/${data.full_name}${m[3] ?? ""}`;
 }
 
+/** The Wayback Machine limits a run by address, and waiting it out took the job past its hour. */
+const refusals = 3;
+
 export function isoWeek(day: string): number {
   const d = new Date(`${day}T00:00:00Z`);
   const thursday = new Date(d);
@@ -228,6 +231,7 @@ export async function weeklyPass(options: {
     redirects: [],
   };
   let githubAsked = 0;
+  let refused = 0;
   const look = async (record: ArchiveRecord, web: Polite): Promise<void> => {
     out.looked++;
     if (record.status === "dead" && !record.snapshot) {
@@ -278,9 +282,25 @@ export async function weeklyPass(options: {
         });
         return;
       }
-      if (page.status >= 200 && page.status < 300 && record.snapshot && record.status === "alive") {
+      if (
+        page.status >= 200 &&
+        page.status < 300 &&
+        record.snapshot &&
+        record.status === "alive" &&
+        refused < refusals
+      ) {
         const raw = record.snapshot.replace(/\/web\/(\d{14})\//, "/web/$1id_/");
-        const then = await options.wayback.get(raw);
+        const then = await options.wayback.get(raw).catch(() => undefined);
+        if (!then) {
+          refused++;
+          if (refused === refusals) {
+            options.log?.(
+              "weekly: the Wayback Machine does not answer, the other titles are not compared",
+            );
+          }
+          return;
+        }
+        refused = 0;
         const thenTitle = then.ok ? titleOf((await then.text()).slice(0, 200_000)) : "";
         const nowTitle = titleOf(page.body);
         if (thenTitle && nowTitle && titleLikeness(thenTitle, nowTitle) < 0.2) {
