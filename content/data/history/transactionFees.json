@@ -2,7 +2,7 @@
   "series": "transactionFees",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "The fees of every transaction in each UTC day added up, in ETC. Days on which Blockscout's count of blocks differs from the chain's are left out.",
-  "updated": "2027-01-02T04:30:39.647Z",
+  "updated": "2027-01-02T12:37:37.179Z",
   "days": [
     ["2015-07-30",0],
     ["2015-07-31",0],
@@ -4051,6 +4051,6 @@
     ["2026-12-29",7.42411572],
     ["2026-12-30",5.31453776],
     ["2026-12-31",6.59741913],
-    ["2027-01-01",0.73209989]
+    ["2027-01-01",9.96871649]
   ]
 }

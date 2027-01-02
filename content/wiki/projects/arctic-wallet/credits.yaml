@@ -1,0 +1,2 @@
+- { name: Claude Opus 5.6, role: editor, from: 2027-01-02, to: 2027-01-02, edits: 1, origin: pr, hash: ece0c1 }
+- { person: istora-mandiri, role: editor, from: 2027-01-02, to: 2027-01-02, edits: 1, origin: pr, hash: 9d075a }
