@@ -3,7 +3,7 @@ title: Philippines
 status: draft
 categories: [channel]
 links:
-  - {kind: x, url: https://twitter.com/ETC_Philippines}
+  - {kind: x, url: https://x.com/ETC_Philippines}
 lifecycle:
   status: retired
   since: 2022-09-17
