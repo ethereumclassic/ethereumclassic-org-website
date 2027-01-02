@@ -5,7 +5,7 @@ status: draft
 categories: [dapp]
 links:
   - {kind: app, url: https://etczunks.com}
-  - {kind: x, url: https://twitter.com/etczunks}
+  - {kind: x, url: https://x.com/etczunks}
   - {kind: explorer, url: https://etc.blockscout.com/token/0x28cdE342AC623C1aC3Ba25D0A22fCa385911b57C, label: Token on Blockscout}
 trust:
   verifiedContracts: ["0x28cdE342AC623C1aC3Ba25D0A22fCa385911b57C"]

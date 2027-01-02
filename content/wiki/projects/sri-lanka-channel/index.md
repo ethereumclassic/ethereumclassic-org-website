@@ -3,7 +3,7 @@ title: Sri Lanka
 status: draft
 categories: [channel]
 links:
-  - {kind: x, url: https://twitter.com/etcSriLanka}
+  - {kind: x, url: https://x.com/etcSriLanka}
 lifecycle:
   status: retired
   since: 2022-09-17

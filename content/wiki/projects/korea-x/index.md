@@ -3,7 +3,7 @@ title: Korea (X)
 status: stub
 categories: [channel]
 links:
-  - {kind: x, url: https://twitter.com/ethclassic_kor}
+  - {kind: x, url: https://x.com/ethclassic_kor}
 lifecycle:
   status: retired
   note: The account no longer exists on X
