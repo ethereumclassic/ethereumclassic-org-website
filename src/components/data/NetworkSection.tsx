@@ -143,7 +143,7 @@ export function NetworkSection({
 
       <div className="mt-v-12 grid gap-x-10 gap-v-10 md:grid-cols-2 md:gap-x-8 md:gap-v-8">
         <div data-network-clients="">
-          <Heading level={3} id="clients" className="mb-v-4">
+          <Heading level={3} id="clients" className="mt-0 mb-v-4">
             {strings.clientsHeading}
           </Heading>
           <div className="flex h-3 gap-0.5" aria-hidden="true">
@@ -188,26 +188,15 @@ export function NetworkSection({
 
         {view.releases.length > 0 ? (
           <div data-network-releases="">
-            <div className="mb-v-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-v-2">
-              <Heading level={3} id="releases" className="m-0">
-                {links.releasesOf?.href ? (
-                  <a href={links.releasesOf.href} className={linkTitle}>
-                    {fill(strings.releasesHeading, { client })}
-                  </a>
-                ) : (
-                  fill(strings.releasesHeading, { client })
-                )}
-              </Heading>
-              <Attribution
-                icon
-                note={fill(strings.releasesText, { client })}
-                time={view.figure.fetchedAt}
-                timeText={formatTime(view.figure.fetchedAt, locale)}
-                sources={sources}
-                words={words}
-                stale={view.figure.stale}
-              />
-            </div>
+            <Heading level={3} id="releases" className="mt-0 mb-v-4">
+              {links.releasesOf?.href ? (
+                <a href={links.releasesOf.href} className={linkTitle}>
+                  {fill(strings.releasesHeading, { client })}
+                </a>
+              ) : (
+                fill(strings.releasesHeading, { client })
+              )}
+            </Heading>
             <ul className="m-0 list-none p-0">
               {view.releases.map((r) => (
                 <li
@@ -242,6 +231,15 @@ export function NetworkSection({
                 </li>
               ))}
             </ul>
+            <Attribution
+              className="mt-v-3"
+              note={fill(strings.releasesText, { client })}
+              time={view.figure.fetchedAt}
+              timeText={formatTime(view.figure.fetchedAt, locale)}
+              sources={sources}
+              words={words}
+              stale={view.figure.stale}
+            />
           </div>
         ) : null}
       </div>

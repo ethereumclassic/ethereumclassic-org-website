@@ -241,8 +241,8 @@ export function figureTitle(
 
 export const BREAKDOWN_SEPARATOR = " · ";
 
-export function breakdownEntries(breakdown: Record<string, number>, locale = "en") {
-  const total = Object.values(breakdown).reduce((sum, count) => sum + count, 0);
+/** The total is the figure itself, since a breakdown leaves out the nodes of unknown software. */
+export function breakdownEntries(breakdown: Record<string, number>, total: number, locale = "en") {
   const percent = (digits: number) =>
     new Intl.NumberFormat(intlLocale(locale), { style: "percent", maximumFractionDigits: digits });
   return Object.entries(knownBreakdown(breakdown))
@@ -257,10 +257,11 @@ export function breakdownEntries(breakdown: Record<string, number>, locale = "en
 
 export function formatBreakdown(
   breakdown: Record<string, number>,
+  total: number,
   locale = "en",
   separator = BREAKDOWN_SEPARATOR,
 ): string {
-  return breakdownEntries(breakdown, locale)
+  return breakdownEntries(breakdown, total, locale)
     .map(({ name, share }) => `${name} ${share}`)
     .join(separator);
 }

@@ -40,6 +40,7 @@ export function VictoryDay({ snapshot, locale, strings, words, attribution, hist
     day: "numeric",
     month: "short",
     year: "numeric",
+    calendar: "gregory",
     timeZone: "UTC",
   });
   const hashes = (n: number) =>

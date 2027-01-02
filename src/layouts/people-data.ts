@@ -159,6 +159,11 @@ export const authors = (data: PeopleData, locale: string): PersonEntry[] =>
 export const roleHolders = (data: PeopleData): PersonEntry[] =>
   data.people.filter((p) => p.roles.length > 0);
 
+/** The number the People page shows, for the lists that link to it. */
+export async function listedPeople(locale: string): Promise<[href: string, count: number]> {
+  return [peopleHref("all", locale), peopleCounts(await peopleData(locale)).all];
+}
+
 export function peopleCounts(data: PeopleData): Record<PeopleView, number> {
   return {
     all: data.people.length,

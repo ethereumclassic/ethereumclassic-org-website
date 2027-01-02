@@ -125,21 +125,23 @@ function Figure({
       ) : null}
       {figure.breakdown ? (
         <span className="mq-extra text-copy">
-          {breakdownEntries(figure.breakdown, locale).map(({ client, name, count, share }) => {
-            const entry = now === undefined ? undefined : shownEntryChange(figure, client, now);
-            return (
-              <span key={client} data-client={client} title={count}>
-                {separator}
-                {name} {share}
-                {entry ? (
-                  <>
-                    {" "}
-                    <Change change={entry} words={words} locale={locale} />
-                  </>
-                ) : null}
-              </span>
-            );
-          })}
+          {breakdownEntries(figure.breakdown, figure.value, locale).map(
+            ({ client, name, count, share }) => {
+              const entry = now === undefined ? undefined : shownEntryChange(figure, client, now);
+              return (
+                <span key={client} data-client={client} title={count}>
+                  {separator}
+                  {name} {share}
+                  {entry ? (
+                    <>
+                      {" "}
+                      <Change change={entry} words={words} locale={locale} />
+                    </>
+                  ) : null}
+                </span>
+              );
+            },
+          )}
         </span>
       ) : null}
     </li>

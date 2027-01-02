@@ -32,6 +32,7 @@ import {
 } from "./entity-data";
 import { type HubData, hubProps } from "./hub-data";
 import { newsStream, newsTags, newsViews, nextCall, videoNeighbours } from "./news-data";
+import { listedPeople } from "./people-data";
 import { siteTree } from "./site-tree";
 import { railLinks, routeOfPath, treeNav } from "./tree-nav";
 
@@ -54,7 +55,10 @@ function own(item: QueryItem) {
 async function navOf(item: QueryItem, locale: string) {
   const tree = await siteTree(locale);
   const route = routeOfPath(item.url ?? "", unlocalizePath);
-  return [treeNav(tree, route) ?? null, railLinks(tree, route) ?? null];
+  return [
+    treeNav(tree, route) ?? null,
+    railLinks(tree, route, new Map([await listedPeople(locale)])) ?? null,
+  ];
 }
 
 const ids = (value: unknown): string[] =>

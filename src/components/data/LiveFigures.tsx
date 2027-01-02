@@ -237,9 +237,11 @@ export function LiveFigures({
                 meter={meterOf(key, doc)}
                 trends={trends}
               />
-              {breakdown && figure.breakdown && formatBreakdown(figure.breakdown, locale) ? (
+              {breakdown &&
+              figure.breakdown &&
+              formatBreakdown(figure.breakdown, figure.value, locale) ? (
                 <div className="mt-v-2 text-meta text-copy">
-                  {formatBreakdown(figure.breakdown, locale)}
+                  {formatBreakdown(figure.breakdown, figure.value, locale)}
                 </div>
               ) : null}
               <Attribution

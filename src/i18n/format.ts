@@ -10,6 +10,7 @@ export function formatDay(day: string, locale: string): string {
     year: "numeric",
     month: "long",
     day: "numeric",
+    calendar: "gregory",
     timeZone: "UTC",
   }).format(at(day));
 }
@@ -19,6 +20,7 @@ export function formatMonth(month: string, locale: string): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {
     year: "numeric",
     month: "long",
+    calendar: "gregory",
     timeZone: "UTC",
   }).format(at(`${month}-01`));
 }

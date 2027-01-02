@@ -32,7 +32,7 @@ import { uiWiki } from "../../../i18n/ui-wiki";
 import { categoryBlocks } from "../../../layouts/categories";
 import { newsHref, newsStream, newsViews } from "../../../layouts/news-data";
 import Page from "../../../layouts/Page.astro";
-import { peopleCounts, peopleData, peopleHref } from "../../../layouts/people-data";
+import { listedPeople } from "../../../layouts/people-data";
 import { commitHistoryUrl, recentChanges } from "../../../layouts/recent-changes";
 import { listedTree, siteTree } from "../../../layouts/site-tree";
 
@@ -52,7 +52,7 @@ const n = (count: number) => formatCount(count, locale);
 const types = t.types as Record<string, [string, string]>;
 const tree = listedTree(await siteTree(locale));
 const listed = new Map<string, number>([
-  [peopleHref("all", locale), peopleCounts(await peopleData(locale)).all],
+  await listedPeople(locale),
   ...(await Promise.all(
     newsViews.map(
       async (view) => [newsHref(view, locale), (await newsStream(locale, view)).length] as const,

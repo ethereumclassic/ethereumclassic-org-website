@@ -9,6 +9,7 @@ import { getLocale } from "../i18n/locales";
 import { showsEnglish, unlocalizePath } from "../i18n/paths";
 // biome-ignore lint/style/useImportType: the template renders Base
 import Base from "./Base.astro";
+import { listedPeople } from "./people-data";
 import { siteTree } from "./site-tree";
 import { railLinks, routeOfPath, treeNav } from "./tree-nav";
 
@@ -54,7 +55,7 @@ const hasRail =
   (shape === "doc" || shape === "essay" || (shape === "wide" && wideRail));
 const low =
   siblingRail && !hasRail && (shape === "doc" || shape === "essay" || shape === "wide")
-    ? railLinks(tree, route)
+    ? railLinks(tree, route, new Map([await listedPeople(locale.code)]))
     : undefined;
 const mainClass = cx("pt-v-8 pb-v-16", containerClass(shape === "ultra" ? "ultra" : "page"));
 

@@ -118,7 +118,11 @@ export function Results({
         ))}
       </Presence>
       {partial && moreHref !== null ? (
-        <p data-search-more="" className="mt-v-6 mb-0">
+        <p
+          data-search-more=""
+          className="mt-v-6 mb-0 flex flex-wrap items-baseline gap-x-4 gap-v-2"
+        >
+          <span className="text-small text-dim">{count}</span>
           {moreHref ? (
             <a href={moreHref} rel="next" className={buttonClass("text", "md")}>
               {strings.more}

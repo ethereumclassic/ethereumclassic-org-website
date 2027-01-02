@@ -26,6 +26,7 @@ const tn = uiNews(locale);
 const f = tn.feeds;
 const site = String(Astro.site ?? "https://ethereumclassic.org/");
 const full = (path: string) => new URL(path, site).href;
+const lineBreakBeforeFile = /(?<=\/)(?=[^/]+$)/;
 const others = enabledLocales.filter((l) => l.code !== locale);
 ---
 
@@ -47,15 +48,15 @@ const others = enabledLocales.filter((l) => l.code !== locale);
           </Square>
           <span slot="aside">
             <span class="sr-only">{f.address} </span>
-            <span data-feed-url class="font-mono wrap-anywhere" dir="ltr">{full(feedPath(locale, view))}</span>
+            <span data-feed-url class="font-mono wrap-anywhere" dir="ltr">{full(feedPath(locale, view)).split(lineBreakBeforeFile).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</span>
           </span>
           <details class="mt-v-2 text-small">
             <FoldSummary label={f.languages} />
-            <ul class="mt-v-3 mb-0 grid list-none gap-x-6 gap-v-1.5 p-0 lg:grid-cols-2">
+            <ul class="mt-v-3 mb-0 grid list-none gap-v-1.5 p-0">
               {others.map((l) => (
-                <li class="m-0 flex min-w-0 items-baseline justify-between gap-3">
-                  <span lang={l.hreflang} dir={l.dir}>{l.name}</span>
-                  <a href={feedPath(l.code, view)} class="truncate font-mono text-meta" dir="ltr">{feedPath(l.code, view)}</a>
+                <li class="m-0 flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span lang={l.hreflang} dir={l.dir} class="whitespace-nowrap">{l.name}</span>
+                  <a href={feedPath(l.code, view)} class="font-mono text-meta" dir="ltr">{feedPath(l.code, view)}</a>
                 </li>
               ))}
             </ul>

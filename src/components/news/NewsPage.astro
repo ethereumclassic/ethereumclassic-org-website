@@ -116,12 +116,12 @@ const submitKind: SubmitKind = videos ? "video" : blog ? "post" : "link";
           >
             <ul class="m-0 columns-2 list-none gap-x-6 p-0 sm:columns-3">
               {tag && (
-                <li class="m-0">
+                <li class="m-0 break-inside-avoid">
                   <a href={newsHref(view, locale)} class:list={[tagLink]}>{blog ? tn.post.all : label}</a>
                 </li>
               )}
               {tagNav.map((entry) => (
-                <li class="m-0">
+                <li class="m-0 break-inside-avoid">
                   <a
                     href={newsTagHref(tagView ?? "blog", entry.tag, locale)}
                     aria-current={entry.tag === tag ? "page" : undefined}
@@ -148,7 +148,7 @@ const submitKind: SubmitKind = videos ? "video" : blog ? "post" : "link";
         >
           <ul class="m-0 columns-2 list-none gap-x-6 p-0 sm:columns-3">
             {pager.map((entry) => (
-              <li class="m-0">
+              <li class="m-0 break-inside-avoid">
                 <a href={entry.href} aria-current={entry.current ? "page" : undefined} class:list={[tagLink]}>
                   {entry.year}
                 </a>

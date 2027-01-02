@@ -179,7 +179,11 @@ const listedUnder = (node: TreeNode): number =>
     0,
   );
 
-export function railLinks(root: TreeNode, route: string): RailLinks | undefined {
+export function railLinks(
+  root: TreeNode,
+  route: string,
+  listed: ReadonlyMap<string, number> = new Map(),
+): RailLinks | undefined {
   const place = treePlace(root, route);
   const last = place?.levels.at(-1)?.node;
   if (!place || !last || !inRow(last)) return undefined;
@@ -193,7 +197,7 @@ export function railLinks(root: TreeNode, route: string): RailLinks | undefined 
       title: parent.title,
       ...(href ? { href } : {}),
       items: around.slice(0, menuLength).map((n): RailLink => {
-        const pages = listedUnder(n);
+        const pages = (n.href && listed.get(n.href)) || listedUnder(n);
         return {
           ...item(n),
           ...(pages > 0 ? { pages } : {}),
