@@ -1,6 +1,7 @@
 url: https://coinmarketcap.com/currencies/ethereum-classic/
 citedAt: 2017-04-19
-status: unknown
+status: alive
+since: 2027-01-02
 snapshot: https://web.archive.org/web/20170425070942/http://coinmarketcap.com/currencies/ethereum-classic/
 snapshotAt: 2017-04-25
 origin: auto

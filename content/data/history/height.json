@@ -2,7 +2,7 @@
   "series": "height",
   "sources": [{"name":"rpc.classix.dev","url":"https://rpc.classix.dev"},{"name":"rpc.etcmc.xyz","url":"https://rpc.etcmc.xyz"}],
   "note": "The last block of each UTC day, the highest block with a time before the next midnight.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",6911],
     ["2015-07-31",13774],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",26017447],
     ["2026-12-29",26023821],
     ["2026-12-30",26030203],
-    ["2026-12-31",26036459]
+    ["2026-12-31",26036459],
+    ["2027-01-01",26042697]
   ]
 }

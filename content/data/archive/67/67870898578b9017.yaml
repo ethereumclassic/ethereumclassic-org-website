@@ -1,6 +1,7 @@
 url: https://github.com/ethereumproject/go-ethereum/releases/tag/v3.3.0
-citedAt: 2017-03-16
-status: unknown
+citedAt: 2017-03-09
+status: alive
+since: 2027-01-02
 snapshot: https://web.archive.org/web/20180722062427/https://github.com/ethereumproject/go-ethereum/releases/tag/v3.3.0
 snapshotAt: 2018-07-22
 origin: auto

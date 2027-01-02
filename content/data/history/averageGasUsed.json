@@ -2,7 +2,7 @@
   "series": "averageGasUsed",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "The mean gas used by the blocks in each UTC day. Days on which Blockscout's count of blocks differs from the chain's are left out.",
-  "updated": "2027-01-01T10:43:18.964Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",0],
     ["2015-07-31",0],
@@ -4050,6 +4050,7 @@
     ["2026-12-28",32061],
     ["2026-12-29",30642],
     ["2026-12-30",34019],
-    ["2026-12-31",27521]
+    ["2026-12-31",27521],
+    ["2027-01-01",20128]
   ]
 }

@@ -2,7 +2,7 @@
   "series": "marketCapUsd",
   "sources": [{"name":"CoinMarketCap","url":"https://coinmarketcap.com/currencies/ethereum-classic/historical-data/"},{"name":"CoinGecko","url":"https://www.coingecko.com/en/coins/ethereum-classic/historical_data"},{"name":"Every block header and its uncles, read from public ETC nodes","url":"https://etc.blockscout.com/blocks"},{"name":"ECIP-1017 reward schedule","url":"https://ecips.ethereumclassic.org/ECIPs/ecip-1017"}],
   "note": "The market cap at the end of each UTC day. Days before 2025-11-20 are CoinMarketCap's, its daily close times the circulating supply it counted, kept where that supply is within 1 percent of the ETC the chain had issued. Other days are CoinMarketCap's close times the chain's own supply on that day, and a day is left out when the chain's supply for it is not yet known. From early 2020 to mid 2021 CoinMarketCap counted a supply that stood still, up to 9 percent short of the chain's. Later days are CoinGecko's.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2016-07-24",76439027],
     ["2016-07-25",49576150],
@@ -3816,6 +3816,7 @@
     ["2026-12-28",753846372],
     ["2026-12-29",739385961],
     ["2026-12-30",755059691],
-    ["2026-12-31",739911469]
+    ["2026-12-31",739911469],
+    ["2027-01-01",726520173]
   ]
 }

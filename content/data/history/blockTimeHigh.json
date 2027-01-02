@@ -2,7 +2,7 @@
   "series": "blockTimeHigh",
   "sources": [{"name":"Every block header and its uncles, read from public ETC nodes","url":"https://etc.blockscout.com/blocks"}],
   "note": "The highest of each UTC day's block time readings, in seconds. The days before the live record take a reading at every ten-minute mark, the average over the 2,000 blocks before the last block mined by then, as the live refresh does.",
-  "updated": "2027-01-01T10:36:12.874Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-31",13.995],
     ["2015-08-01",17.192],
@@ -4175,6 +4175,7 @@
     ["2026-12-28",13.742],
     ["2026-12-29",14.023],
     ["2026-12-30",14.029],
-    ["2026-12-31",14.542]
+    ["2026-12-31",14.542],
+    ["2027-01-01",14.863]
   ]
 }

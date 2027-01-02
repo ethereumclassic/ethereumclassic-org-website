@@ -2,7 +2,7 @@
   "series": "accounts",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "Accounts that have sent a transaction, to the end of each UTC day.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",0],
     ["2015-07-31",0],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",11768958],
     ["2026-12-29",11769119],
     ["2026-12-30",11769254],
-    ["2026-12-31",11769419]
+    ["2026-12-31",11769419],
+    ["2027-01-01",11769437]
   ]
 }

@@ -2,7 +2,7 @@
   "series": "supply",
   "sources": [{"name":"Every block header and its uncles, read from public ETC nodes","url":"https://etc.blockscout.com/blocks"},{"name":"ECIP-1017 reward schedule","url":"https://ecips.ethereumclassic.org/ECIPs/ecip-1017"}],
   "note": "ETC issued to the last block of each UTC day. That is the genesis allocation plus every block reward under ECIP-1017 and every uncle reward, counted block by block from genesis.",
-  "updated": "2027-01-01T10:36:12.874Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",72049301.5932],
     ["2015-07-31",72085493.312],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",159330068.8553],
     ["2026-12-29",159340545.1945],
     ["2026-12-30",159351033.8217],
-    ["2026-12-31",159361314.6793]
+    ["2026-12-31",159361314.6793],
+    ["2027-01-01",159371019.6576]
   ]
 }

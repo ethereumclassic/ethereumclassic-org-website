@@ -2,7 +2,7 @@
   "series": "blockFullness",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "Gas used over the gas limit across each UTC day, in percent.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",0],
     ["2015-07-31",0],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",0.4007],
     ["2026-12-29",0.383],
     ["2026-12-30",0.4252],
-    ["2026-12-31",0.344]
+    ["2026-12-31",0.344],
+    ["2027-01-01",0.3700715414684]
   ]
 }

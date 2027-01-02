@@ -2,7 +2,7 @@
   "series": "priceUsd",
   "sources": [{"name":"CoinMarketCap","url":"https://coinmarketcap.com/currencies/ethereum-classic/historical-data/"},{"name":"CoinGecko","url":"https://www.coingecko.com/en/coins/ethereum-classic/historical_data"}],
   "note": "The price at the end of each UTC day. Days before 2025-11-20 are CoinMarketCap's daily close, from ETC's first trading day on 2016-07-24, and later days are CoinGecko's price at 00:00 UTC of the next day, the same moment. CoinMarketCap averages many markets, and in June and December 2017 its close ran about 7 to 8 percent above the dollar close on single exchanges such as Bitfinex.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2016-07-24",0.9288],
     ["2016-07-25",0.6024],
@@ -3816,6 +3816,7 @@
     ["2026-12-28",4.7291],
     ["2026-12-29",4.6384],
     ["2026-12-30",4.7367],
-    ["2026-12-31",4.6416]
+    ["2026-12-31",4.6416],
+    ["2027-01-01",4.56]
   ]
 }

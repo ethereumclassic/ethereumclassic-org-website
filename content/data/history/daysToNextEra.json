@@ -2,7 +2,7 @@
   "series": "daysToNextEra",
   "sources": [{"name":"rpc.classix.dev","url":"https://rpc.classix.dev"},{"name":"etc.etcdesktop.com","url":"https://etc.etcdesktop.com"},{"name":"rpc.etcmc.xyz","url":"https://rpc.etcmc.xyz"}],
   "note": "Those blocks at the day's block time, in days.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-31",726],
     ["2015-08-01",942],
@@ -4175,6 +4175,7 @@
     ["2026-12-28",620],
     ["2026-12-29",624],
     ["2026-12-30",622],
-    ["2026-12-31",633]
+    ["2026-12-31",633],
+    ["2027-01-01",576]
   ]
 }

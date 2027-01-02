@@ -2,7 +2,7 @@
   "series": "supplyCapShare",
   "sources": [{"name":"Every block header and its uncles, read from public ETC nodes","url":"https://etc.blockscout.com/blocks"},{"name":"ECIP-1017 reward schedule","url":"https://ecips.ethereumclassic.org/ECIPs/ecip-1017"}],
   "note": "The supply as a percent of the 210,700,000 ETC cap.",
-  "updated": "2027-01-01T10:36:12.874Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",34.1952],
     ["2015-07-31",34.2124],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",75.6194],
     ["2026-12-29",75.6244],
     ["2026-12-30",75.6293],
-    ["2026-12-31",75.6342]
+    ["2026-12-31",75.6342],
+    ["2027-01-01",75.63883230073]
   ]
 }

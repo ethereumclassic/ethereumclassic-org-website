@@ -2,7 +2,7 @@
   "series": "averageBlockSize",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "The mean size of the blocks in each UTC day, in bytes. Days on which Blockscout's count of blocks differs from the chain's are left out.",
-  "updated": "2027-01-01T10:43:18.964Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",644],
     ["2015-07-31",582],
@@ -4050,6 +4050,7 @@
     ["2026-12-28",723],
     ["2026-12-29",733],
     ["2026-12-30",733],
-    ["2026-12-31",703]
+    ["2026-12-31",703],
+    ["2027-01-01",713]
   ]
 }

@@ -2,7 +2,7 @@
   "series": "transactions24h",
   "sources": [{"name":"Blockscout charts","url":"https://etc.blockscout.com/stats"}],
   "note": "Transactions in each UTC day.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",0],
     ["2015-07-31",0],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",7909],
     ["2026-12-29",7632],
     ["2026-12-30",7644],
-    ["2026-12-31",6938]
+    ["2026-12-31",6938],
+    ["2027-01-01",7444]
   ]
 }

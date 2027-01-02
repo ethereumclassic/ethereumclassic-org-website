@@ -2,7 +2,7 @@
   "series": "hashrate",
   "sources": [{"name":"rpc.classix.dev","url":"https://rpc.classix.dev"},{"name":"etc.etcdesktop.com","url":"https://etc.etcdesktop.com"},{"name":"rpc.etcmc.xyz","url":"https://rpc.etcmc.xyz"}],
   "note": "Each UTC day's last difficulty over its block time.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-31",65451434602],
     ["2015-08-01",58550354782],
@@ -4175,6 +4175,7 @@
     ["2026-12-28",162951454478448],
     ["2026-12-29",160028724758189],
     ["2026-12-30",156645284707666],
-    ["2026-12-31",136536858945070]
+    ["2026-12-31",136536858945070],
+    ["2027-01-01",123978258055800]
   ]
 }

@@ -2,7 +2,7 @@
   "series": "difficulty",
   "sources": [{"name":"rpc.classix.dev","url":"https://rpc.classix.dev"},{"name":"etc.etcdesktop.com","url":"https://etc.etcdesktop.com"},{"name":"rpc.etcmc.xyz","url":"https://rpc.etcmc.xyz"}],
   "note": "The difficulty of each UTC day's last block.",
-  "updated": "2027-01-01T10:32:35.237Z",
+  "updated": "2027-01-02T04:30:39.647Z",
   "days": [
     ["2015-07-30",338279223318],
     ["2015-07-31",823192697153],
@@ -4176,6 +4176,7 @@
     ["2026-12-28",2190098977620048],
     ["2026-12-29",2168622710768448],
     ["2026-12-30",2121215730963010],
-    ["2026-12-31",1885478865269110]
+    ["2026-12-31",1885478865269110],
+    ["2027-01-01",1559708475471000]
   ]
 }
