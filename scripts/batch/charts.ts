@@ -217,7 +217,7 @@ export async function runCharts(ctx: BatchContext): Promise<string> {
   await Promise.all([...fromBlockscout, ...fromLive]);
 
   for (const [message, series] of problems)
-    ctx.report.failed.push(`charts: ${message}, for ${series.join(", ")}`);
+    ctx.report.failed.push(`charts: ${message}, for ${series.sort().join(", ")}`);
 
   const late = isoDay(startOf(to) - daysLate * DAY_MS);
   const stopped = [...newest].filter(([, day]) => !day || day < late);

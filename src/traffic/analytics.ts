@@ -26,7 +26,7 @@ export interface AnalyticsOptions {
 export const oldSiteId = "033cc5a8-1836-409b-bcfe-90e50346fa18";
 export const newSiteId = "5b13f066-6572-44be-b39a-6633da2e6aef";
 /** The UTC day the domain moved. Each site holds the traffic of its own side, and both that day's. */
-export const movedOn = "9999-12-31";
+export const movedOn = "2027-01-01";
 
 export const sitesOn = (day: string, moved = movedOn): string[] => [
   ...(day <= moved ? [oldSiteId] : []),
