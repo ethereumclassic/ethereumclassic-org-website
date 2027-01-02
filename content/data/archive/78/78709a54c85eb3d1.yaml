@@ -1,0 +1,4 @@
+url: https://api.crypto.com/exchange/v1/public/get-tickers?instrument_name=ETCUSD-PERP
+status: alive
+since: 2027-01-02
+origin: auto

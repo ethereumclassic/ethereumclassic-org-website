@@ -1,0 +1,4 @@
+url: https://api.mercadobitcoin.net/api/v4/tickers?symbols=ETC-BRL
+status: alive
+since: 2027-01-02
+origin: auto

@@ -1,0 +1,4 @@
+url: https://api.bitflyer.com/v1/getmarkets
+status: alive
+since: 2027-01-02
+origin: auto

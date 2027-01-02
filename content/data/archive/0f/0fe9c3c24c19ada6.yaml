@@ -1,0 +1,3 @@
+url: https://api.binance.com/api/v3/exchangeInfo?permissions=SPOT
+status: unknown
+origin: auto

@@ -1,0 +1,3 @@
+url: https://api.bybit.com/v5/market/instruments-info?category=spot&symbol=ETCUSDT
+status: unknown
+origin: auto

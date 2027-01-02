@@ -1,0 +1,4 @@
+url: https://openapi.bitunix.com/api/spot/v1/common/coin_pair/list
+status: alive
+since: 2027-01-02
+origin: auto

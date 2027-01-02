@@ -1,0 +1,4 @@
+url: https://api.hollaex.com/v2/ticker?symbol=etc-usdt
+status: alive
+since: 2027-01-02
+origin: auto

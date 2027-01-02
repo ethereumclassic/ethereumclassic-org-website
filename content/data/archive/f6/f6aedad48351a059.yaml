@@ -1,0 +1,4 @@
+url: https://api.earnbit.com/api/v1/public/ticker?market=ETC_USDT
+status: alive
+since: 2027-01-02
+origin: auto

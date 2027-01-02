@@ -1,0 +1,4 @@
+url: https://coincheck.com/api/exchange_status
+status: alive
+since: 2027-01-02
+origin: auto

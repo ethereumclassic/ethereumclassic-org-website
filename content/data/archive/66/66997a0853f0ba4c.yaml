@@ -1,0 +1,3 @@
+url: https://api.bybit.com/v5/market/instruments-info?category=linear&baseCoin=ETC
+status: unknown
+origin: auto

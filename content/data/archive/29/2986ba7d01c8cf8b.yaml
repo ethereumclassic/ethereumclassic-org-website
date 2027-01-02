@@ -1,0 +1,4 @@
+url: https://openapi.digifinex.com/v3/ticker?symbol=etc_usdt
+status: alive
+since: 2027-01-02
+origin: auto

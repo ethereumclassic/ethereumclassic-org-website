@@ -1,0 +1,4 @@
+url: https://api.bitget.com/api/v2/mix/market/ticker?symbol=ETCUSDT&productType=USDT-FUTURES
+status: alive
+since: 2027-01-02
+origin: auto

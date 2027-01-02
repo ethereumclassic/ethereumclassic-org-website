@@ -1,0 +1,4 @@
+url: https://openapi.blofin.com/api/v1/market/tickers?instId=ETC-USDT
+status: alive
+since: 2027-01-02
+origin: auto

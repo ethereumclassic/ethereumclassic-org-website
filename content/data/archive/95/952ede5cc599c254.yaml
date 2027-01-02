@@ -1,0 +1,4 @@
+url: https://api.upbit.com/v1/ticker?markets=KRW-ETC,BTC-ETC,USDT-ETC
+status: alive
+since: 2027-01-02
+origin: auto

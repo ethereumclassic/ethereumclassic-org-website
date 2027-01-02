@@ -1,0 +1,4 @@
+url: https://api.btse.com/futures/api/v2.1/market_summary
+status: alive
+since: 2027-01-02
+origin: auto

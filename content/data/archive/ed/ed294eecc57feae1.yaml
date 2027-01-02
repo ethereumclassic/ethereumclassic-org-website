@@ -1,0 +1,4 @@
+url: https://api-pub.bitfinex.com/v2/tickers?symbols=tETCUSD,tETCF0:USTF0,tETCUST,tETCBTC
+status: alive
+since: 2027-01-02
+origin: auto

@@ -1,0 +1,4 @@
+url: https://api.coindcx.com/exchange/v1/markets_details
+status: alive
+since: 2027-01-02
+origin: auto
